@@ -1,8 +1,8 @@
-# GPU Full Recovery Report — `20261120T230514Z-ai-gpu1`
+# GPU Full Recovery Report — `20261121T010518Z-ai-gpu1`
 
 | Field | Value |
 |------|------|
-| UTC | 2026-11-20T23:23:48Z |
+| UTC | 2026-11-21T01:24:14Z |
 | Host | ai-gpu1 |
 | Status | **HEALTHY** |
 | Mode | `compose` |
@@ -32,38 +32,21 @@
 ```
 port   service          http_code  body_preview
 9000   manager          200        
-9000   manager          200        
-8000   kb               200        
 8000   kb               200        
 8200   guardrails       200        
-8200   guardrails       200        
-8100   orchestrator     200        
 8100   orchestrator     200        
 3000   trace-collector  000        
-3000   trace-collector  000        
-3001   langfuse         000        
 3001   langfuse         000        
 13000  webui            200        
-13000  webui            200        
-8085   jenkins          200        
 8085   jenkins          200        
 8088   service:8088     200        
-8088   service:8088     200        
-8010   service:8010     200        
 8010   service:8010     200        
 8001   service:8001     200        
-8001   service:8001     200        
-8002   service:8002     200        
 8002   service:8002     200        
 8003   service:8003     200        
-8003   service:8003     200        
-18000  gemma            200        
 18000  gemma            200        
 18100  service:18100    200        
-18100  service:18100    200        
 18200  service:18200    200        
-18200  service:18200    200        
-13100  service:13100    200        
 13100  service:13100    200        
 ```
 
@@ -79,7 +62,7 @@ random_qa_7 http=200
 random_qa_8 http=200
 random_qa_9 http=200
 random_qa_10 http=200
-random_qa_batch passed=10/10 seed=1795215956
+random_qa_batch passed=10/10 seed=1795223162
 qa_pass=10/10
 ```
 
@@ -183,32 +166,32 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
 
 ## Post-restart processes
 ```
-root       71459  0.6  0.0 186700 84252 ?        Sl   Nov16  39:37 /splunk-data/v1/Work_RAG-Server-Setup/offline-prep/venv/bin/python -m uvicorn work_rag_guardrails.api:create_app --factory --host 0.0.0.0 --port 8200
-root       71539  1.7  0.3 32580452 4018320 ?    Sl   Nov16 114:48 /splunk-data/v1/Work_RAG-Server-Setup/offline-prep/venv/bin/python -m uvicorn work_rag_orchestrator.api:create_app --factory --host 0.0.0.0 --port 8100
-root       73206  4.1  0.0 732576 167396 ?       Rl   Nov16 277:05 /splunk-data/v1/Work_RAG-Server-Setup/offline-prep/venv/bin/python -m uvicorn llm_inference_manager.app:app --host 0.0.0.0 --port 9000 --app-dir /splunk-data/v1/Work_RAG-Server-Setup.__DEPRECATED_DO_NOT_USE_FOR_WEBUI__
+root       71459  0.6  0.0 186700 84260 ?        Sl   Nov16  40:27 /splunk-data/v1/Work_RAG-Server-Setup/offline-prep/venv/bin/python -m uvicorn work_rag_guardrails.api:create_app --factory --host 0.0.0.0 --port 8200
+root       71539  1.7  0.3 32704040 4075872 ?    Sl   Nov16 117:25 /splunk-data/v1/Work_RAG-Server-Setup/offline-prep/venv/bin/python -m uvicorn work_rag_orchestrator.api:create_app --factory --host 0.0.0.0 --port 8100
+root       73206  4.2  0.0 736228 167408 ?       Sl   Nov16 283:33 /splunk-data/v1/Work_RAG-Server-Setup/offline-prep/venv/bin/python -m uvicorn llm_inference_manager.app:app --host 0.0.0.0 --port 9000 --app-dir /splunk-data/v1/Work_RAG-Server-Setup.__DEPRECATED_DO_NOT_USE_FOR_WEBUI__
 root      150202  0.0  0.0   2564  2268 ?        Ss   Nov16   0:23 /usr/bin/tini -- /usr/local/bin/jenkins.sh
-root      150353  0.4  0.1 42734424 1288612 ?    Sl   Nov16  27:03 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
-999       675458  0.0  0.0 17251652 62996 ?      Ss   22:06   0:00 postgres: postgres kb_manager 172.17.0.1(57996) idle
+root      150353  0.4  0.1 42734424 1288500 ?    Sl   Nov16  27:29 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
+999       675458  0.0  0.0 17251652 63732 ?      Ss   Nov20   0:00 postgres: postgres kb_manager 172.17.0.1(57996) idle
 999       980934  0.0  0.0 222592 66068 ?        Ss   Nov16   0:13 postgres: postgres kb_manager 172.30.101.6(41318) idle
 999      1062294  0.0  0.0 17247808 409524 ?     Ss   Nov12   0:47 postgres
 999      1062410  0.0  0.0 17247940 192908 ?     Ss   Nov12   0:00 postgres: checkpointer 
-999      1062411  0.0  0.0 17247964 192324 ?     Ss   Nov12   0:09 postgres: background writer 
+999      1062411  0.0  0.0 17247964 192324 ?     Ss   Nov12   0:10 postgres: background writer 
 999      1062413  0.0  0.0 17247808 77476 ?      Ss   Nov12   0:10 postgres: walwriter 
 999      1062414  0.0  0.0 17249404 62152 ?      Ss   Nov12   0:11 postgres: autovacuum launcher 
 999      1062415  0.0  0.0 17249392 61620 ?      Ss   Nov12   0:00 postgres: logical replication launcher 
-root     1070192  0.5  0.3 41302404 3725472 ?    Sl   Nov12  66:27 /splunk-data/v1/Work_RAG-Server-Setup/offline-prep/venv/bin/python -m uvicorn kb_manager.web.app:app --host 0.0.0.0 --port 8000
-999      1070246  0.0  0.0 17251772 110608 ?     Ss   Nov12   1:05 postgres: postgres kb_manager 172.17.0.1(50366) idle
-root     2592594  0.2  0.0  59280 57660 ?        Ss   Nov15  22:35 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-999      2592601  0.0  0.0 220368 71880 ?        Ss   Nov15   2:56 postgres
+root     1070192  0.5  0.3 41303428 3725992 ?    Sl   Nov12  67:16 /splunk-data/v1/Work_RAG-Server-Setup/offline-prep/venv/bin/python -m uvicorn kb_manager.web.app:app --host 0.0.0.0 --port 8000
+999      1070246  0.0  0.0 17251772 110608 ?     Ss   Nov12   1:06 postgres: postgres kb_manager 172.17.0.1(50366) idle
+root     2592594  0.2  0.0  59280 57660 ?        Ss   Nov15  22:56 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999      2592601  0.0  0.0 220368 71880 ?        Ss   Nov15   2:59 postgres
 999      2592911  0.0  0.0 220500 62704 ?        Ss   Nov15   0:00 postgres: checkpointer 
 999      2592912  0.0  0.0 220524 62224 ?        Ss   Nov15   0:06 postgres: background writer 
 999      2592914  0.0  0.0 220368 65156 ?        Ss   Nov15   0:06 postgres: walwriter 
 999      2592915  0.0  0.0 221964 62084 ?        Ss   Nov15   0:11 postgres: autovacuum launcher 
 999      2592916  0.0  0.0 221952 61672 ?        Ss   Nov15   0:00 postgres: logical replication launcher 
 999      2594965  0.0  0.0 225736 69100 ?        Ss   Nov15   0:21 postgres: postgres kb_manager 172.30.101.6(44616) idle
-root     2597304  0.9  0.0 5456088 433252 ?      Ssl  Nov15  71:51 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-root     2723568  1.4  0.0 3907916 481820 ?      Ssl  Nov17  67:01 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-999      2867876  0.0  0.0 17251660 110248 ?     Ss   Nov15   0:56 postgres: postgres kb_manager 172.17.0.1(53914) idle
+root     2597304  0.9  0.0 5448448 425008 ?      Ssl  Nov15  72:59 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root     2723568  1.4  0.0 3907916 482472 ?      Ssl  Nov17  68:34 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+999      2867876  0.0  0.0 17251660 110248 ?     Ss   Nov15   0:57 postgres: postgres kb_manager 172.17.0.1(53914) idle
 ```
 
 ## How to re-run
@@ -216,4 +199,4 @@ root     2723568  1.4  0.0 3907916 481820 ?      Ssl  Nov17  67:01 /usr/local/bi
 DANA_HOST_REPO=/splunk-data/production/Work_Credit-RAG_Phase1 bash /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/scripts/gpu_full_recover_report.sh
 ```
 
-Artifacts live under `docs/ops/gpu-recover-reports/20261120T230514Z-ai-gpu1/` in Work_RAG-Server-Setup.
+Artifacts live under `docs/ops/gpu-recover-reports/20261121T010518Z-ai-gpu1/` in Work_RAG-Server-Setup.
