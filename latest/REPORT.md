@@ -1,15 +1,15 @@
-# GPU Full Recovery Report — `20261121T010518Z-ai-gpu1`
+# GPU Full Recovery Report — `20261201T022506Z-ai-gpu1`
 
 | Field | Value |
 |------|------|
-| UTC | 2026-11-21T01:24:14Z |
+| UTC | 2026-12-01T02:39:43Z |
 | Host | ai-gpu1 |
-| Status | **HEALTHY** |
+| Status | **DEGRADED** |
 | Mode | `compose` |
 | Umbrella HEAD | 2578997 |
 | last_good | 2578997c77df60f14efb81e6160b095c67afd1c4 |
 | deployed | none |
-| QA | 10 / 10 chat passes |
+| QA | 0 / 10 chat passes |
 | Health failures | 0 |
 
 ## What this run did
@@ -31,7 +31,7 @@
 ## Health matrix
 ```
 port   service          http_code  body_preview
-9000   manager          200        
+9000   manager          000        
 8000   kb               200        
 8200   guardrails       200        
 8100   orchestrator     200        
@@ -40,7 +40,7 @@ port   service          http_code  body_preview
 13000  webui            200        
 8085   jenkins          200        
 8088   service:8088     200        
-8010   service:8010     200        
+8010   service:8010     000        
 8001   service:8001     200        
 8002   service:8002     200        
 8003   service:8003     200        
@@ -52,42 +52,42 @@ port   service          http_code  body_preview
 
 ## E2E summary
 ```
-random_qa_1 http=200
-random_qa_2 http=200
-random_qa_3 http=200
-random_qa_4 http=200
-random_qa_5 http=200
-random_qa_6 http=200
-random_qa_7 http=200
-random_qa_8 http=200
-random_qa_9 http=200
-random_qa_10 http=200
-random_qa_batch passed=10/10 seed=1795223162
-qa_pass=10/10
+random_qa_1 http=000
+random_qa_2 http=000
+random_qa_3 http=000
+random_qa_4 http=000
+random_qa_5 http=000
+random_qa_6 http=000
+random_qa_7 http=000
+random_qa_8 http=000
+random_qa_9 http=000
+random_qa_10 http=000
+random_qa_batch passed=0/10 seed=1796091947
+qa_pass=0/10
 ```
 
 ## Knowledgebase details
 ```
 === Knowledgebase container ===
-KB container: dana-stage-kb-1
+KB container: dana-prod-kb-1
 --- KB container env ---
-KB_EMBED_BACKEND=local
+KB_RERANKER_MODEL=BAAI/bge-reranker-v2-m3
 KB_EMBED_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
-KB_RERANKER_BACKEND=openrouter
-HF_HUB_CACHE=/models
 KB_DB_MODE=pgvector
-KB_USE_TANTIVY=false
-KB_WEB_HOST=0.0.0.0
-KB_EMBED_DIM=384
-HF_HOME=/models
+KB_EMBED_DEVICE=cuda:0
 KB_OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
-KB_REDIS_URL=redis://REDACTED
-KB_RERANKER_DEVICE=cpu
-KB_OPENROUTER_API_KEY=
 KB_DB_URL=postgresql://REDACTED
+KB_WEB_HOST=0.0.0.0
+KB_RERANKER_DEVICE=cuda:0
+HF_HOME=/models
 KB_WEB_PORT=8000
-KB_EMBED_DEVICE=cpu
-KB_RERANKER_MODEL=cohere/rerank-v3.5
+KB_USE_TANTIVY=true
+KB_OPENROUTER_API_KEY=
+KB_REDIS_URL=redis://REDACTED
+KB_EMBED_DIM=384
+KB_EMBED_BACKEND=local
+KB_RERANKER_BACKEND=local
+HF_HUB_CACHE=/models
 
 --- KB container processes ---
 OCI runtime exec failed: exec failed: unable to start container process: exec: "ps": executable file not found in $PATH
@@ -97,57 +97,57 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
     "status": "ok",
     "db_mode": "pgvector",
     "db_driver": "asyncpg",
-    "db_url": "127.0.0.1:5432/kb_manager",
+    "db_url": "postgres:5432/kb_manager",
     "db_ok": true,
-    "doc_count": 21,
-    "chunk_count": 1319,
-    "reranker_ok": true,
+    "doc_count": 0,
+    "chunk_count": 0,
+    "reranker_ok": false,
     "embed_backend": "local",
     "reranker_backend": "local",
     "reranker_model": "BAAI/bge-reranker-v2-m3",
-    "reranker_error": null,
-    "dense_ok": true,
+    "reranker_error": "tantivy not installed (pip install tantivy)",
+    "dense_ok": false,
     "llm_upstream_mode": "self_hosted",
     "error": null
 }
 
 === KB search test (sample query) ===
 {
-    "query": "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc",
-    "normalized_query": "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc",
-    "tokens": [
-        "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc",
-        "\u0627\u0639\u062a",
-        "\u0639\u062a\u0628",
-        "\u062a\u0628\u0627",
-        "\u0628\u0627\u0631",
-        "\u0627\u0631\u0633",
-        "\u0631\u0633\u0646",
-        "\u0633\u0646\u062c",
-        "\u0646\u062c\u06cc"
-    ],
-    "total_chunks_indexed": 1298,
-    "bm25_results": [
-        {
-            "chunk_id": "74b21260-ee67-4006-aef3-a9b07cf38e08",
-            "doc_id": "706eff4e-e9ba-4f4a-8fda-f1f358a8e3de",
-            "doc_title": "\u0628\u0627\u0646\u06a9 \u0633\u0648\u0627\u0644\u0627\u062a \u0627\u0641\u0631\u0627\u062f \u062f\u0631 \u0632\u0645\u06cc\u0646\u0647 \u06af\u0632\u0627\u0631\u0634 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a",
-            "heading_path": "Sheet: \u0633\u0648\u0627\u0644\u0627\u062a \u062d\u0642\u0648\u0642\u06cc",
-            "folder_hierarchy": [
-                "\u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u0646\u0634",
-                "\u0627\u0634\u062e\u0627\u0635 \u062d\u0642\u0648\u0642\u06cc",
-                "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a",
-                "\u0628\u0627\u0646\u06a9 \u0633\u0648\u0627\u0644\u0627\u062a \u0627\u0641\u0631\u0627\u062f \u062f\u0631 \u0632\u0645\u06cc\u0646\u0647 \u06af\u0632\u0627\u0631\u0634 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a"
-            ],
-            "content_preview": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0633\u0627\u0628\u0642\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0633\u0627\u0645\u0627\u0646\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0645\u0646 \u0627\u062b\u0631 \u0645\u06cc\u200c\u06af\u0630\u0627\u0631\u062f\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f. \u0633\u0627\u0628\u0642\u0647 \u062a\u0633\u0647\u06cc\u0644\u0627\u062a (\u0686\u0647 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0648 \u0686\u0647 \u062f\u0631 \u0646\u0642\u0634 \u0636\u0627\u0645\u0646)\u060c \u0686\u06a9\u200c\u0647\u0627\u06cc \u0628\u0631\u06af\u0634\u062a\u06cc\u060c \u0628\u062f\u0647\u06cc\u200c\u0647\u0627\u06cc \u0645\u0627\u0644\u06cc\u0627\u062a\u06cc\u060c \u0645\u062d\u06a9\u0648\u0645\u06cc\u062a \u0645\u0627\u0644\u06cc \u0648 \u0642\u0636\u0627\u06cc\u06cc \u0648 \u0635\u062f\u06a9 \u062f\u0631\u0622\u0645\u062f\u06cc \u062f\u0631 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0627\u0639\u062a\u0628\u0627\u0631\u06cc \u0627\u0641\u0631\u0627\u062f \u062a\u0627\u062b\u06cc\u0631\u06af\u0630\u0627\u0631 \u0627\u0633\u062a.\n\u062f\u0633\u062a\u0647\u200c\u0628\u0646\u062f\u06cc: \u0639\u0648\u0627\u0645\u0644 \u0645\u0648\u062b\u0631 \u0628\u0631 \u0627\u0645\u062a\u06cc\u0627\u0632",
-            "content": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0633\u0627\u0628\u0642\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0633\u0627\u0645\u0627\u0646\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0645\u0646 \u0627\u062b\u0631 \u0645\u06cc\u200c\u06af\u0630\u0627\u0631\u062f\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f. \u0633\u0627\u0628\u0642\u0647 \u062a\u0633\u0647\u06cc\u0644\u0627\u062a (\u0686\u0647 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0648 \u0686\u0647 \u062f\u0631 \u0646\u0642\u0634 \u0636\u0627\u0645\u0646)\u060c \u0686\u06a9\u200c\u0647\u0627\u06cc \u0628\u0631\u06af\u0634\u062a\u06cc\u060c \u0628\u062f\u0647\u06cc\u200c\u0647\u0627\u06cc \u0645\u0627\u0644\u06cc\u0627\u062a\u06cc\u060c \u0645\u062d\u06a9\u0648\u0645\u06cc\u062a \u0645\u0627\u0644\u06cc \u0648 \u0642\u0636\u0627\u06cc\u06cc \u0648 \u0635\u062f\u06a9 \u062f\u0631\u0622\u0645\u062f\u06cc \u062f\u0631 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0627\u0639\u062a\u0628\u0627\u0631\u06cc \u0627\u0641\u0631\u0627\u062f \u062a\u0627\u062b\u06cc\u0631\u06af\u0630\u0627\u0631 \u0627\u0633\u062a.\n\u062f\u0633\u062a\u0647\u200c\u0628\u0646\u062f\u06cc: \u0639\u0648\u0627\u0645\u0644 \u0645\u0648\u062b\u0631 \u0628\u0631 \u0627\u0645\u062a\u06cc\u0627\u0632",
-            "bm25_score": 76.9812,
-            "semantic_score": 0.0,
-            "dense_score": 0.0,
-            "hybrid_score": 0.0,
-            "rerank_score": 0.0,
-            "ordinal": 263
-        },
+    "error": "tantivy not installed (pip install tantivy)",
+    "retrieval_failed": true,
+    "reranker_failed": false,
+    "traceback": "Traceback (most recent call last):\n  File \"/app/kb_manager/web/routes/search.py\", line 1385, in search_api\n    steps = await search_knowledge_base(query, top_k, keyword_boost=keyword_boost, filter_path=filter_path)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/kb_manager/web/routes/search.py\", line 676, in search_knowledge_base\n    chunk_data, bm25_pair, dense, reranker, hyde = await _get_index()\n                                                   ^^^^^^^^^^^^^^^^^^\n  File \"/app/kb_manager/web/routes/search.py\", line 636, in _get_index\n    chunk_data, bm25, dense, reranker, hyde = await _build_index()\n                                              ^^^^^^^^^^^^^^^^^^^^\n  File \"/app/kb_manager/web/routes/search.py\", line 492, in _build_index\n    bm25_content = TantivyBM25()  # type: ignore\n                   ^^^^^^^^^^^^^\n  File \"/app/kb_manager/tantivy_bm25.py\", line 107, in __init__\n    raise ImportError(\"tantivy not installed (pip install tantivy)\")\nImportError: tantivy not installed (pip install tantivy)\n"
+}
+
+=== KB document count / chunks ===
+{"detail":"Not Found"}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents - KB Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/lib/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onerror="console.warn('CDN Chart.js failed, using local stub')"></script>
+    <script>if(typeof Chart==='undefined'){window.Chart=function(){return{update:function(){},data:{datasets:[]}}};window.Chart.register=function(){};console.warn('Chart.js not loaded, using stub - charts disabled');}</script>
+</head>
+<body>
+    <div class="app-layout">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>KB Manager</h2>
+                <p class="subtitle">Knowledge Base Management System</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link ">Dashboard</a></li>
+                <li><a href="/documents" class="nav-link active">Documents</a></li>
+                <li><a href="/chunks" class="nav-link ">Chunks</a></li>
+                <li><a href="/pipeline" class="nav-link ">Pipeline</a></li>
 ```
 
 ## Screenshots
@@ -157,8 +157,6 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
 - ![](jenkins-status.png)
 - ![](kb-manager-docs.png)
 - ![](kb-manager-redoc.png)
-- ![](manager-docs.png)
-- ![](manager-ui.png)
 - ![](orch-docs.png)
 - ![](webui-alt.png)
 - ![](webui-main.png)
@@ -166,32 +164,33 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
 
 ## Post-restart processes
 ```
-root       71459  0.6  0.0 186700 84260 ?        Sl   Nov16  40:27 /splunk-data/v1/Work_RAG-Server-Setup/offline-prep/venv/bin/python -m uvicorn work_rag_guardrails.api:create_app --factory --host 0.0.0.0 --port 8200
-root       71539  1.7  0.3 32704040 4075872 ?    Sl   Nov16 117:25 /splunk-data/v1/Work_RAG-Server-Setup/offline-prep/venv/bin/python -m uvicorn work_rag_orchestrator.api:create_app --factory --host 0.0.0.0 --port 8100
-root       73206  4.2  0.0 736228 167408 ?       Sl   Nov16 283:33 /splunk-data/v1/Work_RAG-Server-Setup/offline-prep/venv/bin/python -m uvicorn llm_inference_manager.app:app --host 0.0.0.0 --port 9000 --app-dir /splunk-data/v1/Work_RAG-Server-Setup.__DEPRECATED_DO_NOT_USE_FOR_WEBUI__
-root      150202  0.0  0.0   2564  2268 ?        Ss   Nov16   0:23 /usr/bin/tini -- /usr/local/bin/jenkins.sh
-root      150353  0.4  0.1 42734424 1288500 ?    Sl   Nov16  27:29 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
-999       675458  0.0  0.0 17251652 63732 ?      Ss   Nov20   0:00 postgres: postgres kb_manager 172.17.0.1(57996) idle
-999       980934  0.0  0.0 222592 66068 ?        Ss   Nov16   0:13 postgres: postgres kb_manager 172.30.101.6(41318) idle
-999      1062294  0.0  0.0 17247808 409524 ?     Ss   Nov12   0:47 postgres
-999      1062410  0.0  0.0 17247940 192908 ?     Ss   Nov12   0:00 postgres: checkpointer 
-999      1062411  0.0  0.0 17247964 192324 ?     Ss   Nov12   0:10 postgres: background writer 
-999      1062413  0.0  0.0 17247808 77476 ?      Ss   Nov12   0:10 postgres: walwriter 
-999      1062414  0.0  0.0 17249404 62152 ?      Ss   Nov12   0:11 postgres: autovacuum launcher 
-999      1062415  0.0  0.0 17249392 61620 ?      Ss   Nov12   0:00 postgres: logical replication launcher 
-root     1070192  0.5  0.3 41303428 3725992 ?    Sl   Nov12  67:16 /splunk-data/v1/Work_RAG-Server-Setup/offline-prep/venv/bin/python -m uvicorn kb_manager.web.app:app --host 0.0.0.0 --port 8000
-999      1070246  0.0  0.0 17251772 110608 ?     Ss   Nov12   1:06 postgres: postgres kb_manager 172.17.0.1(50366) idle
-root     2592594  0.2  0.0  59280 57660 ?        Ss   Nov15  22:56 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-999      2592601  0.0  0.0 220368 71880 ?        Ss   Nov15   2:59 postgres
-999      2592911  0.0  0.0 220500 62704 ?        Ss   Nov15   0:00 postgres: checkpointer 
-999      2592912  0.0  0.0 220524 62224 ?        Ss   Nov15   0:06 postgres: background writer 
-999      2592914  0.0  0.0 220368 65156 ?        Ss   Nov15   0:06 postgres: walwriter 
-999      2592915  0.0  0.0 221964 62084 ?        Ss   Nov15   0:11 postgres: autovacuum launcher 
-999      2592916  0.0  0.0 221952 61672 ?        Ss   Nov15   0:00 postgres: logical replication launcher 
-999      2594965  0.0  0.0 225736 69100 ?        Ss   Nov15   0:21 postgres: postgres kb_manager 172.30.101.6(44616) idle
-root     2597304  0.9  0.0 5448448 425008 ?      Ssl  Nov15  72:59 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-root     2723568  1.4  0.0 3907916 482472 ?      Ssl  Nov17  68:34 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-999      2867876  0.0  0.0 17251660 110248 ?     Ss   Nov15   0:57 postgres: postgres kb_manager 172.17.0.1(53914) idle
+root        4644  0.2  0.0  58296 56448 ?        Ss   Nov25  22:54 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+root        4650  0.0  0.0   2564  2260 ?        Ss   Nov25   0:33 /usr/bin/tini -- /usr/local/bin/jenkins.sh
+999         4656  0.0  0.0 220368 71912 ?        Ss   Nov25   3:04 postgres
+999         4686  0.0  0.0 17247808 409464 ?     Ss   Nov25   0:35 postgres
+root        4731  1.3  0.0 3658168 437148 ?      Ssl  Nov25 105:48 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root        4753  0.9  0.0 5499864 418196 ?      Ssl  Nov25  75:36 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root        5519  0.4  0.0 42851936 922352 ?     Sl   Nov25  33:48 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
+999         5696  0.0  0.0 17247940 192728 ?     Ss   Nov25   0:00 postgres: checkpointer 
+999         5697  0.0  0.0 17247964 192412 ?     Ss   Nov25   0:07 postgres: background writer 
+999         5707  0.0  0.0 17247808 77520 ?      Ss   Nov25   0:07 postgres: walwriter 
+999         5708  0.0  0.0 17249404 62064 ?      Ss   Nov25   0:09 postgres: autovacuum launcher 
+999         5709  0.0  0.0 17249392 61620 ?      Ss   Nov25   0:00 postgres: logical replication launcher 
+999         5764  0.0  0.0 220500 62556 ?        Ss   Nov25   0:00 postgres: checkpointer 
+999         5765  0.0  0.0 220524 62248 ?        Ss   Nov25   0:07 postgres: background writer 
+999         5775  0.0  0.0 220368 65152 ?        Ss   Nov25   0:07 postgres: walwriter 
+999         5776  0.0  0.0 221964 62004 ?        Ss   Nov25   0:14 postgres: autovacuum launcher 
+999         5777  0.0  0.0 221952 61628 ?        Ss   Nov25   0:00 postgres: logical replication launcher 
+999         6202  0.0  0.0 225728 68960 ?        Ss   Nov25   0:32 postgres: postgres kb_manager 172.30.101.9(58990) idle
+root     1751465  0.2  0.0  59288 51100 ?        Ss   Nov28  10:57 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999      1767624  0.0  0.0 220368 29744 ?        Ss   Nov28   1:32 postgres
+999      1767826  0.0  0.0 220500 10464 ?        Ss   Nov28   0:00 postgres: checkpointer 
+999      1767827  0.0  0.0 220524  7400 ?        Ss   Nov28   0:03 postgres: background writer 
+999      1767829  0.0  0.0 220368 10400 ?        Ss   Nov28   0:03 postgres: walwriter 
+999      1767830  0.0  0.0 221964  9324 ?        Ss   Nov28   0:07 postgres: autovacuum launcher 
+999      1767831  0.0  0.0 221952  8648 ?        Ss   Nov28   0:00 postgres: logical replication launcher 
+999      1768435  0.0  0.0 226244 24724 ?        Ss   Nov28   0:10 postgres: postgres kb_manager 172.30.110.5(54676) idle
+999      2987088  0.0  0.0 225616 20332 ?        Ss   Nov28   0:07 postgres: postgres kb_manager 172.30.110.5(57800) idle
 ```
 
 ## How to re-run
@@ -199,4 +198,4 @@ root     2723568  1.4  0.0 3907916 482472 ?      Ssl  Nov17  68:34 /usr/local/bi
 DANA_HOST_REPO=/splunk-data/production/Work_Credit-RAG_Phase1 bash /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/scripts/gpu_full_recover_report.sh
 ```
 
-Artifacts live under `docs/ops/gpu-recover-reports/20261121T010518Z-ai-gpu1/` in Work_RAG-Server-Setup.
+Artifacts live under `docs/ops/gpu-recover-reports/20261201T022506Z-ai-gpu1/` in Work_RAG-Server-Setup.

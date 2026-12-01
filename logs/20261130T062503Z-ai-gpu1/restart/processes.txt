@@ -1,0 +1,27 @@
+root        4644  0.2  0.0  58296 56448 ?        Ss   Nov25  19:29 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+root        4650  0.0  0.0   2564  2260 ?        Ss   Nov25   0:28 /usr/bin/tini -- /usr/local/bin/jenkins.sh
+999         4656  0.0  0.0 220368 71912 ?        Ss   Nov25   2:35 postgres
+999         4686  0.0  0.0 17247808 409464 ?     Ss   Nov25   0:30 postgres
+root        4731  1.3  0.0 3652120 430156 ?      Ssl  Nov25  90:02 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root        4753  0.9  0.0 5498840 418324 ?      Ssl  Nov25  64:24 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root        5519  0.4  0.0 42851936 892260 ?     Sl   Nov25  29:09 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
+999         5696  0.0  0.0 17247940 192728 ?     Ss   Nov25   0:00 postgres: checkpointer 
+999         5697  0.0  0.0 17247964 192412 ?     Ss   Nov25   0:06 postgres: background writer 
+999         5707  0.0  0.0 17247808 77520 ?      Ss   Nov25   0:06 postgres: walwriter 
+999         5708  0.0  0.0 17249404 62064 ?      Ss   Nov25   0:08 postgres: autovacuum launcher 
+999         5709  0.0  0.0 17249392 61620 ?      Ss   Nov25   0:00 postgres: logical replication launcher 
+999         5764  0.0  0.0 220500 62556 ?        Ss   Nov25   0:00 postgres: checkpointer 
+999         5765  0.0  0.0 220524 62248 ?        Ss   Nov25   0:06 postgres: background writer 
+999         5775  0.0  0.0 220368 65152 ?        Ss   Nov25   0:06 postgres: walwriter 
+999         5776  0.0  0.0 221964 62000 ?        Ss   Nov25   0:12 postgres: autovacuum launcher 
+999         5777  0.0  0.0 221952 61628 ?        Ss   Nov25   0:00 postgres: logical replication launcher 
+999         6202  0.0  0.0 225728 68960 ?        Ss   Nov25   0:27 postgres: postgres kb_manager 172.30.101.9(58990) idle
+root     1751465  0.2  0.0  59288 51092 ?        Ss   Nov28   7:28 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999      1767624  0.0  0.0 220368 29744 ?        Ss   Nov28   1:02 postgres
+999      1767826  0.0  0.0 220500 10464 ?        Ss   Nov28   0:00 postgres: checkpointer 
+999      1767827  0.0  0.0 220524  7400 ?        Ss   Nov28   0:02 postgres: background writer 
+999      1767829  0.0  0.0 220368 10400 ?        Ss   Nov28   0:02 postgres: walwriter 
+999      1767830  0.0  0.0 221964  9324 ?        Ss   Nov28   0:04 postgres: autovacuum launcher 
+999      1767831  0.0  0.0 221952  8648 ?        Ss   Nov28   0:00 postgres: logical replication launcher 
+999      1768435  0.0  0.0 226244 24724 ?        Ss   Nov28   0:07 postgres: postgres kb_manager 172.30.110.5(54676) idle
+999      2987088  0.0  0.0 225616 20332 ?        Ss   Nov28   0:04 postgres: postgres kb_manager 172.30.110.5(57800) idle

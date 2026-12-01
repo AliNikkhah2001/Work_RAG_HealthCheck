@@ -1,0 +1,299 @@
+{
+  "schema_version": "random-qa/v1",
+  "seed": 1796055949,
+  "n": 10,
+  "pool_size": 30,
+  "results": [
+    {
+      "question": "اگر فکر می کنم اطلاعات گزارش اعتباری من اشتباه است، چه کاری باید انجام بدهم؟",
+      "expected_answer_preview": "لطفا جهت راهنمایی برای اصلاح اطلاعات گزارش اعتبارسنجی خود به سامانه پشتیبانی شرکت اعتبارسنجی ایران مراجعه فرمایید:\nwww.Support.ics24.ir",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 37.8,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 293.1,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 330.9
+    },
+    {
+      "question": "شرکت اعتبارسنجی ایران را معرفی کن.",
+      "expected_answer_preview": "شرکت اعتبارسنجی ایران (سهامی خاص) در آبان‌ماه ۱۳۸۵ بر اساس ماده (۵) قانون تسهیل اعطای تسهیلات بانکی و آیین‌نامه نظام سنجش اعتبار تأسیس شده است.\nارزش‌های محوری شرکت شامل «بی‌طرفی»، «رعایت محرمانگی اطلاعات» و «دقت و درستی» است. مأموریت اصلی شرکت نیز ایجاد اعتماد در بازارها، اقتصاد و جامعه از طریق تحلی",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 12.4,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 253.0,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 265.4
+    },
+    {
+      "question": "چگونه می توانم امتیازم را افزایش دهم؟",
+      "expected_answer_preview": "اگر در حال حاضر وام در جریان دارید: کلید اصلی افزایش امتیاز، تداوم رفتار اعتباری مثبت است. پرداخت منظم و به‌موقع اقساط، تسویه بدهی‌های سررسید شده پرداخت نشده، رفع سوءاثر چک‌ها، جلوگیری از برگشت چک، پرداخت بدهی مالیاتی و پرداخت مبلغ محکومیت مالی، مهم‌ترین عوامل افزایش امتیاز و رتبه اعتباری هستند.\nاگر",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 12.3,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 207.7,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 220.0
+    },
+    {
+      "question": "چه عواملی امتیاز اعتباری من را کاهش می‌دهد؟",
+      "expected_answer_preview": "به‌طور خلاصه، هر رفتاری که از دید نظام مالی کشور نشان‌دهنده‌ی افزایش ریسک عدم ایفای تعهدات باشد، باعث کاهش امتیاز اعتباری خواهد شد. در نتیجه:\nهرگونه تأخیر در پرداخت اقساط تسهیلات، حتی کوتاه‌مدت، می‌تواند امتیاز را کاهش دهد. همچنین وجود سابقه چک برگشتی و تاخیر در رفع سوءاثر آن، امتیاز شما را کاهش می ",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 20.4,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 262.3,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 282.8
+    },
+    {
+      "question": "خطوط قرمز امتیاز اعتباری چیست؟",
+      "expected_answer_preview": "خطوط قرمز رفتارهایی هستند که باعث می شود شخص کمترین امتیاز ممکن را دریافت کند.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 20.1,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 213.1,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 233.2
+    },
+    {
+      "question": "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "expected_answer_preview": "در این حالت، از داده‌های جایگزین مثل صدک درآمدی، سوابق مالیاتی و وضعیت ضمانت شما جهت محاسبه امتیاز اعتباری استفاده می شود و در این حالت، رتبه شما بین C1 تا C3 است.\nپس از ۵ ماه پرداخت قسط، امتیاز شما بر اساس مدل اصلی محاسبه خواهد شد و در صورت بازپرداخت به موقع اقساط، رتبه شما از C فراتر می رود.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 19.5,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 212.3,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 231.8
+    },
+    {
+      "question": "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+      "expected_answer_preview": "امتیاز و رتبه اعتباری، حاصل محاسبات آماری و مدل‌های هوش مصنوعی و بر اساس سوابق مالی شماست. به همین دلیل، امکان اعتراض مستقیم به عدد امتیاز یا تغییر آن توسط کارشناسان ما وجود ندارد. امتیاز شما تنها در صورتی تغییر می‌کند که اطلاعات درج‌شده در گزارش شما به روز و یا اصلاح شوند.\nهمچنین، در گزارش اعتباری ",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 20.1,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 269.9,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 290.0
+    },
+    {
+      "question": "اطلاعات موجود در گزارش اعتباری هر چند وقت یک‌بار به روزرسانی می‌شوند؟",
+      "expected_answer_preview": "اطلاعات مربوط به وام‌ها و تسهیلات بانکی به‌صورت ماهانه از سوی بانک‌ها ارسال و به روز می‌شود؛ اما اطلاعات چک‌های برگشتی، بدهی‌های مالیاتی و احکام قضایی ظرف ۲۴ ساعت پس از تغییر یا رفع سوءاثر به روزرسانی می‌گردند.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 20.1,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 263.7,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 283.8
+    },
+    {
+      "question": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "expected_answer_preview": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران به شرح زیر است:\nدکتر رضا قاسم پور: مدیرعامل شرکت اعتبارسنجی ایران. این شخص دانش‌آموخته دکتری ریاضی کاربردی و کارشناسی ارشد اقتصاد از دانشگاه تهران بوده و پیش از این مدیر طرح و برنامه بانک رفاه کارگران و عضو هیئت مدیره شرکت اعتبارسنجی ایران بوده است.\nدر دوره مدی",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 17.2,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 284.8,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 302.0
+    },
+    {
+      "question": "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
+      "expected_answer_preview": "چک برگشتی رفع‌سوءاثرنشده جزئی از خطوط قرمز اعتباری است و امتیاز چک صادرکننده را مستقیماً به حداقل ممکن یعنی عدد ۱ (رتبه E3) می‌رساند. اما پس از رفع سوءاثر، فرد از این وضعیت خارج شده و اثر منفی سابقه آن ظرف ۵ سال به تدریج کاهش می‌یابد.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 13.8,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 210.1,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 224.0
+    }
+  ],
+  "summary": {
+    "schema_version": "qa-latency/v1",
+    "count": 10,
+    "passed": 0,
+    "failed": 10,
+    "e2e": {
+      "n": 10,
+      "avg_ms": 266.4,
+      "p50_ms": 282.8,
+      "p95_ms": 302.0,
+      "max_ms": 330.9
+    },
+    "retrieval": {
+      "n": 10,
+      "avg_ms": 19.4,
+      "p50_ms": 20.1,
+      "p95_ms": 20.4,
+      "max_ms": 37.8
+    },
+    "generation": {
+      "n": 10,
+      "avg_ms": 247.0,
+      "p50_ms": 262.3,
+      "p95_ms": 284.8,
+      "max_ms": 293.1
+    },
+    "stages": {},
+    "questions": [
+      "اگر فکر می کنم اطلاعات گزارش اعتباری من اشتباه است، چه کاری باید انجام بدهم؟",
+      "شرکت اعتبارسنجی ایران را معرفی کن.",
+      "چگونه می توانم امتیازم را افزایش دهم؟",
+      "چه عواملی امتیاز اعتباری من را کاهش می‌دهد؟",
+      "خطوط قرمز امتیاز اعتباری چیست؟",
+      "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+      "اطلاعات موجود در گزارش اعتباری هر چند وقت یک‌بار به روزرسانی می‌شوند؟",
+      "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟"
+    ],
+    "seed": 1796055949
+  }
+}

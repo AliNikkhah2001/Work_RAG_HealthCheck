@@ -1,0 +1,299 @@
+{
+  "schema_version": "random-qa/v1",
+  "seed": 1796007657,
+  "n": 10,
+  "pool_size": 30,
+  "results": [
+    {
+      "question": "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
+      "expected_answer_preview": "بانک‌ها و دیگر وام دهندگان طبق قانون ملزم به استفاده از ابزار اعتبارسنجی هستند، اما تصمیم نهایی برای اعطای وام با خود بانک است. بسته به سیاست‌های داخلی هر بانک، ممکن است با وجود رتبه پایین، با دریافت ضمانت و وثیقه بیشتر به شما تسهیلات اعطا شود.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 39.9,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 232.8,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 272.7
+    },
+    {
+      "question": "خطوط قرمز امتیاز اعتباری برای افراد چیست؟",
+      "expected_answer_preview": "هر یک از موارد زیر در زمان استعلام، امتیاز شما را به ۲۵۰ و رتبه‌تان را به E3 می‌رساند:\n1-چک برگشتی رفع سوءاثر نشده\n2-بدهی مالیاتی (برای دریافت جزئیات بیشتر درباره پرونده های مالیاتی خود، به وبسایت my.tax.gov مراجعه کنید)\n3-محکومیت مالی اجرانشده\n4-ورشکستگی و اعسار\n5-اقساط معوق و مشکوک‌الوصول\n6-تاخیر ",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 9.9,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 178.4,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 188.3
+    },
+    {
+      "question": "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+      "expected_answer_preview": "سوابق تسهیلاتی، چک و مالیاتی شرکت‌ها تا ۵ سال در پایگاه داده محاسبه می‌شود. اما با گذشت زمان اثر مثبت و منفی آن‌ کمرنگ‌تر شده و پس از ۵ سال کلاً حذف می‌گردند.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 8.2,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 219.6,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 227.8
+    },
+    {
+      "question": "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+      "expected_answer_preview": "امتیاز و رتبه اعتباری، حاصل محاسبات آماری و مدل‌های هوش مصنوعی و بر اساس سوابق مالی شماست. به همین دلیل، امکان اعتراض مستقیم به عدد امتیاز یا تغییر آن توسط کارشناسان ما وجود ندارد. امتیاز شما تنها در صورتی تغییر می‌کند که اطلاعات درج‌شده در گزارش شما به روز و یا اصلاح شوند.\nهمچنین، در گزارش اعتباری ",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 9.2,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 223.0,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 232.1
+    },
+    {
+      "question": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "expected_answer_preview": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران به شرح زیر است:\nدکتر رضا قاسم پور: مدیرعامل شرکت اعتبارسنجی ایران. این شخص دانش‌آموخته دکتری ریاضی کاربردی و کارشناسی ارشد اقتصاد از دانشگاه تهران بوده و پیش از این مدیر طرح و برنامه بانک رفاه کارگران و عضو هیئت مدیره شرکت اعتبارسنجی ایران بوده است.\nدر دوره مدی",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 9.3,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 222.4,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 231.8
+    },
+    {
+      "question": "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "expected_answer_preview": "در این حالت، از داده‌های جایگزین مثل صدک درآمدی، سوابق مالیاتی و وضعیت ضمانت شما جهت محاسبه امتیاز اعتباری استفاده می شود و در این حالت، رتبه شما بین C1 تا C3 است.\nپس از ۵ ماه پرداخت قسط، امتیاز شما بر اساس مدل اصلی محاسبه خواهد شد و در صورت بازپرداخت به موقع اقساط، رتبه شما از C فراتر می رود.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 9.9,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 173.4,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 183.2
+    },
+    {
+      "question": "چگونه با شرکت اعتبارسنجی ایران تماس بگیرم؟",
+      "expected_answer_preview": "برای تماس با واحد ارتباط با مشتریان شرکت اعتبارسنجی ایران با شماره ۰۲۱۴۱۵۲۲۲۲۲ تماس بگیرید.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 8.4,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 168.9,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 177.3
+    },
+    {
+      "question": "امتیاز اعتباری چیست و با رتبه اعتباری چه تفاوتی دارد؟",
+      "expected_answer_preview": "امتیاز اعتباری یک عدد بین ۲۵۰ تا ۹۰۰ است که نشان می دهد شخص یا کسب و کار چقدر در بازپرداخت تعهدات خود خوش حساب است و ریسک اعتباری اش چقدر است. رتبه، در واقع دسته‌بندی همین امتیاز است (از A1 به عنوان بهترین تا E3 به عنوان ضعیف‌ترین.)",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 8.7,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 181.3,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 190.0
+    },
+    {
+      "question": "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
+      "expected_answer_preview": "دکتر رضا قاسم‌پور در حال حاضر مدیرعامل شرکت اعتبارسنجی ایران است. این شخص دانش‌آموخته دکتری ریاضی کاربردی و کارشناسی ارشد اقتصاد از دانشگاه تهران بوده و پیش از این مدیر طرح و برنامه بانک رفاه کارگران و عضو هیئت مدیره شرکت اعتبارسنجی ایران بوده است.\nدر دوره مدیریت این شخص، نسخه جدید مدل امتیازدهی اعت",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 9.3,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 193.0,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 202.3
+    },
+    {
+      "question": "خطوط قرمز امتیاز اعتباری برای کسب و کارها چیست؟",
+      "expected_answer_preview": "هر یک از موارد زیر در زمان استعلام، امتیاز شرکت را به ۲۵۰ (حداقل امتیاز ممکن) می‌رساند:\n1-چک برگشتی رفع سوءاثر نشده\n2-بدهی مالیاتی\n3-محکومیت مالی\n4-ورشکستگی و اعسار\n5-اقساط معوق و مشکوک‌الوصول",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 15.1,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 195.0,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 210.1
+    }
+  ],
+  "summary": {
+    "schema_version": "qa-latency/v1",
+    "count": 10,
+    "passed": 0,
+    "failed": 10,
+    "e2e": {
+      "n": 10,
+      "avg_ms": 211.6,
+      "p50_ms": 210.1,
+      "p95_ms": 232.1,
+      "max_ms": 272.7
+    },
+    "retrieval": {
+      "n": 10,
+      "avg_ms": 12.8,
+      "p50_ms": 9.3,
+      "p95_ms": 15.1,
+      "max_ms": 39.9
+    },
+    "generation": {
+      "n": 10,
+      "avg_ms": 198.8,
+      "p50_ms": 195.0,
+      "p95_ms": 223.0,
+      "max_ms": 232.8
+    },
+    "stages": {},
+    "questions": [
+      "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
+      "خطوط قرمز امتیاز اعتباری برای افراد چیست؟",
+      "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+      "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+      "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "چگونه با شرکت اعتبارسنجی ایران تماس بگیرم؟",
+      "امتیاز اعتباری چیست و با رتبه اعتباری چه تفاوتی دارد؟",
+      "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
+      "خطوط قرمز امتیاز اعتباری برای کسب و کارها چیست؟"
+    ],
+    "seed": 1796007657
+  }
+}

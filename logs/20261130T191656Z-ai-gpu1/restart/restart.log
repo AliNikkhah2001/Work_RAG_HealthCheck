@@ -1,0 +1,32 @@
+Restart attempt at 2026-11-30T19:17:05Z
+Machine type: production_gpu
+Detected stack mode: compose
+
+--- Production GPU mode: compose stack restart ---
+Bringing up compose stack dana-prod with /splunk-data/production/Work_Credit-RAG_Phase1/deploy/compose/.env.prod
+ Container dana-prod-postgres-1 Running 
+ Container dana-prod-kb-1 Running 
+ Container dana-prod-guardrails-1 Running 
+ Container dana-prod-orchestrator-1 Running 
+ Container dana-prod-tracing-1 Running 
+ Container dana-prod-redis-1 Starting 
+ Container dana-prod-redis-1 Started 
+ Container dana-prod-postgres-1 Waiting 
+ Container dana-prod-redis-1 Waiting 
+ Container dana-prod-postgres-1 Healthy 
+ Container dana-prod-redis-1 Healthy 
+ Container dana-prod-guardrails-1 Waiting 
+ Container dana-prod-kb-1 Waiting 
+ Container dana-prod-guardrails-1 Healthy 
+ Container dana-prod-kb-1 Healthy 
+ Container dana-prod-orchestrator-1 Waiting 
+ Container dana-prod-orchestrator-1 Healthy 
+ Container dana-prod-webui-1 Starting 
+ Container dana-prod-webui-1 Started 
+[0;32m[OK][0m   compose up succeeded
+ Container dana-jenkins-prod Running 
+[0;32m[OK][0m   jenkins compose up succeeded
+y 
+ Container dana-prod-webui-1 Starting 
+ Container dana-prod-webui-1 Started 
+ Container dana-jenkins-prod Running 

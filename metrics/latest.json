@@ -1,13 +1,13 @@
 {
   "schema_version": "metrics-point/v1",
-  "ts": "2026-11-21T01:05:18Z",
-  "run_id": "20261121T010518Z-ai-gpu1",
+  "ts": "2026-12-01T02:25:06Z",
+  "run_id": "20261201T022506Z-ai-gpu1",
   "machine": "ai-gpu1",
-  "status": "HEALTHY",
+  "status": "DEGRADED",
   "core_up": 4,
   "core_total": 4,
   "services": {
-    "manager": "up",
+    "manager": "down",
     "kb": "up",
     "guardrails": "up",
     "orchestrator": "up",
@@ -16,7 +16,7 @@
     "webui": "up",
     "jenkins": "up",
     "service:8088": "up",
-    "service-8010": "up",
+    "service-8010": "down",
     "service-8001": "up",
     "service-8002": "up",
     "service-8003": "up",
@@ -26,7 +26,7 @@
     "service:13100": "up"
   },
   "http": {
-    "manager": "200",
+    "manager": "000",
     "kb": "200",
     "guardrails": "200",
     "orchestrator": "200",
@@ -35,7 +35,7 @@
     "webui": "200",
     "jenkins": "200",
     "service:8088": "200",
-    "service-8010": "200",
+    "service-8010": "000",
     "service-8001": "200",
     "service-8002": "200",
     "service-8003": "200",
@@ -45,9 +45,9 @@
     "service:13100": "200"
   },
   "qa": null,
-  "kb_match": "match",
-  "latency_e2e_p50_ms": 13252.2,
-  "jenkins_healthy": true,
+  "kb_match": "mismatch",
+  "latency_e2e_p50_ms": 408.9,
+  "jenkins_healthy": false,
   "gpu_util_pct": 0.0,
-  "mem_used_mb": 98304.0
+  "mem_used_mb": 28672.0
 }

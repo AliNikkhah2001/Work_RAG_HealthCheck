@@ -1,0 +1,152 @@
+utc=2026-11-30T07:05:19Z
+hostname=ai-gpu1
+user=root
+uid=0
+Linux ai-gpu1 6.8.0-149-generic #149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:21:10 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+ 07:05:19 up 4 days, 15:58,  1 user,  load average: 1.87, 1.80, 1.93
+--- nvidia-smi ---
+Mon Nov 30 07:05:19 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H200 NVL                Off |   00000000:03:00.0 Off |                    0 |
+| N/A   28C    P0             92W /  600W |    5864MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA H200 NVL                Off |   00000000:03:01.0 Off |                    0 |
+| N/A   24C    P0             70W /  600W |       4MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A         1919557      C   python                                  980MiB |
+|    0   N/A  N/A         1928919      C   python                                 1174MiB |
+|    0   N/A  N/A         1950613      C   python                                 2704MiB |
+|    0   N/A  N/A         1973798      C   python                                  980MiB |
++-----------------------------------------------------------------------------------------+
+--- docker ps -a (all containers, up and down) ---
+NAMES                        STATUS                      IMAGE                                          PORTS
+dana-prod-redis-1            Created                     redis:7-alpine                                 
+dana-prod-webui-1            Created                     rag-webui:local                                
+rag-embed-prod-8003          Up 41 hours (healthy)       rag-embed:production                           0.0.0.0:8003->8001/tcp, [::]:8003->8001/tcp
+rag-embed-prod-8002          Up 41 hours (healthy)       rag-embed:production                           0.0.0.0:8002->8001/tcp, [::]:8002->8001/tcp
+rag-embed-prod-8001          Up 42 hours (healthy)       rag-embed:production                           0.0.0.0:8001->8001/tcp, [::]:8001->8001/tcp
+rag-embed-test-8001          Up 42 hours (healthy)       local-h200:5000/rag-embed:b1d48b6              127.0.0.1:18001->8001/tcp
+dana-prod-postgres-1         Up 43 hours (healthy)       pgvector/pgvector:pg16                         127.0.0.1:15432->5432/tcp
+dana-prod-orchestrator-1     Up 43 hours (healthy)       rag-orchestrator:local                         127.0.0.1:8100->8100/tcp
+dana-prod-kb-1               Up 43 hours (healthy)       rag-kb:local                                   127.0.0.1:8000->8000/tcp
+dana-prod-guardrails-1       Up 43 hours (healthy)       rag-guardrails:local                           127.0.0.1:8200->8200/tcp
+dana-prod-tracing-1          Up 43 hours (healthy)       rag-tracing:local                              127.0.0.1:13002->3000/tcp
+dana-webui-prod              Up 4 days (healthy)         rag-webui:dana                                 127.0.0.1:13000->8080/tcp, 192.168.177.10:13000->8080/tcp, 192.168.96.82:13000->8080/tcp
+dana-jenkins-prod            Up 4 days                   dana-jenkins:production                        127.0.0.1:50000->50000/tcp, 127.0.0.1:8085->8080/tcp
+dana-stage-webui-1           Up 4 days (healthy)         4e76b1243fab                                   127.0.0.1:13100->8080/tcp
+dana-stage-orchestrator-1    Up 4 days (healthy)         a865567e3a18                                   127.0.0.1:18100->8100/tcp
+dana-stage-guardrails-1      Up 4 days (healthy)         0f3a49c6bfe2                                   127.0.0.1:18200->8200/tcp
+dana-stage-kb-1              Up 4 days (healthy)         e3e94a77cac2                                   127.0.0.1:18000->8000/tcp
+dana-stage-litellm-1         Up 4 days (healthy)         ghcr.io/berriai/litellm:main-latest            127.0.0.1:14000->4000/tcp
+dana-stage-redis-1           Up 4 days (healthy)         redis:7-alpine                                 127.0.0.1:26379->6379/tcp
+dana-stage-postgres-1        Up 4 days (healthy)         pgvector/pgvector:pg16                         127.0.0.1:25432->5432/tcp
+dana-stage-tracing-1         Up 4 days (healthy)         129c506c7412                                   127.0.0.1:13001->3000/tcp
+pgvector-kb-prod             Up 4 days                   pgvector/pgvector:pg16                         127.0.0.1:5432->5432/tcp
+redis-kb-prod                Up 4 days                   redis:7-alpine                                 127.0.0.1:16379->6379/tcp
+rag-embed-prod-8003-old      Exited (137) 41 hours ago   b8a783f99485                                   
+rag-embed-prod-8002-old      Exited (137) 41 hours ago   b8a783f99485                                   
+rag-embed-prod-8001-backup   Exited (137) 42 hours ago   b8a783f99485                                   
+rag-guardrails-test          Exited (0) 2 weeks ago      b085264f0ac7                                   
+rag-embed-test-8004          Exited (137) 2 weeks ago    b8a783f99485                                   
+rag-embed-test-8005          Exited (137) 2 weeks ago    b8a783f99485                                   
+rag-embed-test-8006          Exited (137) 2 weeks ago    b8a783f99485                                   
+rag-tracing-test             Exited (0) 2 weeks ago      edffec18b032                                   
+rag-manager-test             Exited (0) 2 weeks ago      f3811bed0f03                                   
+prometheus-test              Exited (0) 2 weeks ago      prom/prometheus:v2.52.0                        
+litellm-proxy                Exited (0) 2 weeks ago      ghcr.io/berriai/litellm:main-latest            
+otel-test                    Exited (0) 2 weeks ago      otel/opentelemetry-collector-contrib:0.105.0   
+jaeger-test                  Exited (0) 2 weeks ago      jaegertracing/all-in-one:latest                
+grafana-test                 Exited (0) 2 weeks ago      grafana/grafana:11.2.0                         
+node-exporter-test           Exited (143) 2 weeks ago    prom/node-exporter:v1.8.1                      
+milvus-test                  Exited (134) 2 weeks ago    milvusdb/milvus:latest                         
+--- df -h ---
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              101G  3.5M  101G   1% /run
+efivarfs                           256K   63K  189K  25% /sys/firmware/efi/efivars
+/dev/mapper/ubuntu--vg-ubuntu--lv   48G   34G   12G  75% /
+tmpfs                              504G     0  504G   0% /dev/shm
+tmpfs                              5.0M     0  5.0M   0% /run/lock
+/dev/sda2                          2.0G  202M  1.6G  12% /boot
+/dev/sda1                          1.1G  6.2M  1.1G   1% /boot/efi
+/dev/sdb1                          6.0T  2.2T  3.6T  38% /splunk-data
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/3c2df56c04d6ddaae6b7988b83b6ac135a94986a8671a02c8919b715c2fa7a90
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/f310a9ceb2b6d5a0cb0e411dfb3156223ce8111f8633ae0ca795aed4626091f6
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/83c268ecbc989e704658c649f7d4660bb29b0760bf35fb2bbaa953e41498463d
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/44147e2be732d57e53abaa887192ca9dcae187399ce69518b84c8d375d9bcd0a
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/507d7b5e80dddfd5a76fee257873355e989381eadcb962659c57564c30f08cd8
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/a996437ff572357655a1e355bb46b6ecf89467dd136277a3e6f7e09dee60a399
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/43849738f3ae2ecc07f8a02f3ed90847c52c1eb559ff7d9c9c4b98b72ee47c1f
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/19c642bd0344599417057ca47b4ed0d97b3eb13623bc93d8aca65b15df9ea6c5
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/a83a323a13167ab0a48001a455cba7754e498ec6301aca10461de12e3a83a8d0
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/fdc13643c5775c55c8a3855d30c5a47205877493a91762b0392eb54a0e5684ca
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/a1defda1f8cd37cc69f58f88fb1b01cab7b3ec7073a2548c9f68ec6629b43203
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/7ac8e5347529de03da5cb73b4f5e27c21fee0e6dbade88aa299dab4f975e7797
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/4d2624883f966730dc60d04166acac404cd6f8ea18f7fc6b82c68dfd2d4cbb05
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/a3e6ffb53a98c2f29972c345338922fe2b3d8896cf09e4f642a94d83097e7ae9
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/425010ef184ce33f171c7d4fcf51fe9262d3cdf0d03667ec4214b5e3e084a20d
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/b669d9cc34797712b5a4a1e5266737b536ee55129b955f998912540c3695550f
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/ffb22e49b86512ec10f840b938711d9f7890392435f0429ccd1fb77a5fd97d7e
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/d192f84de4c1dc027c9e2dcffa0e4877380a0f63a42a9fb81ff77363eb4a32b4
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/2f90e5eff1e2b3887838fd9d875068116110d68e188358e72479a2a6d0a99f01
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/865a09d526b1b2e6db828fef28b549d8f930f37cffea85f3e5f4b4408322de29
+overlay                            6.0T  2.2T  3.6T  38% /splunk-data/v1/docker-data/rootfs/overlayfs/d4c486684ce56f20b5e5934b2f8454b3076d19f236d97d8ced13275d75389397
+tmpfs                              101G   20K  101G   1% /run/user/1005
+--- free -h ---
+               total        used        free      shared  buff/cache   available
+Mem:           1.0Ti        27Gi       967Gi       431Mi        20Gi       980Gi
+Swap:          8.0Gi          0B       8.0Gi
+--- git state ---
+git_umbrella=2578997
+git_ss=005dbda
+last_good=2578997c77df60f14efb81e6160b095c67afd1c4
+deployed=none
+--- release / deploy identity ---
+--- last reboots/shutdowns ---
+dadbeh   pts/0        192.168.107.97   Mon Nov 30 06:54   still logged in
+yadegari pts/1        192.168.107.97   Mon Nov 30 05:56 - 06:28  (00:31)
+dadbeh   pts/1        192.168.107.97   Mon Nov 30 05:40 - 05:56  (00:15)
+dadbeh   pts/0        192.168.107.97   Mon Nov 30 05:30 - 06:06  (00:36)
+dadbeh   pts/0        192.168.107.97   Mon Nov 30 05:06 - 05:28  (00:22)
+dadbeh   pts/0        192.168.107.97   Mon Nov 30 04:54 - 05:02  (00:07)
+yadegari pts/0        192.168.107.97   Sun Nov 29 13:28 - 14:13  (00:44)
+dadbeh   pts/0        192.168.107.97   Sat Nov 28 13:54 - 14:30  (00:35)
+dadbeh   pts/0        192.168.107.97   Sat Nov 28 13:01 - 13:54  (00:53)
+yadegari pts/1        192.168.107.97   Sat Nov 28 12:41 - 12:43  (00:02)
+dadbeh   pts/0        192.168.107.97   Sat Nov 28 12:06 - 13:00  (00:54)
+dadbeh   pts/0        192.168.107.97   Sat Nov 28 11:47 - 12:05  (00:18)
+dadbeh   pts/0        192.168.107.97   Sat Nov 28 11:46 - 11:47  (00:00)
+dadbeh   pts/0        192.168.107.97   Sat Nov 28 11:39 - 11:46  (00:07)
+dadbeh   pts/0        192.168.107.97   Sat Nov 28 11:38 - 11:38  (00:00)
+dadbeh   pts/0        192.168.107.97   Sat Nov 28 11:30 - 11:38  (00:08)
+dadbeh   pts/0        192.168.107.97   Sat Nov 28 10:49 - 11:19  (00:30)
+dadbeh   pts/1        192.168.107.97   Sat Nov 28 10:07 - 10:48  (00:41)
+dadbeh   pts/1        192.168.107.97   Sat Nov 28 10:05 - 10:07  (00:01)
+yadegari pts/0        192.168.107.97   Sat Nov 28 08:40 - 10:08  (01:28)
+yadegari pts/0        192.168.107.97   Sat Nov 28 07:34 - 08:01  (00:26)
+yadegari pts/0        192.168.107.97   Sat Nov 28 06:32 - 06:40  (00:08)
+yadegari pts/0        192.168.107.97   Sat Nov 28 05:22 - 06:19  (00:56)
+runlevel (to lvl 5)   6.8.0-149-generi Wed Nov 25 15:07   still running
+infra    pts/0        192.168.107.97   Wed Nov 25 15:07 - 15:24  (00:16)
+reboot   system boot  6.8.0-149-generi Wed Nov 25 15:06   still running
+yadegari pts/0        192.168.107.97   Tue Nov 24 13:03 - 15:42  (02:38)
+yadegari pts/1        192.168.107.97   Tue Nov 24 12:31 - 12:31  (00:00)
+yadegari pts/0        192.168.107.97   Tue Nov 24 12:09 - 13:01  (00:52)
+yadegari pts/0        192.168.107.97   Mon Nov 23 09:44 - 09:51  (00:07)
+last: write error
+last unavailable
+--- detected stack mode ---
+detected_mode=compose
