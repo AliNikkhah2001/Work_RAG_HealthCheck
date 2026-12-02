@@ -1,12 +1,12 @@
-# GPU Full Recovery Report — `20261202T073204Z-ai-gpu1`
+# GPU Full Recovery Report — `20261202T081722Z-ai-gpu1`
 
 | Field | Value |
 |------|------|
-| UTC | 2026-12-02T07:52:34Z |
+| UTC | 2026-12-02T08:33:55Z |
 | Host | ai-gpu1 |
 | Status | **DEGRADED** |
 | Mode | `compose` |
-| Umbrella HEAD | 2578997 |
+| Umbrella HEAD | 6334e4b |
 | last_good | 2578997c77df60f14efb81e6160b095c67afd1c4 |
 | deployed | none |
 | QA | 0 / 10 chat passes |
@@ -62,7 +62,7 @@ random_qa_7 http=000
 random_qa_8 http=000
 random_qa_9 http=000
 random_qa_10 http=000
-random_qa_batch passed=0/10 seed=1796196768
+random_qa_batch passed=0/10 seed=1796199485
 qa_pass=0/10
 ```
 
@@ -94,13 +94,13 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
 
 === KB search API health ===
 {
-    "status": "ok",
+    "status": "degraded",
     "db_mode": "pgvector",
     "db_driver": "asyncpg",
     "db_url": "postgres:5432/kb_manager",
     "db_ok": true,
-    "doc_count": 0,
-    "chunk_count": 0,
+    "doc_count": 21,
+    "chunk_count": 1319,
     "reranker_ok": false,
     "embed_backend": "local",
     "reranker_backend": "local",
@@ -164,12 +164,12 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
 
 ## Post-restart processes
 ```
-root        4034  0.2  0.0  58284 49196 ?        Ss   Dec01   3:45 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-999         4620  0.0  0.0 17247808 367312 ?     Ss   Dec01   0:05 postgres
-999         4970  0.0  0.0 220368 29564 ?        Ss   Dec01   0:28 postgres
+root        4034  0.2  0.0  58284 49196 ?        Ss   Dec01   3:52 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999         4620  0.0  0.0 17247808 367312 ?     Ss   Dec01   0:06 postgres
+999         4970  0.0  0.0 220368 29564 ?        Ss   Dec01   0:29 postgres
 root        4982  0.0  0.0   2564  1424 ?        Ss   Dec01   0:05 /usr/bin/tini -- /usr/local/bin/jenkins.sh
-root        5041  0.8  0.0 3816732 355552 ?      Ssl  Dec01  12:35 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-root        5974  0.4  0.0 42786400 742928 ?     Sl   Dec01   6:41 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
+root        5041  0.8  0.0 3808536 355208 ?      Ssl  Dec01  12:58 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root        5974  0.5  0.1 42799452 1261044 ?    Sl   Dec01   7:28 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
 999         5999  0.0  0.0 17247940 139044 ?     Ss   Dec01   0:00 postgres: checkpointer 
 999         6000  0.0  0.0 17247964 137392 ?     Ss   Dec01   0:01 postgres: background writer 
 999         6002  0.0  0.0 17247808 22604 ?      Ss   Dec01   0:01 postgres: walwriter 
@@ -181,17 +181,18 @@ root        5974  0.4  0.0 42786400 742928 ?     Sl   Dec01   6:41 java -Duser.h
 999         6330  0.0  0.0 221964  9060 ?        Ss   Dec01   0:01 postgres: autovacuum launcher 
 999         6331  0.0  0.0 221952  8248 ?        Ss   Dec01   0:00 postgres: logical replication launcher 
 999         6534  0.0  0.0 225728 19804 ?        Ss   Dec01   0:05 postgres: postgres kb_manager 172.30.101.5(52014) idle
-root      714577  0.2  0.0  59288 50924 ?        Ss   Dec01   3:03 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-999       714580  0.0  0.0 220368 29348 ?        Ss   Dec01   0:23 postgres
-999       714917  0.0  0.0 220500  8696 ?        Ss   Dec01   0:00 postgres: checkpointer 
-999       714920  0.0  0.0 220524  7256 ?        Ss   Dec01   0:00 postgres: background writer 
-999       714926  0.0  0.0 220368 10268 ?        Ss   Dec01   0:00 postgres: walwriter 
+root      714577  0.2  0.0  59288 50924 ?        Ss   Dec01   3:10 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999       714580  0.0  0.0 220368 29348 ?        Ss   Dec01   0:24 postgres
+999       714917  0.0  0.0 220500 12992 ?        Ss   Dec01   0:00 postgres: checkpointer 
+999       714920  0.0  0.0 220524  7536 ?        Ss   Dec01   0:00 postgres: background writer 
+999       714926  0.0  0.0 220368 10348 ?        Ss   Dec01   0:00 postgres: walwriter 
 999       714928  0.0  0.0 221964  8992 ?        Ss   Dec01   0:01 postgres: autovacuum launcher 
 999       714929  0.0  0.0 221952  8452 ?        Ss   Dec01   0:00 postgres: logical replication launcher 
-999       716209  0.0  0.0 225736 20164 ?        Ss   Dec01   0:03 postgres: postgres kb_manager 172.30.110.6(52536) idle
-root      717364  1.0  0.0 4948184 375024 ?      Ssl  Dec01  11:14 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-999      1233085  0.0  0.0 225680 19792 ?        Ss   Dec01   0:02 postgres: postgres kb_manager 172.30.110.6(53848) idle
-root     3072722  0.2  0.0  37572 24764 ?        SN   07:24   0:01 python3 /splunk-data/production/Work_Credit-RAG_Phase1/scripts/monitor/shoot_gallery.py --out /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261202T071918Z-ai-gpu1/screenshots --delay 10 --jenkins-pass-file /splunk-data/production/.jenkins-admin-pass
+999       716209  0.0  0.0 225932 29884 ?        Ss   Dec01   0:03 postgres: postgres kb_manager 172.30.110.6(52536) idle
+999      1233085  0.0  0.0 225680 25456 ?        Ss   Dec01   0:02 postgres: postgres kb_manager 172.30.110.6(53848) idle
+root     3176249  0.0  0.0   2676   924 ?        S    08:10   0:00 sh -c (cp '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/script.sh' '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/script.sh.copy'; { while [ -d '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6' -a \! -f '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/jenkins-result.txt' ]; do touch '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/jenkins-log.txt'; sleep 3; done } & jsc=durable-d74b3d294fff101c6bf72dbdea942708349402a8ada9fbbe9abfcba23007f3de; JENKINS_SERVER_COOKIE=$jsc 'sh' -xe  '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/script.sh.copy' > '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/jenkins-log.txt' 2>&1; echo $? > '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/jenkins-result.txt.tmp'; mv '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/jenkins-result.txt.tmp' '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/jenkins-result.txt'; wait) >&- 2>&- &
+root     3176251  0.0  0.0   2676   872 ?        S    08:10   0:00 sh -c (cp '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/script.sh' '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/script.sh.copy'; { while [ -d '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6' -a \! -f '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/jenkins-result.txt' ]; do touch '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/jenkins-log.txt'; sleep 3; done } & jsc=durable-d74b3d294fff101c6bf72dbdea942708349402a8ada9fbbe9abfcba23007f3de; JENKINS_SERVER_COOKIE=$jsc 'sh' -xe  '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/script.sh.copy' > '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/jenkins-log.txt' 2>&1; echo $? > '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/jenkins-result.txt.tmp'; mv '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/jenkins-result.txt.tmp' '/splunk-data/production/Work_Credit-RAG_Phase1/.ci-workspace@tmp/durable-d81533d6/jenkins-result.txt'; wait) >&- 2>&- &
+root     3195135 56.0  0.0 2259496 348796 ?      Ssl  08:17   0:16 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
 ```
 
 ## How to re-run
@@ -199,4 +200,4 @@ root     3072722  0.2  0.0  37572 24764 ?        SN   07:24   0:01 python3 /splu
 DANA_HOST_REPO=/splunk-data/production/Work_Credit-RAG_Phase1 bash /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/scripts/gpu_full_recover_report.sh
 ```
 
-Artifacts live under `docs/ops/gpu-recover-reports/20261202T073204Z-ai-gpu1/` in Work_RAG-Server-Setup.
+Artifacts live under `docs/ops/gpu-recover-reports/20261202T081722Z-ai-gpu1/` in Work_RAG-Server-Setup.
