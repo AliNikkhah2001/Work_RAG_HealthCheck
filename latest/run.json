@@ -1,23 +1,23 @@
 {
   "schema_version": "health-run/v1",
-  "run_id": "20261202T081722Z-ai-gpu1",
-  "generated_at": "2026-12-02T08:17:22Z",
+  "run_id": "20261202T083030Z-ai-gpu1",
+  "generated_at": "2026-12-02T08:30:30Z",
   "machine": "ai-gpu1",
   "machine_type": "production_gpu",
   "host": {
     "schema_version": "host-inventory/v1",
     "hostname": "ai-gpu1",
-    "ts": "2026-12-02T08:33:50Z",
+    "ts": "2026-12-02T08:48:32Z",
     "ports": [
       {
         "port": 3000,
         "open": false,
-        "connect_ms": 0.2
+        "connect_ms": 0.1
       },
       {
         "port": 3001,
         "open": false,
-        "connect_ms": 0.1
+        "connect_ms": 0.0
       },
       {
         "port": 8000,
@@ -27,12 +27,12 @@
       {
         "port": 8001,
         "open": true,
-        "connect_ms": 0.1
+        "connect_ms": 0.0
       },
       {
         "port": 8002,
         "open": true,
-        "connect_ms": 0.1
+        "connect_ms": 0.0
       },
       {
         "port": 8003,
@@ -42,70 +42,70 @@
       {
         "port": 8010,
         "open": false,
-        "connect_ms": 0.1
+        "connect_ms": 0.0
       },
       {
         "port": 8085,
         "open": true,
-        "connect_ms": 0.1
+        "connect_ms": 0.0
       },
       {
         "port": 8088,
         "open": true,
-        "connect_ms": 0.1
+        "connect_ms": 0.0
       },
       {
         "port": 8100,
         "open": true,
-        "connect_ms": 0.1
+        "connect_ms": 0.0
       },
       {
         "port": 8200,
         "open": true,
-        "connect_ms": 0.1
+        "connect_ms": 0.0
       },
       {
         "port": 9000,
         "open": false,
-        "connect_ms": 0.1
+        "connect_ms": 0.0
       },
       {
         "port": 13000,
         "open": true,
-        "connect_ms": 0.2
+        "connect_ms": 0.0
       },
       {
         "port": 13100,
         "open": true,
-        "connect_ms": 0.3
+        "connect_ms": 0.0
       },
       {
         "port": 18000,
         "open": true,
-        "connect_ms": 0.1
+        "connect_ms": 0.0
       },
       {
         "port": 18100,
         "open": true,
-        "connect_ms": 0.1
+        "connect_ms": 0.0
       },
       {
         "port": 18200,
         "open": true,
-        "connect_ms": 0.1
+        "connect_ms": 0.0
       },
       {
         "port": 50000,
         "open": true,
-        "connect_ms": 0.1
+        "connect_ms": 0.0
       }
     ],
     "memory": {
       "total_mb": 1.0,
       "used_mb": 23552.0,
-      "free_mb": 962560.0,
-      "available_mb": 1007616.0,
-      "raw": "Mem:           1.0Ti        23Gi       940Gi       476Mi        51Gi       984Gi"
+      "free_mb": 953344.0,
+      "available_mb": 1006592.0,
+      "raw": "Mem:           1.0Ti        23Gi       931Gi       426Mi        59Gi       983Gi"
     },
     "disk": [
       {
@@ -140,7 +140,7 @@
         "mem_total_mb": 143771.0,
         "mem_used_mb": 4684.0,
         "util_pct": 0.0,
-        "temp_c": 29.0
+        "temp_c": 28.0
       },
       {
         "index": 1,
@@ -153,27 +153,27 @@
     ],
     "docker": [
       {
+        "name": "dana-prod-kb-1",
+        "image": "rag-kb:tantivy-e85e42371adc",
+        "status": "Up 10 minutes (healthy)",
+        "ports": "0.0.0.0:8000->8000/tcp"
+      },
+      {
         "name": "dana-prod-webui-1",
         "image": "rag-webui:local",
-        "status": "Up 2 minutes (healthy)",
+        "status": "Up 17 minutes (healthy)",
         "ports": "0.0.0.0:13000->8080/tcp"
       },
       {
         "name": "dana-prod-orchestrator-1",
         "image": "rag-orchestrator:local",
-        "status": "Up 3 minutes (healthy)",
+        "status": "Up 17 minutes (healthy)",
         "ports": "0.0.0.0:8100->8100/tcp"
-      },
-      {
-        "name": "dana-prod-kb-1",
-        "image": "rag-kb:local",
-        "status": "Up 3 minutes (healthy)",
-        "ports": "0.0.0.0:8000->8000/tcp"
       },
       {
         "name": "dana-prod-guardrails-1",
         "image": "rag-guardrails:local",
-        "status": "Up 3 minutes (healthy)",
+        "status": "Up 17 minutes (healthy)",
         "ports": "0.0.0.0:8200->8200/tcp"
       },
       {
@@ -275,9 +275,9 @@
     ],
     "listening_raw": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \nudp   UNCONN 0      0         127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=1419,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     \nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=1419,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     \nudp   UNCONN 0      0            0.0.0.0:15000      0.0.0.0:*    users:((\"klnagent\",pid=1844,fd=31))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \nudp   UNCONN 0      0               [::]:15000         [::]:*    users:((\"klnagent\",pid=1844,fd=32))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \ntcp   LISTEN 0      4096       127.0.0.1:18200      0.0.0.0:*    users:((\"docker-proxy\",pid=6176,fd=8))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \ntcp   LISTEN 0      4096       127.0.0.1:18100      0.0.0.0:*    users:((\"docker-proxy\",pid=6073,fd=8))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \ntcp   LISTEN 0      4096       127.0.0.1:18000      0.0.0.0:*    users:((\"docker-proxy\",pid=6112,fd=8))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \ntcp   LISTEN 0      4096       127.0.0.1:25432      0.0.0.0:*    users:((\"docker-proxy\",pid=6250,fd=8))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \ntcp   LISTEN 0      4096       127.0.0.1:26379      0.0.0.0:*    users:((\"docker-proxy\",pid=5822,fd=8))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ",
     "loadavg": [
-      2.41455078125,
-      5.17529296875,
-      4.509765625
+      0.90625,
+      1.4814453125,
+      2.74462890625
     ]
   },
   "mode": "compose",
@@ -473,55 +473,55 @@
       "failed": 10,
       "e2e": {
         "n": 10,
-        "avg_ms": 518.3,
-        "p50_ms": 550.5,
-        "p95_ms": 582.7,
-        "max_ms": 607.8
+        "avg_ms": 359.5,
+        "p50_ms": 354.6,
+        "p95_ms": 442.7,
+        "max_ms": 499.3
       },
       "retrieval": {
         "n": 10,
-        "avg_ms": 173.6,
-        "p50_ms": 183.0,
-        "p95_ms": 227.3,
-        "max_ms": 246.7
+        "avg_ms": 128.4,
+        "p50_ms": 129.3,
+        "p95_ms": 173.3,
+        "max_ms": 204.1
       },
       "generation": {
         "n": 10,
-        "avg_ms": 344.8,
-        "p50_ms": 371.9,
-        "p95_ms": 391.4,
-        "max_ms": 432.3
+        "avg_ms": 231.0,
+        "p50_ms": 228.1,
+        "p95_ms": 269.4,
+        "max_ms": 326.5
       },
       "stages": {},
       "questions": [
         "چگونه با شرکت اعتبارسنجی ایران تماس بگیرم؟",
-        "اگر چک برگشتی من رفع سوء اثر شده باشد، اما همچنان در گزارش اعتباری نمایش داده شود، چه اقداماتی باید انجام دهم تا از گزارش اعتباری من حذف شود؟",
-        "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
-        "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
-        "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
-        "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
-        "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
+        "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+        "اگر فکر می کنم اطلاعات گزارش اعتباری من اشتباه است، چه کاری باید انجام بدهم؟",
+        "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
         "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
-        "چه مواردی باعث می شود امتیاز اعتباری من ۲۵۰ شود؟",
-        "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟"
+        "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
+        "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+        "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+        "هدف از اعتبارسنجی چیست؟",
+        "خطوط قرمز امتیاز اعتباری چیست؟"
       ],
-      "seed": 1796199485
+      "seed": 1796200286
     },
     "random_qa": {
-      "seed": 1796199485,
+      "seed": 1796200286,
       "n": 10,
       "pool_size": 30,
       "questions": [
         "چگونه با شرکت اعتبارسنجی ایران تماس بگیرم؟",
-        "اگر چک برگشتی من رفع سوء اثر شده باشد، اما همچنان در گزارش اعتباری نمایش داده شود، چه اقداماتی باید انجام دهم تا از گزارش اعتباری من حذف شود؟",
-        "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
-        "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
-        "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
-        "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
-        "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
+        "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+        "اگر فکر می کنم اطلاعات گزارش اعتباری من اشتباه است، چه کاری باید انجام بدهم؟",
+        "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
         "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
-        "چه مواردی باعث می شود امتیاز اعتباری من ۲۵۰ شود؟",
-        "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟"
+        "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
+        "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+        "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+        "هدف از اعتبارسنجی چیست؟",
+        "خطوط قرمز امتیاز اعتباری چیست؟"
       ],
       "samples": [
         {
@@ -529,55 +529,31 @@
           "answer_preview": "",
           "passed": false,
           "http": 500,
-          "wall_ms": 582.7,
+          "wall_ms": 440.7,
           "chunks_used": null
         },
         {
-          "question": "اگر چک برگشتی من رفع سوء اثر شده باشد، اما همچنان در گزارش اعتباری نمایش داده شود، چه اقداماتی باید انجام دهم تا از گزارش اعتباری من حذف شود؟",
+          "question": "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
           "answer_preview": "",
           "passed": false,
           "http": 500,
-          "wall_ms": 550.5,
+          "wall_ms": 282.6,
           "chunks_used": null
         },
         {
-          "question": "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
+          "question": "اگر فکر می کنم اطلاعات گزارش اعتباری من اشتباه است، چه کاری باید انجام بدهم؟",
           "answer_preview": "",
           "passed": false,
           "http": 500,
-          "wall_ms": 474.0,
+          "wall_ms": 357.4,
           "chunks_used": null
         },
         {
-          "question": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+          "question": "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
           "answer_preview": "",
           "passed": false,
           "http": 500,
-          "wall_ms": 569.1,
-          "chunks_used": null
-        },
-        {
-          "question": "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
-          "answer_preview": "",
-          "passed": false,
-          "http": 500,
-          "wall_ms": 607.8,
-          "chunks_used": null
-        },
-        {
-          "question": "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
-          "answer_preview": "",
-          "passed": false,
-          "http": 500,
-          "wall_ms": 521.8,
-          "chunks_used": null
-        },
-        {
-          "question": "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
-          "answer_preview": "",
-          "passed": false,
-          "http": 500,
-          "wall_ms": 569.0,
+          "wall_ms": 289.7,
           "chunks_used": null
         },
         {
@@ -585,23 +561,47 @@
           "answer_preview": "",
           "passed": false,
           "http": 500,
-          "wall_ms": 333.0,
+          "wall_ms": 316.9,
           "chunks_used": null
         },
         {
-          "question": "چه مواردی باعث می شود امتیاز اعتباری من ۲۵۰ شود؟",
+          "question": "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
           "answer_preview": "",
           "passed": false,
           "http": 500,
-          "wall_ms": 536.3,
+          "wall_ms": 280.6,
           "chunks_used": null
         },
         {
-          "question": "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
+          "question": "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
           "answer_preview": "",
           "passed": false,
           "http": 500,
-          "wall_ms": 439.0,
+          "wall_ms": 442.7,
+          "chunks_used": null
+        },
+        {
+          "question": "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+          "answer_preview": "",
+          "passed": false,
+          "http": 500,
+          "wall_ms": 354.6,
+          "chunks_used": null
+        },
+        {
+          "question": "هدف از اعتبارسنجی چیست؟",
+          "answer_preview": "",
+          "passed": false,
+          "http": 500,
+          "wall_ms": 330.2,
+          "chunks_used": null
+        },
+        {
+          "question": "خطوط قرمز امتیاز اعتباری چیست؟",
+          "answer_preview": "",
+          "passed": false,
+          "http": 500,
+          "wall_ms": 499.3,
           "chunks_used": null
         }
       ]
@@ -614,43 +614,43 @@
     "failed": 10,
     "e2e": {
       "n": 10,
-      "avg_ms": 518.3,
-      "p50_ms": 550.5,
-      "p95_ms": 582.7,
-      "max_ms": 607.8
+      "avg_ms": 359.5,
+      "p50_ms": 354.6,
+      "p95_ms": 442.7,
+      "max_ms": 499.3
     },
     "retrieval": {
       "n": 10,
-      "avg_ms": 173.6,
-      "p50_ms": 183.0,
-      "p95_ms": 227.3,
-      "max_ms": 246.7
+      "avg_ms": 128.4,
+      "p50_ms": 129.3,
+      "p95_ms": 173.3,
+      "max_ms": 204.1
     },
     "generation": {
       "n": 10,
-      "avg_ms": 344.8,
-      "p50_ms": 371.9,
-      "p95_ms": 391.4,
-      "max_ms": 432.3
+      "avg_ms": 231.0,
+      "p50_ms": 228.1,
+      "p95_ms": 269.4,
+      "max_ms": 326.5
     },
     "stages": {},
     "questions": [
       "چگونه با شرکت اعتبارسنجی ایران تماس بگیرم؟",
-      "اگر چک برگشتی من رفع سوء اثر شده باشد، اما همچنان در گزارش اعتباری نمایش داده شود، چه اقداماتی باید انجام دهم تا از گزارش اعتباری من حذف شود؟",
-      "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
-      "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
-      "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
-      "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
-      "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
+      "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "اگر فکر می کنم اطلاعات گزارش اعتباری من اشتباه است، چه کاری باید انجام بدهم؟",
+      "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
       "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
-      "چه مواردی باعث می شود امتیاز اعتباری من ۲۵۰ شود؟",
-      "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟"
+      "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
+      "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+      "هدف از اعتبارسنجی چیست؟",
+      "خطوط قرمز امتیاز اعتباری چیست؟"
     ],
-    "seed": 1796199485
+    "seed": 1796200286
   },
   "jenkins": {
     "schema_version": "jenkins-status/v2",
-    "ts": "2026-12-02T08:33:52Z",
+    "ts": "2026-12-02T08:48:34Z",
     "healthy": false,
     "images_ok": false,
     "build_ok": false,
@@ -731,12 +731,12 @@
       {
         "ref": "rag-kb:local",
         "present": true,
-        "id": "sha256:e04e2930a4119f02d01d236e7d27d37778b5a506f35abf0094ef10f63cde292f",
-        "id_short": "sha256:e04e2930a411",
-        "created": "2026-12-02T08:27:06.776622242Z",
-        "age_hours": 0.1,
-        "tags": "[\"rag-kb:6334e4b\",\"rag-kb:local\"]",
-        "digests": "[\"rag-kb@sha256:e04e2930a4119f02d01d236e7d27d37778b5a506f35abf0094ef10f63cde292f\"]"
+        "id": "sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f",
+        "id_short": "sha256:e85e42371adc",
+        "created": "2026-12-02T08:23:17.492715335Z",
+        "age_hours": 0.4,
+        "tags": "[\"rag-kb:local\",\"rag-kb:tantivy-e85e42371adc\"]",
+        "digests": "[\"rag-kb@sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f\"]"
       },
       {
         "ref": "rag-orchestrator:local",
@@ -744,7 +744,7 @@
         "id": "sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855",
         "id_short": "sha256:60069e8ec138",
         "created": "2026-12-02T08:23:34.428367401Z",
-        "age_hours": 0.2,
+        "age_hours": 0.4,
         "tags": "[\"rag-orchestrator:6334e4b\",\"rag-orchestrator:local\"]",
         "digests": "[\"rag-orchestrator@sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855\"]"
       },
@@ -754,7 +754,7 @@
         "id": "sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175",
         "id_short": "sha256:c39415764b01",
         "created": "2026-12-02T08:22:05.750886166Z",
-        "age_hours": 0.2,
+        "age_hours": 0.4,
         "tags": "[\"rag-guardrails:6334e4b\",\"rag-guardrails:local\"]",
         "digests": "[\"rag-guardrails@sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175\"]"
       },
@@ -764,7 +764,7 @@
         "id": "sha256:24eb9ebdf199707debe13678961b9c116f8d9ae04329a0d0dc14aaf6132f1aff",
         "id_short": "sha256:24eb9ebdf199",
         "created": "2026-12-02T08:19:04.844374286Z",
-        "age_hours": 0.2,
+        "age_hours": 0.5,
         "tags": "[\"rag-webui:6334e4b\",\"rag-webui:dana\",\"rag-webui:local\"]",
         "digests": "[\"rag-webui@sha256:24eb9ebdf199707debe13678961b9c116f8d9ae04329a0d0dc14aaf6132f1aff\"]"
       },
@@ -774,7 +774,7 @@
         "id": "sha256:3ddefb909a9a3e394d082b3df25446c89187d1f58ea73c2a04f02ec8388e4514",
         "id_short": "sha256:3ddefb909a9a",
         "created": "2026-11-16T09:11:56.582922014Z",
-        "age_hours": 383.4,
+        "age_hours": 383.6,
         "tags": "[\"rag-tracing:6334e4b\",\"rag-tracing:local\"]",
         "digests": "[\"rag-tracing@sha256:3ddefb909a9a3e394d082b3df25446c89187d1f58ea73c2a04f02ec8388e4514\"]"
       },
@@ -784,7 +784,7 @@
         "id": "sha256:34834aeb907ca4aa485239dd011a2d6d8fedf2d8071c3fd6b5907267de71e73a",
         "id_short": "sha256:34834aeb907c",
         "created": "2026-11-16T08:36:08.515560602Z",
-        "age_hours": 384.0,
+        "age_hours": 384.2,
         "tags": "[\"dana-jenkins:lts\",\"dana-jenkins:production\"]",
         "digests": "[\"dana-jenkins@sha256:34834aeb907ca4aa485239dd011a2d6d8fedf2d8071c3fd6b5907267de71e73a\"]"
       }
@@ -794,7 +794,7 @@
       "rag-tracing:local",
       "dana-jenkins:lts"
     ],
-    "max_image_age_hours": 384.0,
+    "max_image_age_hours": 384.2,
     "stale_hours_threshold": 168.0,
     "snapshots": [
       "20261115T124350Z"
@@ -803,7 +803,7 @@
   },
   "webui_watch": {
     "schema_version": "webui-watch/v1",
-    "ts": "2026-12-02T08:33:54Z",
+    "ts": "2026-12-02T08:48:36Z",
     "submodule": "components/webui",
     "remote": "https://github.com/AliNikkhah2001/Work_RAG-WebUI.git",
     "pinned_sha": "2b4674ecb41480ecd402eb781270d63cb4a69dba",
@@ -814,11 +814,8 @@
   },
   "gate": {},
   "kb": {
-    "verdict": "mismatch",
-    "mismatches": [
-      "chunks_in_db_vs_dvc_pin",
-      "packs"
-    ],
+    "verdict": "match",
+    "mismatches": [],
     "checks": [
       {
         "check": "chunk_count",
@@ -844,8 +841,8 @@
       {
         "check": "chunks_in_db_vs_dvc_pin",
         "actual": 1319,
-        "expected": 1204,
-        "match": false,
+        "expected": 1319,
+        "match": true,
         "note": "chunks in Postgres vs the DVC snapshot pin the API advertises"
       },
       {
@@ -858,12 +855,12 @@
       {
         "check": "packs",
         "actual": {
-          "schemas": "1.0.2",
-          "taxonomy": "1.0.3",
+          "schemas": "1.0.1",
+          "taxonomy": "1.0.2",
           "canned": "1.0.2",
-          "prompts_orchestrator": "1.0.7",
+          "prompts_orchestrator": "1.0.3",
           "prompts_guardrails": "1.0.1",
-          "retrieval": "1.0.3"
+          "retrieval": "1.0.0"
         },
         "expected": {
           "schemas": "1.0.1",
@@ -873,24 +870,24 @@
           "prompts_orchestrator": "1.0.3",
           "prompts_guardrails": "1.0.1"
         },
-        "match": false,
+        "match": true,
         "note": "active registry pack versions served vs pinned (path vs semver normalized)"
       }
     ],
     "chunks_in_db": 1319,
     "documents_in_db": 21,
-    "chunks_in_pin": 1204,
+    "chunks_in_pin": 1319,
     "corpus_live": "1405-08-20",
     "corpus_latest": "1405-08-20",
     "corpus_lagging": false,
     "manifest_id": "kb-20261112T092512Z",
     "packs": {
-      "schemas": "1.0.2",
-      "taxonomy": "1.0.3",
+      "schemas": "1.0.1",
+      "taxonomy": "1.0.2",
       "canned": "1.0.2",
-      "prompts_orchestrator": "1.0.7",
+      "prompts_orchestrator": "1.0.3",
       "prompts_guardrails": "1.0.1",
-      "retrieval": "1.0.3"
+      "retrieval": "1.0.0"
     },
     "embedding_models": [
       {
@@ -899,10 +896,7 @@
       }
     ],
     "last_ingestion_job": null,
-    "unknown": [
-      "actual.last_ingestion_job",
-      "served.manifest"
-    ]
+    "unknown": []
   },
   "deploy": {
     "umbrella_sha": "6334e4bac938c711755c5d433e09d4f17acc12e3",
@@ -914,9 +908,9 @@
     "describe": "v1.5.0"
   },
   "links": {
-    "detail": "logs/20261202T081722Z-ai-gpu1/dashboard.html",
-    "record": "runs/20261202T081722Z-ai-gpu1.json",
-    "logs": "logs/20261202T081722Z-ai-gpu1/",
+    "detail": "logs/20261202T083030Z-ai-gpu1/dashboard.html",
+    "record": "runs/20261202T083030Z-ai-gpu1.json",
+    "logs": "logs/20261202T083030Z-ai-gpu1/",
     "screenshots": [
       "gemma-docs.png",
       "guard-docs.png",
@@ -929,8 +923,8 @@
       "webui-main.png",
       "webui-stage.png"
     ],
-    "screenshots_dir": "logs/20261202T081722Z-ai-gpu1/screenshots",
-    "jenkins_dir": "logs/20261202T081722Z-ai-gpu1/meta/jenkins/",
+    "screenshots_dir": "logs/20261202T083030Z-ai-gpu1/screenshots",
+    "jenkins_dir": "logs/20261202T083030Z-ai-gpu1/meta/jenkins/",
     "jenkins_artifacts": [
       "build.json",
       "consoleText.txt",
@@ -939,8 +933,8 @@
       "stages.json",
       "wfapi.json"
     ],
-    "jenkins_console": "logs/20261202T081722Z-ai-gpu1/meta/jenkins/consoleText.txt",
-    "jenkins_excerpt": "logs/20261202T081722Z-ai-gpu1/meta/jenkins/console_excerpt.txt",
-    "random_qa": "logs/20261202T081722Z-ai-gpu1/e2e/random_qa.json"
+    "jenkins_console": "logs/20261202T083030Z-ai-gpu1/meta/jenkins/consoleText.txt",
+    "jenkins_excerpt": "logs/20261202T083030Z-ai-gpu1/meta/jenkins/console_excerpt.txt",
+    "random_qa": "logs/20261202T083030Z-ai-gpu1/e2e/random_qa.json"
   }
 }
