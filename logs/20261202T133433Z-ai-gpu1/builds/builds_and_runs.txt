@@ -1,0 +1,48 @@
+=== Jenkins container logs ===
+=== jenkins: dana-jenkins-prod ===
+jenkins logs: dana-jenkins-prod
+
+=== /tmp log files ===
+no /tmp/*.log files
+
+=== Compose directory ===
+total 116
+drwxr-xr-x  3 root root  4096 Dec  2 10:53 .
+drwxr-xr-x 12 root root  4096 Dec  2 07:26 ..
+-rw-r--r--  1 root root 10043 Dec  2 08:17 compose.base.yml
+-rw-r--r--  1 root root  3870 Dec  2 10:53 compose.gpu.yml
+-rw-r--r--  1 root root  2955 Dec  2 09:25 compose.gpu.yml.bak-20261202-102508
+-rw-r--r--  1 root root  3823 Dec  2 10:25 compose.gpu.yml.bak-20261202-105317
+-rw-r--r--  1 root root   803 Dec  2 08:38 compose.kb-offline-models.yml
+-rw-r--r--  1 root root  4619 Dec  1 13:01 compose.local.yml
+-rw-r--r--  1 root root   445 Nov 14 17:59 compose.prod-sim.yml
+-rw-r--r--  1 root root  1129 Nov 15 13:04 compose.stage.yml
+-rw-r--r--  1 root root  2281 Nov 15 13:01 .env
+-rw-r--r--  1 root root  2281 Nov 15 12:51 .env.example
+-rw-r--r--  1 root root  4412 Nov 15 21:37 env.gpu.example
+-rw-r--r--  1 root root  4096 Nov 15 21:37 env.laptop.example
+-rw-r--r--  1 root root   971 Dec  2 10:53 .env.prod
+-rw-r--r--  1 root root   924 Nov 11 05:52 .env.prod.bak-20261202-102508
+-rw-r--r--  1 root root   969 Dec  2 10:25 .env.prod.bak-20261202-103914
+-rw-r--r--  1 root root   969 Dec  2 10:25 .env.prod.bak-20261202-105317
+-rw-r--r--  1 root root  1507 Nov 17 17:17 .last_good.json
+-rw-r--r--  1 root root  1507 Nov 17 17:17 .last_good.json.prev
+-rw-r--r--  1 root root    41 Nov 17 17:17 .last_good_sha
+-rw-r--r--  1 root root    41 Dec  2 08:30 .last_good_sha.prev
+-rw-r--r--  1 root root   937 Nov 14 17:59 litellm.local.yaml
+-rw-r--r--  1 root root  3064 Nov 15 13:17 README.md
+drwxr-xr-x  2 root root  4096 Dec  1 12:58 temp-backup-m
+
+=== Jenkins workspace/builds ===
+total 72
+drwxr-xr-x  3 root root  4096 Nov 16 09:05 .
+drwxr-xr-x 12 root root  4096 Dec  2 07:26 ..
+-rw-r--r--  1 root root   994 Nov 15 12:51 docker-compose.gpu.yml
+-rw-r--r--  1 root root  2319 Nov 16 09:05 docker-compose.h200.yml
+-rw-r--r--  1 root root  2320 Nov 15 12:58 docker-compose.yml
+-rw-r--r--  1 root root  1648 Nov 16 01:42 Dockerfile
+-rw-r--r--  1 root root  2382 Nov 16 09:05 Dockerfile.docker-cli
+-rw-r--r--  1 root root 18052 Nov 15 13:17 github-status.md
+-rw-r--r--  1 root root    91 Nov 16 09:05 .imagebugfix-laptop-trigger.txt
+drwxr-xr-x  2 root root  4096 Nov 15 13:17 jobs
+-rw-r--r--  1 root root 15493 Nov 16 09:05 README.md
