@@ -1,0 +1,518 @@
+{
+  "schema_version": "random-qa/v1",
+  "seed": 1796207574,
+  "n": 10,
+  "pool_size": 30,
+  "results": [
+    {
+      "question": "چگونه می توانم امتیازم را افزایش دهم؟",
+      "expected_answer_preview": "اگر در حال حاضر وام در جریان دارید: کلید اصلی افزایش امتیاز، تداوم رفتار اعتباری مثبت است. پرداخت منظم و به‌موقع اقساط، تسویه بدهی‌های سررسید شده پرداخت نشده، رفع سوءاثر چک‌ها، جلوگیری از برگشت چک، پرداخت بدهی مالیاتی و پرداخت مبلغ محکومیت مالی، مهم‌ترین عوامل افزایش امتیاز و رتبه اعتباری هستند.\nاگر",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 413.6,
+        "elapsed_ms": 375.0,
+        "rerank_ms": 92.3,
+        "stage_ms": {
+          "bm25": 10.8,
+          "dense": 271.2,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 92.3,
+          "build_context": 0.0,
+          "total": 375.0
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 1045.8,
+        "latency_ms": 1036,
+        "stage_timing_ms": {
+          "validate_input": 95.9,
+          "retrieve": 591.2,
+          "build_context": 1.7,
+          "guarded_generate": 79.3,
+          "format_response": 244.7
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 1459.4
+    },
+    {
+      "question": "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
+      "expected_answer_preview": "به جز اطلاعات تسهیلاتی که به صورت ماهانه به روزرسانی می شود، دیگر اطلاعات (مالیات، چک و محکومیت های مالی)، پس از ۲۴ ساعت به روز رسانی می شود.\nبرای مشاهده تاریخ به روزرسانی اطلاعات تسهیلات بانک ها و سایر تامین کنندگان، به لینک زیر مراجعه کنید:\nhttps://ics24.ir/about/updatecreditor",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 208.7,
+        "elapsed_ms": 183.4,
+        "rerank_ms": 91.6,
+        "stage_ms": {
+          "bm25": 10.1,
+          "dense": 80.7,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 91.6,
+          "build_context": 0.0,
+          "total": 183.4
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 504.4,
+        "latency_ms": 499,
+        "stage_timing_ms": {
+          "validate_input": 65.1,
+          "retrieve": 261.7
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 0,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 713.1
+    },
+    {
+      "question": "هدف از اعتبارسنجی چیست؟",
+      "expected_answer_preview": "در گذشته، اعتبار و شهرت افراد در جامعه به واسطه آشنایی‌های شخصی و تجربیات فردی در مراوده با یکدیگر شکل می‌گرفت. عواملی نظیر رشد جمعیت، بزرگ‌تر شدن جوامع، پیچیده‌تر شدن روابط انسانی و افزایش تنوع در معاملات باعث شدند تا افراد شناخت کافی درباره‌ی کسانی که با آن‌ها در تعامل هستند، نداشته باشند.\nدر این ",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 316.8,
+        "elapsed_ms": 289.0,
+        "rerank_ms": 88.6,
+        "stage_ms": {
+          "bm25": 12.5,
+          "dense": 186.8,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 88.6,
+          "build_context": 0.0,
+          "total": 289.0
+        },
+        "hits": 8,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 902.5,
+        "latency_ms": 897,
+        "stage_timing_ms": {
+          "validate_input": 69.2,
+          "retrieve": 494.6,
+          "build_context": 0.6,
+          "guarded_generate": 79.6,
+          "format_response": 229.7
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 1219.2
+    },
+    {
+      "question": "چه عواملی امتیاز اعتباری من را کاهش می‌دهد؟",
+      "expected_answer_preview": "به‌طور خلاصه، هر رفتاری که از دید نظام مالی کشور نشان‌دهنده‌ی افزایش ریسک عدم ایفای تعهدات باشد، باعث کاهش امتیاز اعتباری خواهد شد. در نتیجه:\nهرگونه تأخیر در پرداخت اقساط تسهیلات، حتی کوتاه‌مدت، می‌تواند امتیاز را کاهش دهد. همچنین وجود سابقه چک برگشتی و تاخیر در رفع سوءاثر آن، امتیاز شما را کاهش می ",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 131.5,
+        "elapsed_ms": 109.1,
+        "rerank_ms": 52.1,
+        "stage_ms": {
+          "bm25": 7.6,
+          "dense": 49.2,
+          "hyde": 0.0,
+          "rrf": 0.1,
+          "rerank": 52.1,
+          "build_context": 0.0,
+          "total": 109.1
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 695.6,
+        "latency_ms": 690,
+        "stage_timing_ms": {
+          "validate_input": 66.1,
+          "retrieve": 207.8,
+          "build_context": 1.2,
+          "guarded_generate": 80.5,
+          "format_response": 266.4
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 827.1
+    },
+    {
+      "question": "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "expected_answer_preview": "گزارش اعتبارسنجی ابزاری مشورتی برای ارزیابی ریسک است و تصمیم‌گیری نهایی درباره اعطای وام و شرایط آن کاملاً بر عهده سیاست‌های داخلی خود بانک است.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 206.0,
+        "elapsed_ms": 179.7,
+        "rerank_ms": 59.5,
+        "stage_ms": {
+          "bm25": 6.8,
+          "dense": 113.1,
+          "hyde": 0.0,
+          "rrf": 0.1,
+          "rerank": 59.5,
+          "build_context": 0.0,
+          "total": 179.7
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 855.2,
+        "latency_ms": 848,
+        "stage_timing_ms": {
+          "validate_input": 68.6,
+          "retrieve": 436.1,
+          "build_context": 0.7,
+          "guarded_generate": 75.8,
+          "format_response": 240.0
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 1061.2
+    },
+    {
+      "question": "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "expected_answer_preview": "در این حالت، از داده‌های جایگزین مثل صدک درآمدی، سوابق مالیاتی و وضعیت ضمانت شما جهت محاسبه امتیاز اعتباری استفاده می شود و در این حالت، رتبه شما بین C1 تا C3 است.\nپس از ۵ ماه پرداخت قسط، امتیاز شما بر اساس مدل اصلی محاسبه خواهد شد و در صورت بازپرداخت به موقع اقساط، رتبه شما از C فراتر می رود.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 337.8,
+        "elapsed_ms": 294.9,
+        "rerank_ms": 90.7,
+        "stage_ms": {
+          "bm25": 13.2,
+          "dense": 190.0,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 90.7,
+          "build_context": 0.0,
+          "total": 294.9
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 613.4,
+        "latency_ms": 607,
+        "stage_timing_ms": {
+          "validate_input": 66.2,
+          "retrieve": 200.2,
+          "build_context": 0.7,
+          "guarded_generate": 81.1,
+          "format_response": 233.3
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 951.3
+    },
+    {
+      "question": "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+      "expected_answer_preview": "امتیاز و رتبه اعتباری، حاصل محاسبات آماری و مدل‌های هوش مصنوعی و بر اساس سوابق مالی شماست. به همین دلیل، امکان اعتراض مستقیم به عدد امتیاز یا تغییر آن توسط کارشناسان ما وجود ندارد. امتیاز شما تنها در صورتی تغییر می‌کند که اطلاعات درج‌شده در گزارش شما به روز و یا اصلاح شوند.\nهمچنین، در گزارش اعتباری ",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 323.5,
+        "elapsed_ms": 298.5,
+        "rerank_ms": 92.0,
+        "stage_ms": {
+          "bm25": 9.4,
+          "dense": 196.0,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 92.0,
+          "build_context": 0.0,
+          "total": 298.5
+        },
+        "hits": 6,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 496.7,
+        "latency_ms": 490,
+        "stage_timing_ms": {
+          "validate_input": 70.4,
+          "retrieve": 257.2
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 0,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 820.3
+    },
+    {
+      "question": "اقساط یکی از وام های من در گزارش اعتباری یافت نمی شود. چه اقدامی انجام دهم؟",
+      "expected_answer_preview": "این موضوع را به واحد ارتباط با مشتریان شرکت اعتبارسنجی ایران با شماره ۰۲۱۴۱۵۲۲۲۲۲ اطلاع دهید تا بررسی گردد.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 225.1,
+        "elapsed_ms": 196.0,
+        "rerank_ms": 105.6,
+        "stage_ms": {
+          "bm25": 13.0,
+          "dense": 76.7,
+          "hyde": 0.0,
+          "rrf": 0.2,
+          "rerank": 105.6,
+          "build_context": 0.0,
+          "total": 196.0
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 657.0,
+        "latency_ms": 646,
+        "stage_timing_ms": {
+          "validate_input": 67.9,
+          "retrieve": 170.0,
+          "build_context": 0.8,
+          "guarded_generate": 78.8,
+          "format_response": 252.7
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 882.1
+    },
+    {
+      "question": "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
+      "expected_answer_preview": "اگر شما گیرنده چک باشید، برای دریافت گزارش اعتبارسنجی شخص صادر کننده چک (تا قبل از نقد شدن یا انتقال چک) نیازی به اجازه صادرکننده نیست و فقط به شناسه صیادی ۱۶ رقمی نیاز دارید. برای دریافت گزارش چک صادر کننده به وبسایت https://etebarito.ir مراجعه کنید.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 342.6,
+        "elapsed_ms": 316.3,
+        "rerank_ms": 110.2,
+        "stage_ms": {
+          "bm25": 11.6,
+          "dense": 193.6,
+          "hyde": 0.0,
+          "rrf": 0.2,
+          "rerank": 110.2,
+          "build_context": 0.0,
+          "total": 316.3
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 596.6,
+        "latency_ms": 589,
+        "stage_timing_ms": {
+          "validate_input": 68.2,
+          "retrieve": 179.0,
+          "build_context": 0.8,
+          "guarded_generate": 81.3,
+          "format_response": 234.2
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 939.2
+    },
+    {
+      "question": "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+      "expected_answer_preview": "در مدل امتیاز اعتباری، در صورتی که هیچ تسهیلاتی دریافت نکرده باشید، بر اساس سایر اطلاعات تکمیلی نظیر مالیات، صدک درآمدی خانوار، چکهای برگشتی و نقدشده، امتیاز اعتباری شخص محاسبه میشود. در حال حاضر، در صورت نداشتن وضعیت منفی نظیر محکومیت مالی اجرانشده با مبلغ بالا، چک برگشتی سوءاثرنشده و بدهی مالیاتی ",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 269.7,
+        "elapsed_ms": 239.8,
+        "rerank_ms": 89.4,
+        "stage_ms": {
+          "bm25": 11.6,
+          "dense": 137.7,
+          "hyde": 0.0,
+          "rrf": 0.5,
+          "rerank": 89.4,
+          "build_context": 0.0,
+          "total": 239.8
+        },
+        "hits": 6,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 631.8,
+        "latency_ms": 625,
+        "stage_timing_ms": {
+          "validate_input": 70.0,
+          "retrieve": 173.2,
+          "build_context": 4.1,
+          "guarded_generate": 78.2,
+          "format_response": 229.6
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 901.4
+    }
+  ],
+  "summary": {
+    "schema_version": "qa-latency/v1",
+    "count": 10,
+    "passed": 10,
+    "failed": 0,
+    "e2e": {
+      "n": 10,
+      "avg_ms": 977.4,
+      "p50_ms": 939.2,
+      "p95_ms": 1219.2,
+      "max_ms": 1459.4
+    },
+    "retrieval": {
+      "n": 10,
+      "avg_ms": 277.5,
+      "p50_ms": 316.8,
+      "p95_ms": 342.6,
+      "max_ms": 413.6
+    },
+    "generation": {
+      "n": 10,
+      "avg_ms": 699.9,
+      "p50_ms": 657.0,
+      "p95_ms": 902.5,
+      "max_ms": 1045.8
+    },
+    "stages": {
+      "build_context": {
+        "n": 8,
+        "avg_ms": 1.3,
+        "p50_ms": 0.8,
+        "p95_ms": 1.7,
+        "max_ms": 4.1
+      },
+      "format_response": {
+        "n": 8,
+        "avg_ms": 241.3,
+        "p50_ms": 240.0,
+        "p95_ms": 252.7,
+        "max_ms": 266.4
+      },
+      "guarded_generate": {
+        "n": 8,
+        "avg_ms": 79.3,
+        "p50_ms": 79.6,
+        "p95_ms": 81.1,
+        "max_ms": 81.3
+      },
+      "retrieval.bm25": {
+        "n": 10,
+        "avg_ms": 10.7,
+        "p50_ms": 11.6,
+        "p95_ms": 13.0,
+        "max_ms": 13.2
+      },
+      "retrieval.build_context": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.dense": {
+        "n": 10,
+        "avg_ms": 149.5,
+        "p50_ms": 186.8,
+        "p95_ms": 196.0,
+        "max_ms": 271.2
+      },
+      "retrieval.hyde": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.rerank": {
+        "n": 10,
+        "avg_ms": 87.2,
+        "p50_ms": 91.6,
+        "p95_ms": 105.6,
+        "max_ms": 110.2
+      },
+      "retrieval.rrf": {
+        "n": 10,
+        "avg_ms": 0.4,
+        "p50_ms": 0.5,
+        "p95_ms": 0.6,
+        "max_ms": 0.6
+      },
+      "retrieval.total": {
+        "n": 10,
+        "avg_ms": 248.2,
+        "p50_ms": 289.0,
+        "p95_ms": 316.3,
+        "max_ms": 375.0
+      },
+      "retrieve": {
+        "n": 10,
+        "avg_ms": 297.1,
+        "p50_ms": 257.2,
+        "p95_ms": 494.6,
+        "max_ms": 591.2
+      },
+      "validate_input": {
+        "n": 10,
+        "avg_ms": 70.8,
+        "p50_ms": 68.6,
+        "p95_ms": 70.4,
+        "max_ms": 95.9
+      }
+    },
+    "questions": [
+      "چگونه می توانم امتیازم را افزایش دهم؟",
+      "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
+      "هدف از اعتبارسنجی چیست؟",
+      "چه عواملی امتیاز اعتباری من را کاهش می‌دهد؟",
+      "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+      "اقساط یکی از وام های من در گزارش اعتباری یافت نمی شود. چه اقدامی انجام دهم؟",
+      "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
+      "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟"
+    ],
+    "seed": 1796207574
+  }
+}

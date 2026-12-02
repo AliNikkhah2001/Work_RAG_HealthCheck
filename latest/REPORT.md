@@ -1,15 +1,15 @@
-# GPU Full Recovery Report — `20261202T101718Z-ai-gpu1`
+# GPU Full Recovery Report — `20261202T103211Z-ai-gpu1`
 
 | Field | Value |
 |------|------|
-| UTC | 2026-12-02T10:35:53Z |
+| UTC | 2026-12-02T10:50:38Z |
 | Host | ai-gpu1 |
-| Status | **DEGRADED** |
+| Status | **HEALTHY** |
 | Mode | `compose` |
 | Umbrella HEAD | 6334e4b |
 | last_good | 2578997c77df60f14efb81e6160b095c67afd1c4 |
 | deployed | none |
-| QA | 0 / 10 chat passes |
+| QA | 10 / 10 chat passes |
 | Health failures | 0 |
 
 ## What this run did
@@ -52,18 +52,18 @@ port   service          http_code  body_preview
 
 ## E2E summary
 ```
-random_qa_1 http=000
-random_qa_2 http=000
-random_qa_3 http=000
-random_qa_4 http=000
-random_qa_5 http=000
-random_qa_6 http=000
-random_qa_7 http=000
-random_qa_8 http=000
-random_qa_9 http=000
-random_qa_10 http=000
-random_qa_batch passed=0/10 seed=1796206695
-qa_pass=0/10
+random_qa_1 http=200
+random_qa_2 http=200
+random_qa_3 http=200
+random_qa_4 http=200
+random_qa_5 http=200
+random_qa_6 http=200
+random_qa_7 http=200
+random_qa_8 http=200
+random_qa_9 http=200
+random_qa_10 http=200
+random_qa_batch passed=10/10 seed=1796207574
+qa_pass=10/10
 ```
 
 ## Knowledgebase details
@@ -71,22 +71,21 @@ qa_pass=0/10
 === Knowledgebase container ===
 KB container: dana-prod-kb-1
 --- KB container env ---
-KB_RERANKER_BACKEND=local
-KB_EMBED_MODEL=/opt/dana-hf-cache/models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/e8f8c211226b894fcb81acc59f3b34ba3efd5f42
-KB_EMBED_BACKEND=local
-KB_OPENROUTER_API_KEY=
-KB_USE_TANTIVY=true
-KB_DB_URL=postgresql://REDACTED
-KB_WEB_PORT=8000
 KB_OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
-KB_WEB_HOST=0.0.0.0
-KB_DB_MODE=pgvector
-KB_RERANKER_MODEL=/opt/dana-hf-cache/models--BAAI--bge-reranker-v2-m3/snapshots/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
-HF_HOME=/models
-KB_REDIS_URL=redis://REDACTED
+KB_EMBED_MODEL=/opt/dana-hf-cache/models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/e8f8c211226b894fcb81acc59f3b34ba3efd5f42
 KB_RERANKER_DEVICE=cuda:0
-KB_EMBED_DEVICE=cuda:0
+KB_DB_MODE=pgvector
+KB_REDIS_URL=redis://REDACTED
+KB_USE_TANTIVY=true
+KB_RERANKER_BACKEND=local
+KB_OPENROUTER_API_KEY=
+KB_WEB_PORT=8000
+KB_DB_URL=postgresql://REDACTED
+KB_EMBED_BACKEND=local
 KB_EMBED_DIM=384
+KB_EMBED_DEVICE=cuda:0
+KB_RERANKER_MODEL=/opt/dana-hf-cache/models--BAAI--bge-reranker-v2-m3/snapshots/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+KB_WEB_HOST=0.0.0.0
 
 --- KB container processes ---
 OCI runtime exec failed: exec failed: unable to start container process: exec: "ps": executable file not found in $PATH
@@ -148,6 +147,7 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
             "ordinal": 230
         },
         {
+            "chunk_id": "74b21260-ee67-4006-aef3-a9b07cf38e08",
 ```
 
 ## Screenshots
@@ -164,12 +164,12 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
 
 ## Post-restart processes
 ```
-root        4034  0.2  0.0  58284 49196 ?        Ss   Dec01   4:10 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+root        4034  0.2  0.0  58284 49196 ?        Ss   Dec01   4:12 python -m uvicorn app:app --host 0.0.0.0 --port 3000
 999         4620  0.0  0.0 17247808 367312 ?     Ss   Dec01   0:06 postgres
 999         4970  0.0  0.0 220368 29564 ?        Ss   Dec01   0:32 postgres
 root        4982  0.0  0.0   2564  1424 ?        Ss   Dec01   0:05 /usr/bin/tini -- /usr/local/bin/jenkins.sh
-root        5041  0.8  0.0 3947180 346544 ?      Ssl  Dec01  13:58 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-root        5974  0.5  0.1 42801364 1142312 ?    Sl   Dec01   8:04 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
+root        5041  0.8  0.0 3962540 354144 ?      Ssl  Dec01  14:07 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root        5974  0.5  0.1 42800340 1142320 ?    Sl   Dec01   8:07 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
 999         5999  0.0  0.0 17247940 139044 ?     Ss   Dec01   0:00 postgres: checkpointer 
 999         6000  0.0  0.0 17247964 137392 ?     Ss   Dec01   0:01 postgres: background writer 
 999         6002  0.0  0.0 17247808 22604 ?      Ss   Dec01   0:01 postgres: walwriter 
@@ -181,15 +181,17 @@ root        5974  0.5  0.1 42801364 1142312 ?    Sl   Dec01   8:04 java -Duser.h
 999         6330  0.0  0.0 221964  9060 ?        Ss   Dec01   0:02 postgres: autovacuum launcher 
 999         6331  0.0  0.0 221952  8248 ?        Ss   Dec01   0:00 postgres: logical replication launcher 
 999         6534  0.0  0.0 225728 19804 ?        Ss   Dec01   0:06 postgres: postgres kb_manager 172.30.101.5(52014) idle
-root      714577  0.2  0.0  59288 50924 ?        Ss   Dec01   3:28 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-999       714580  0.0  0.0 220368 29348 ?        Ss   Dec01   0:26 postgres
+root      714577  0.2  0.0  59288 50924 ?        Ss   Dec01   3:31 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999       714580  0.0  0.0 220368 29348 ?        Ss   Dec01   0:27 postgres
 999       714917  0.0  0.0 220500 16616 ?        Ss   Dec01   0:00 postgres: checkpointer 
-999       714920  0.0  0.0 220524  7536 ?        Ss   Dec01   0:00 postgres: background writer 
+999       714920  0.0  0.0 220524  7536 ?        Ss   Dec01   0:01 postgres: background writer 
 999       714926  0.0  0.0 220368 10348 ?        Ss   Dec01   0:01 postgres: walwriter 
 999       714928  0.0  0.0 221964  8992 ?        Ss   Dec01   0:01 postgres: autovacuum launcher 
 999       714929  0.0  0.0 221952  8452 ?        Ss   Dec01   0:00 postgres: logical replication launcher 
-root     3239316  1.2  0.0 3392960 374792 ?      Ssl  08:30   1:17 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-999      3483054  0.1  0.0 225932 29320 ?        Ss   10:17   0:00 postgres: postgres kb_manager 172.30.110.6(47622) idle
+root     3239316  1.2  0.0 3401188 374388 ?      Ssl  08:30   1:28 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root     3495998  0.2  0.0  37572 24640 ?        SN   10:22   0:01 python3 /splunk-data/production/Work_Credit-RAG_Phase1/scripts/monitor/shoot_gallery.py --out /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261202T101718Z-ai-gpu1/screenshots --delay 10 --jenkins-pass-file /splunk-data/production/.jenkins-admin-pass
+999      3504080  0.0  0.0 225920 29996 ?        Ss   10:25   0:00 postgres: postgres kb_manager 172.30.110.6(43500) idle
+root     3515596  0.1  0.0  42028 31836 ?        SN   10:31   0:00 /opt/dana-playwright/bin/python -c  import sys, time from playwright.sync_api import sync_playwright url, out, settle, kind, user, password, wait_sel, wemail, wpass = sys.argv[1:10] settle = float(settle) with sync_playwright() as p:     browser = p.chromium.launch(args=["--no-sandbox", "--disable-gpu"])     page = browser.new_page(viewport={"width": 1400, "height": 900})     page.goto(url, wait_until="domcontentloaded", timeout=90000)     # Wait for UI chrome (Swagger / WebUI / Jenkins) — avoid blank SPA shells     for sel in [s.strip() for s in wait_sel.split(",") if s.strip()]:         try:             page.wait_for_selector(sel, timeout=20000, state="visible")             break         except Exception:             continue     try:         page.wait_for_load_state("networkidle", timeout=20000)     except Exception:         pass      if kind == "login_jenkins" and user and password:         try:             if page.locator("#j_username").count():                 page.fill("#j_username", user)                 page.fill("input[name='j_password']", password)                 page.click("button[type=submit], input[type=submit]")             elif page.locator("input[name='j_username']").count():                 page.fill("input[name='j_username']", user)                 page.fill("input[name='j_password']", password)                 page.keyboard.press("Enter")             page.wait_for_load_state("networkidle", timeout=30000)             page.goto(url.split("/login")[0].rstrip("/") + "/", wait_until="domcontentloaded", timeout=30000)             page.wait_for_selector("#main-panel, .dashboard, a.model-link, .jenkins-button", timeout=20000)         except Exception as e:             sys.stderr.write(f"jenkins login warn: {e}\n")      if kind == "webui" and wemail and wpass:         # Optional sign-in when landing on auth form         try:             if page.locator("input[type='email'], input[name='email']").count():                 page.fill("input[type='email'], input[name='email']", wemail)                 page.fill("input[type='password']", wpass)                 page.click("button[type='submit']")                 page.wait_for_load_state("networkidle", timeout=30000)         except Exception as e:             sys.stderr.write(f"webui login warn: {e}\n")      if kind == "swagger":         try:             page.wait_for_selector(".opblock, .swagger-ui .info, .information-container", timeout=25000)         except Exception:             pass      time.sleep(settle)     # Reject near-empty captures (raw JSON /health is typically tiny + white)     page.screenshot(path=out, full_page=True)     browser.close()  http://127.0.0.1:8200/docs /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261202T101718Z-ai-gpu1/screenshots/guard-docs.png 10.0 swagger   .swagger-ui, .opblock, #swagger-ui
 ```
 
 ## How to re-run
@@ -197,4 +199,4 @@ root     3239316  1.2  0.0 3392960 374792 ?      Ssl  08:30   1:17 /usr/local/bi
 DANA_HOST_REPO=/splunk-data/production/Work_Credit-RAG_Phase1 bash /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/scripts/gpu_full_recover_report.sh
 ```
 
-Artifacts live under `docs/ops/gpu-recover-reports/20261202T101718Z-ai-gpu1/` in Work_RAG-Server-Setup.
+Artifacts live under `docs/ops/gpu-recover-reports/20261202T103211Z-ai-gpu1/` in Work_RAG-Server-Setup.
