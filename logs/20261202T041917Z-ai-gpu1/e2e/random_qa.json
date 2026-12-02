@@ -1,0 +1,299 @@
+{
+  "schema_version": "random-qa/v1",
+  "seed": 1796185201,
+  "n": 10,
+  "pool_size": 30,
+  "results": [
+    {
+      "question": "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+      "expected_answer_preview": "امتیاز و رتبه اعتباری، حاصل محاسبات آماری و مدل‌های هوش مصنوعی و بر اساس سوابق مالی شماست. به همین دلیل، امکان اعتراض مستقیم به عدد امتیاز یا تغییر آن توسط کارشناسان ما وجود ندارد. امتیاز شما تنها در صورتی تغییر می‌کند که اطلاعات درج‌شده در گزارش شما به روز و یا اصلاح شوند.\nهمچنین، در گزارش اعتباری ",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 43.0,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 309.6,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 352.6
+    },
+    {
+      "question": "خطوط قرمز امتیاز اعتباری چیست؟",
+      "expected_answer_preview": "خطوط قرمز رفتارهایی هستند که باعث می شود شخص کمترین امتیاز ممکن را دریافت کند.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 13.7,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 188.8,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 202.4
+    },
+    {
+      "question": "اگر فکر می کنم اطلاعات گزارش اعتباری من اشتباه است، چه کاری باید انجام بدهم؟",
+      "expected_answer_preview": "لطفا جهت راهنمایی برای اصلاح اطلاعات گزارش اعتبارسنجی خود به سامانه پشتیبانی شرکت اعتبارسنجی ایران مراجعه فرمایید:\nwww.Support.ics24.ir",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 11.1,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 240.2,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 251.3
+    },
+    {
+      "question": "هدف اصلی از اعتبارسنجی چیست؟",
+      "expected_answer_preview": "ارزیابی میزان ریسک افراد و کسب و کارها بر اساس سوابق مالی گذشته، جهت برقراری عدالت در ارائه خدمات مالی و هدایت جامعه به سمت انضباط مالی است.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 9.5,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 182.2,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 191.7
+    },
+    {
+      "question": "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+      "expected_answer_preview": "در مدل امتیاز اعتباری، در صورتی که هیچ تسهیلاتی دریافت نکرده باشید، بر اساس سایر اطلاعات تکمیلی نظیر مالیات، صدک درآمدی خانوار، چکهای برگشتی و نقدشده، امتیاز اعتباری شخص محاسبه میشود. در حال حاضر، در صورت نداشتن وضعیت منفی نظیر محکومیت مالی اجرانشده با مبلغ بالا، چک برگشتی سوءاثرنشده و بدهی مالیاتی ",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 8.2,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 216.1,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 224.4
+    },
+    {
+      "question": "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
+      "expected_answer_preview": "دکتر رضا قاسم‌پور در حال حاضر مدیرعامل شرکت اعتبارسنجی ایران است. این شخص دانش‌آموخته دکتری ریاضی کاربردی و کارشناسی ارشد اقتصاد از دانشگاه تهران بوده و پیش از این مدیر طرح و برنامه بانک رفاه کارگران و عضو هیئت مدیره شرکت اعتبارسنجی ایران بوده است.\nدر دوره مدیریت این شخص، نسخه جدید مدل امتیازدهی اعت",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 7.5,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 168.8,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 176.3
+    },
+    {
+      "question": "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
+      "expected_answer_preview": "دریافت گزارش از طریق سامانه وب‌سایت اعتباریتو (etebarito.ics24.ir) صورت می‌گیرد و پشتیبانی مشتریان از طریق شماره تلفن ۰۲۱۴۱۵۲۲۲۲۲ یا سامانه ثبت تیکت support.ics24.ir پاسخگوی کاربران است.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 8.0,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 171.2,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 179.2
+    },
+    {
+      "question": "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+      "expected_answer_preview": "سوابق تسهیلاتی، چک و مالیاتی شرکت‌ها تا ۵ سال در پایگاه داده محاسبه می‌شود. اما با گذشت زمان اثر مثبت و منفی آن‌ کمرنگ‌تر شده و پس از ۵ سال کلاً حذف می‌گردند.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 13.6,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 232.1,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 245.7
+    },
+    {
+      "question": "چه مواردی باعث می شود امتیاز اعتباری من ۲۵۰ شود؟",
+      "expected_answer_preview": "هر یک از موارد زیر در زمان استعلام، امتیاز شما را به ۲۵۰ و رتبه‌تان را به E3 می‌رساند:\n1-چک برگشتی رفع سوءاثر نشده\n2-بدهی مالیاتی (برای دریافت جزئیات بیشتر درباره پرونده های مالیاتی خود، به وبسایت my.tax.gov مراجعه کنید)\n3-محکومیت مالی اجرانشده\n4-ورشکستگی و اعسار\n5-اقساط معوق و مشکوک‌الوصول\n6-تاخیر ",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 7.9,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 252.4,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 260.3
+    },
+    {
+      "question": "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
+      "expected_answer_preview": "چک برگشتی رفع‌سوءاثرنشده جزئی از خطوط قرمز اعتباری است و امتیاز چک صادرکننده را مستقیماً به حداقل ممکن یعنی عدد ۱ (رتبه E3) می‌رساند. اما پس از رفع سوءاثر، فرد از این وضعیت خارج شده و اثر منفی سابقه آن ظرف ۵ سال به تدریج کاهش می‌یابد.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 9.2,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 210.0,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 219.2
+    }
+  ],
+  "summary": {
+    "schema_version": "qa-latency/v1",
+    "count": 10,
+    "passed": 0,
+    "failed": 10,
+    "e2e": {
+      "n": 10,
+      "avg_ms": 230.3,
+      "p50_ms": 224.4,
+      "p95_ms": 260.3,
+      "max_ms": 352.6
+    },
+    "retrieval": {
+      "n": 10,
+      "avg_ms": 13.2,
+      "p50_ms": 9.5,
+      "p95_ms": 13.7,
+      "max_ms": 43.0
+    },
+    "generation": {
+      "n": 10,
+      "avg_ms": 217.1,
+      "p50_ms": 216.1,
+      "p95_ms": 252.4,
+      "max_ms": 309.6
+    },
+    "stages": {},
+    "questions": [
+      "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+      "خطوط قرمز امتیاز اعتباری چیست؟",
+      "اگر فکر می کنم اطلاعات گزارش اعتباری من اشتباه است، چه کاری باید انجام بدهم؟",
+      "هدف اصلی از اعتبارسنجی چیست؟",
+      "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+      "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
+      "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
+      "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+      "چه مواردی باعث می شود امتیاز اعتباری من ۲۵۰ شود؟",
+      "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟"
+    ],
+    "seed": 1796185201
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "schema_version": "random-qa/v1",
+  "seed": 1796149188,
+  "n": 10,
+  "pool_size": 30,
+  "results": [
+    {
+      "question": "خطوط قرمز امتیاز اعتباری برای کسب و کارها چیست؟",
+      "expected_answer_preview": "هر یک از موارد زیر در زمان استعلام، امتیاز شرکت را به ۲۵۰ (حداقل امتیاز ممکن) می‌رساند:\n1-چک برگشتی رفع سوءاثر نشده\n2-بدهی مالیاتی\n3-محکومیت مالی\n4-ورشکستگی و اعسار\n5-اقساط معوق و مشکوک‌الوصول",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 39.8,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 262.9,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 302.7
+    },
+    {
+      "question": "مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "expected_answer_preview": "برای اطلاع از ساختار معاونتی و مدیریتی شرکت اعتبارسنجی ایران، به لینک زیر مراجعه فرمایید:\nhttps://ics24.ir/about/managerteam",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 12.5,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 243.8,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 256.3
+    },
+    {
+      "question": "هدف اصلی از اعتبارسنجی چیست؟",
+      "expected_answer_preview": "ارزیابی میزان ریسک افراد و کسب و کارها بر اساس سوابق مالی گذشته، جهت برقراری عدالت در ارائه خدمات مالی و هدایت جامعه به سمت انضباط مالی است.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 9.0,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 195.9,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 204.9
+    },
+    {
+      "question": "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
+      "expected_answer_preview": "اگر شما گیرنده چک باشید، برای دریافت گزارش اعتبارسنجی شخص صادر کننده چک (تا قبل از نقد شدن یا انتقال چک) نیازی به اجازه صادرکننده نیست و فقط به شناسه صیادی ۱۶ رقمی نیاز دارید. برای دریافت گزارش چک صادر کننده به وبسایت https://etebarito.ir مراجعه کنید.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 11.1,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 198.2,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 209.3
+    },
+    {
+      "question": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "expected_answer_preview": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران به شرح زیر است:\nدکتر رضا قاسم پور: مدیرعامل شرکت اعتبارسنجی ایران. این شخص دانش‌آموخته دکتری ریاضی کاربردی و کارشناسی ارشد اقتصاد از دانشگاه تهران بوده و پیش از این مدیر طرح و برنامه بانک رفاه کارگران و عضو هیئت مدیره شرکت اعتبارسنجی ایران بوده است.\nدر دوره مدی",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 11.8,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 248.2,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 260.0
+    },
+    {
+      "question": "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
+      "expected_answer_preview": "دریافت گزارش از طریق سامانه وب‌سایت اعتباریتو (etebarito.ics24.ir) صورت می‌گیرد و پشتیبانی مشتریان از طریق شماره تلفن ۰۲۱۴۱۵۲۲۲۲۲ یا سامانه ثبت تیکت support.ics24.ir پاسخگوی کاربران است.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 10.7,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 210.5,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 221.2
+    },
+    {
+      "question": "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "expected_answer_preview": "در این حالت، از داده‌های جایگزین مثل صدک درآمدی، سوابق مالیاتی و وضعیت ضمانت شما جهت محاسبه امتیاز اعتباری استفاده می شود و در این حالت، رتبه شما بین C1 تا C3 است.\nپس از ۵ ماه پرداخت قسط، امتیاز شما بر اساس مدل اصلی محاسبه خواهد شد و در صورت بازپرداخت به موقع اقساط، رتبه شما از C فراتر می رود.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 10.1,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 187.0,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 197.0
+    },
+    {
+      "question": "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "expected_answer_preview": "گزارش اعتبارسنجی ابزاری مشورتی برای ارزیابی ریسک است و تصمیم‌گیری نهایی درباره اعطای وام و شرایط آن کاملاً بر عهده سیاست‌های داخلی خود بانک است.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 10.3,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 185.3,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 195.6
+    },
+    {
+      "question": "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+      "expected_answer_preview": "در مدل امتیاز اعتباری، در صورتی که هیچ تسهیلاتی دریافت نکرده باشید، بر اساس سایر اطلاعات تکمیلی نظیر مالیات، صدک درآمدی خانوار، چکهای برگشتی و نقدشده، امتیاز اعتباری شخص محاسبه میشود. در حال حاضر، در صورت نداشتن وضعیت منفی نظیر محکومیت مالی اجرانشده با مبلغ بالا، چک برگشتی سوءاثرنشده و بدهی مالیاتی ",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 9.9,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 220.8,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 230.7
+    },
+    {
+      "question": "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
+      "expected_answer_preview": "به جز اطلاعات تسهیلاتی که به صورت ماهانه به روزرسانی می شود، دیگر اطلاعات (مالیات، چک و محکومیت های مالی)، پس از ۲۴ ساعت به روز رسانی می شود.\nبرای مشاهده تاریخ به روزرسانی اطلاعات تسهیلات بانک ها و سایر تامین کنندگان، به لینک زیر مراجعه کنید:\nhttps://ics24.ir/about/updatecreditor",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 8.6,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 230.1,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 238.6
+    }
+  ],
+  "summary": {
+    "schema_version": "qa-latency/v1",
+    "count": 10,
+    "passed": 0,
+    "failed": 10,
+    "e2e": {
+      "n": 10,
+      "avg_ms": 231.6,
+      "p50_ms": 230.7,
+      "p95_ms": 260.0,
+      "max_ms": 302.7
+    },
+    "retrieval": {
+      "n": 10,
+      "avg_ms": 13.4,
+      "p50_ms": 10.7,
+      "p95_ms": 12.5,
+      "max_ms": 39.8
+    },
+    "generation": {
+      "n": 10,
+      "avg_ms": 218.3,
+      "p50_ms": 220.8,
+      "p95_ms": 248.2,
+      "max_ms": 262.9
+    },
+    "stages": {},
+    "questions": [
+      "خطوط قرمز امتیاز اعتباری برای کسب و کارها چیست؟",
+      "مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "هدف اصلی از اعتبارسنجی چیست؟",
+      "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
+      "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
+      "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+      "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟"
+    ],
+    "seed": 1796149188
+  }
+}

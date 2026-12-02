@@ -1,0 +1,178 @@
+=== Knowledgebase container ===
+KB container: dana-prod-kb-1
+--- KB container env ---
+KB_RERANKER_BACKEND=local
+KB_OPENROUTER_API_KEY=
+KB_USE_TANTIVY=true
+HF_HUB_CACHE=/models
+KB_EMBED_DEVICE=cuda:0
+KB_DB_MODE=pgvector
+KB_REDIS_URL=redis://REDACTED
+KB_OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+KB_DB_URL=postgresql://REDACTED
+KB_EMBED_DIM=384
+HF_HOME=/models
+KB_EMBED_BACKEND=local
+KB_RERANKER_DEVICE=cuda:0
+KB_EMBED_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+KB_RERANKER_MODEL=BAAI/bge-reranker-v2-m3
+KB_WEB_PORT=8000
+KB_WEB_HOST=0.0.0.0
+
+--- KB container processes ---
+OCI runtime exec failed: exec failed: unable to start container process: exec: "ps": executable file not found in $PATH
+
+=== KB search API health ===
+{
+    "status": "ok",
+    "db_mode": "pgvector",
+    "db_driver": "asyncpg",
+    "db_url": "postgres:5432/kb_manager",
+    "db_ok": true,
+    "doc_count": 0,
+    "chunk_count": 0,
+    "reranker_ok": false,
+    "embed_backend": "local",
+    "reranker_backend": "local",
+    "reranker_model": "BAAI/bge-reranker-v2-m3",
+    "reranker_error": "tantivy not installed (pip install tantivy)",
+    "dense_ok": false,
+    "llm_upstream_mode": "self_hosted",
+    "error": null
+}
+
+=== KB search test (sample query) ===
+{
+    "error": "tantivy not installed (pip install tantivy)",
+    "retrieval_failed": true,
+    "reranker_failed": false,
+    "traceback": "Traceback (most recent call last):\n  File \"/app/kb_manager/web/routes/search.py\", line 1385, in search_api\n    steps = await search_knowledge_base(query, top_k, keyword_boost=keyword_boost, filter_path=filter_path)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/kb_manager/web/routes/search.py\", line 676, in search_knowledge_base\n    chunk_data, bm25_pair, dense, reranker, hyde = await _get_index()\n                                                   ^^^^^^^^^^^^^^^^^^\n  File \"/app/kb_manager/web/routes/search.py\", line 636, in _get_index\n    chunk_data, bm25, dense, reranker, hyde = await _build_index()\n                                              ^^^^^^^^^^^^^^^^^^^^\n  File \"/app/kb_manager/web/routes/search.py\", line 492, in _build_index\n    bm25_content = TantivyBM25()  # type: ignore\n                   ^^^^^^^^^^^^^\n  File \"/app/kb_manager/tantivy_bm25.py\", line 107, in __init__\n    raise ImportError(\"tantivy not installed (pip install tantivy)\")\nImportError: tantivy not installed (pip install tantivy)\n"
+}
+
+=== KB document count / chunks ===
+{"detail":"Not Found"}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents - KB Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/lib/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onerror="console.warn('CDN Chart.js failed, using local stub')"></script>
+    <script>if(typeof Chart==='undefined'){window.Chart=function(){return{update:function(){},data:{datasets:[]}}};window.Chart.register=function(){};console.warn('Chart.js not loaded, using stub - charts disabled');}</script>
+</head>
+<body>
+    <div class="app-layout">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>KB Manager</h2>
+                <p class="subtitle">Knowledge Base Management System</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link ">Dashboard</a></li>
+                <li><a href="/documents" class="nav-link active">Documents</a></li>
+                <li><a href="/chunks" class="nav-link ">Chunks</a></li>
+                <li><a href="/pipeline" class="nav-link ">Pipeline</a></li>
+                <li><a href="/ingestion" class="nav-link ">Ingestion Suite</a></li>
+                <li><a href="/registry" class="nav-link ">Registry</a></li>
+                <li><a href="/versions" class="nav-link ">Versions</a></li>
+                <li><a href="/monitoring" class="nav-link ">Monitoring</a></li>
+                <li><a href="/cleanup/qa" class="nav-link ">Cleanup QA</a></li>
+                <li><a href="/search" class="nav-link ">Search</a></li>
+                <li><a href="/transparency" class="nav-link ">Transparency</a></li>
+                <li><a href="/settings" class="nav-link ">Settings</a></li>
+                <li><a href="/benchmarks" class="nav-link ">Benchmarks</a></li>
+            </ul>
+        </nav>
+        <main class="main-content">
+            <header class="content-header">
+                
+<h1>Document Management</h1>
+
+            </header>
+            <div class="content-body">
+                
+<div class="toolbar">
+    <form method="get" class="filter-form">
+        <select name="domain" class="filter-select">
+            <option value="">All Domains</option>
+            
+        </select>
+        <select name="category" class="filter-select">
+            <option value="">All Categories</option>
+            
+        </select>
+        <select name="status" class="filter-select">
+            <option value="">All Statuses</option>
+            
+        </select>
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </form>
+    <button onclick="document.getElementById('upload-modal').style.display='flex'" class="btn btn-success">Upload New Document</button>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Domain</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Chunks</th>
+                <th>Version</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        </tbody>
+    </table>
+</div>
+
+<div class="pagination">
+    
+    <span class="page-info">Page 1 of 1</span>
+    
+</div>
+
+<div id="upload-modal" class="modal" style="display:none">
+    <div class="modal-content">
+        <h3>Upload New Document</h3>
+        <form method="post" action="/documents/upload" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>File</label>
+                <input type="file" name="file" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Domain</label>
+                <input type="text" name="domain" value="general" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <input type="text" name="category" value="article" class="form-control">
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-success">Upload</button>
+                <button type="button" onclick="document.getElementById('upload-modal').style.display='none'" class="btn btn-secondary">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+=== KB version from git ===
+KB is not a git checkout
+
+=== KB entity lists ===
+no entity_lists dir
+no data dir

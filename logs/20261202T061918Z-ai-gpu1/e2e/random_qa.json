@@ -1,0 +1,299 @@
+{
+  "schema_version": "random-qa/v1",
+  "seed": 1796192401,
+  "n": 10,
+  "pool_size": 30,
+  "results": [
+    {
+      "question": "شرکت اعتبارسنجی ایران را معرفی کن.",
+      "expected_answer_preview": "شرکت اعتبارسنجی ایران (سهامی خاص) در آبان‌ماه ۱۳۸۵ بر اساس ماده (۵) قانون تسهیل اعطای تسهیلات بانکی و آیین‌نامه نظام سنجش اعتبار تأسیس شده است.\nارزش‌های محوری شرکت شامل «بی‌طرفی»، «رعایت محرمانگی اطلاعات» و «دقت و درستی» است. مأموریت اصلی شرکت نیز ایجاد اعتماد در بازارها، اقتصاد و جامعه از طریق تحلی",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 42.8,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 291.2,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 333.9
+    },
+    {
+      "question": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "expected_answer_preview": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران به شرح زیر است:\nدکتر رضا قاسم پور: مدیرعامل شرکت اعتبارسنجی ایران. این شخص دانش‌آموخته دکتری ریاضی کاربردی و کارشناسی ارشد اقتصاد از دانشگاه تهران بوده و پیش از این مدیر طرح و برنامه بانک رفاه کارگران و عضو هیئت مدیره شرکت اعتبارسنجی ایران بوده است.\nدر دوره مدی",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 8.4,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 246.7,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 255.1
+    },
+    {
+      "question": "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
+      "expected_answer_preview": "به جز اطلاعات تسهیلاتی که به صورت ماهانه به روزرسانی می شود، دیگر اطلاعات (مالیات، چک و محکومیت های مالی)، پس از ۲۴ ساعت به روز رسانی می شود.\nبرای مشاهده تاریخ به روزرسانی اطلاعات تسهیلات بانک ها و سایر تامین کنندگان، به لینک زیر مراجعه کنید:\nhttps://ics24.ir/about/updatecreditor",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 9.1,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 263.3,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 272.3
+    },
+    {
+      "question": "مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "expected_answer_preview": "برای اطلاع از ساختار معاونتی و مدیریتی شرکت اعتبارسنجی ایران، به لینک زیر مراجعه فرمایید:\nhttps://ics24.ir/about/managerteam",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 11.3,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 238.3,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 249.6
+    },
+    {
+      "question": "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
+      "expected_answer_preview": "چک برگشتی رفع‌سوءاثرنشده جزئی از خطوط قرمز اعتباری است و امتیاز چک صادرکننده را مستقیماً به حداقل ممکن یعنی عدد ۱ (رتبه E3) می‌رساند. اما پس از رفع سوءاثر، فرد از این وضعیت خارج شده و اثر منفی سابقه آن ظرف ۵ سال به تدریج کاهش می‌یابد.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 10.6,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 187.0,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 197.6
+    },
+    {
+      "question": "امتیاز اعتباری چیست و با رتبه اعتباری چه تفاوتی دارد؟",
+      "expected_answer_preview": "امتیاز اعتباری یک عدد بین ۲۵۰ تا ۹۰۰ است که نشان می دهد شخص یا کسب و کار چقدر در بازپرداخت تعهدات خود خوش حساب است و ریسک اعتباری اش چقدر است. رتبه، در واقع دسته‌بندی همین امتیاز است (از A1 به عنوان بهترین تا E3 به عنوان ضعیف‌ترین.)",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 9.2,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 191.6,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 200.9
+    },
+    {
+      "question": "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
+      "expected_answer_preview": "دکتر رضا قاسم‌پور در حال حاضر مدیرعامل شرکت اعتبارسنجی ایران است. این شخص دانش‌آموخته دکتری ریاضی کاربردی و کارشناسی ارشد اقتصاد از دانشگاه تهران بوده و پیش از این مدیر طرح و برنامه بانک رفاه کارگران و عضو هیئت مدیره شرکت اعتبارسنجی ایران بوده است.\nدر دوره مدیریت این شخص، نسخه جدید مدل امتیازدهی اعت",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 11.0,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 190.6,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 201.6
+    },
+    {
+      "question": "هدف از اعتبارسنجی چیست؟",
+      "expected_answer_preview": "در گذشته، اعتبار و شهرت افراد در جامعه به واسطه آشنایی‌های شخصی و تجربیات فردی در مراوده با یکدیگر شکل می‌گرفت. عواملی نظیر رشد جمعیت، بزرگ‌تر شدن جوامع، پیچیده‌تر شدن روابط انسانی و افزایش تنوع در معاملات باعث شدند تا افراد شناخت کافی درباره‌ی کسانی که با آن‌ها در تعامل هستند، نداشته باشند.\nدر این ",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 13.3,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 195.1,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 208.4
+    },
+    {
+      "question": "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "expected_answer_preview": "گزارش اعتبارسنجی ابزاری مشورتی برای ارزیابی ریسک است و تصمیم‌گیری نهایی درباره اعطای وام و شرایط آن کاملاً بر عهده سیاست‌های داخلی خود بانک است.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 7.7,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 193.0,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 200.7
+    },
+    {
+      "question": "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "expected_answer_preview": "در این حالت، از داده‌های جایگزین مثل صدک درآمدی، سوابق مالیاتی و وضعیت ضمانت شما جهت محاسبه امتیاز اعتباری استفاده می شود و در این حالت، رتبه شما بین C1 تا C3 است.\nپس از ۵ ماه پرداخت قسط، امتیاز شما بر اساس مدل اصلی محاسبه خواهد شد و در صورت بازپرداخت به موقع اقساط، رتبه شما از C فراتر می رود.",
+      "passed": false,
+      "retrieval": {
+        "http": 500,
+        "wall_ms": 9.9,
+        "elapsed_ms": null,
+        "rerank_ms": null,
+        "stage_ms": {},
+        "hits": 0,
+        "ok": false
+      },
+      "generation": {
+        "http": 500,
+        "wall_ms": 207.7,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 217.7
+    }
+  ],
+  "summary": {
+    "schema_version": "qa-latency/v1",
+    "count": 10,
+    "passed": 0,
+    "failed": 10,
+    "e2e": {
+      "n": 10,
+      "avg_ms": 233.8,
+      "p50_ms": 217.7,
+      "p95_ms": 272.3,
+      "max_ms": 333.9
+    },
+    "retrieval": {
+      "n": 10,
+      "avg_ms": 13.3,
+      "p50_ms": 10.6,
+      "p95_ms": 13.3,
+      "max_ms": 42.8
+    },
+    "generation": {
+      "n": 10,
+      "avg_ms": 220.4,
+      "p50_ms": 207.7,
+      "p95_ms": 263.3,
+      "max_ms": 291.2
+    },
+    "stages": {},
+    "questions": [
+      "شرکت اعتبارسنجی ایران را معرفی کن.",
+      "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
+      "مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
+      "امتیاز اعتباری چیست و با رتبه اعتباری چه تفاوتی دارد؟",
+      "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
+      "هدف از اعتبارسنجی چیست؟",
+      "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "جدیدا وام گرفته ام. امتیازم چطور می شود؟"
+    ],
+    "seed": 1796192401
+  }
+}

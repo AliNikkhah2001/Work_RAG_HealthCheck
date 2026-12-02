@@ -1,0 +1,151 @@
+# GPU Full Recovery Report — `20261201T131903Z-ai-gpu1`
+
+| Field | Value |
+|------|------|
+| UTC | 2026-12-01T13:32:35Z |
+| Host | ai-gpu1 |
+| Status | **DEGRADED** |
+| Mode | `compose` |
+| Umbrella HEAD | 2578997 |
+| last_good | 2578997c77df60f14efb81e6160b095c67afd1c4 |
+| deployed | none |
+| QA | 0 / 10 chat passes |
+| Health failures | 0 |
+
+## What this run did
+1. Host metadata (uptime, nvidia-smi, docker ps, df, free, journal, shutdown/reboot events)
+2. ALL git commits (last 3 days, all branches, all submodules)
+3. ALL shell commands run (last 3 days, bash history + journalctl)
+4. ALL container logs (docker logs --timestamps --tail 5000 per container, up or down)
+5. Database (PostgreSQL) logs + DVC knowledgebase logs
+6. All host /tmp logs
+7. Knowledgebase details (current KB, chunks, version, commit history, entity lists)
+8. All builds/runs (Jenkins logs, compose logs)
+9. Command/shutdown/reboot/user metadata
+10. Attempted restart of last known services
+11. Curl health matrix (all endpoints each service serves)
+12. E2E chat QA + KB search + OpenWebUI direct test
+13. Headless screenshots of all service endpoints
+14. HTML dashboard
+
+## Health matrix
+```
+port   service          http_code  body_preview
+9000   manager          000        
+8000   kb               200        
+8200   guardrails       200        
+8100   orchestrator     200        
+3000   trace-collector  000        
+3001   langfuse         000        
+13000  webui            200        
+8085   jenkins          200        
+8088   service:8088     200        
+8010   service:8010     000        
+8001   service:8001     200        
+8002   service:8002     200        
+8003   service:8003     200        
+18000  gemma            200        
+18100  service:18100    200        
+18200  service:18200    200        
+13100  service:13100    200        
+```
+
+## E2E summary
+```
+random_qa_1 http=000
+random_qa_2 http=000
+random_qa_3 http=000
+random_qa_4 http=000
+random_qa_5 http=000
+random_qa_6 http=000
+random_qa_7 http=000
+random_qa_8 http=000
+random_qa_9 http=000
+random_qa_10 http=000
+random_qa_batch passed=0/10 seed=1796131212
+qa_pass=0/10
+```
+
+## Knowledgebase details
+```
+=== Knowledgebase container ===
+KB container: dana-stage-kb-1
+--- KB container env ---
+KB_EMBED_BACKEND=local
+KB_EMBED_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+KB_RERANKER_BACKEND=openrouter
+HF_HUB_CACHE=/models
+KB_DB_MODE=pgvector
+KB_USE_TANTIVY=false
+KB_WEB_HOST=0.0.0.0
+KB_EMBED_DIM=384
+HF_HOME=/models
+KB_OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+KB_REDIS_URL=redis://REDACTED
+KB_RERANKER_DEVICE=cpu
+KB_OPENROUTER_API_KEY=
+KB_DB_URL=postgresql://REDACTED
+KB_WEB_PORT=8000
+KB_EMBED_DEVICE=cpu
+KB_RERANKER_MODEL=cohere/rerank-v3.5
+
+--- KB container processes ---
+OCI runtime exec failed: exec failed: unable to start container process: exec: "ps": executable file not found in $PATH
+
+=== KB search API health ===
+{}
+
+=== KB search test (sample query) ===
+{}
+
+=== KB document count / chunks ===
+stats endpoint unavailable
+
+documents endpoint unavailable
+
+=== KB version from git ===
+KB is not a git checkout
+
+=== KB entity lists ===
+no entity_lists dir
+no data dir
+```
+
+## Screenshots
+- ![](gemma-docs.png)
+- ![](guard-docs.png)
+- ![](jenkins-login.png)
+- ![](jenkins-status.png)
+- ![](kb-manager-docs.png)
+- ![](orch-docs.png)
+- ![](webui-alt.png)
+
+## Post-restart processes
+```
+root        4034  0.2  0.0  58284 49192 ?        Ss   08:02   0:51 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999         4620  0.0  0.0 17247808 367312 ?     Ss   08:02   0:01 postgres
+999         4970  0.0  0.0 220368 29564 ?        Ss   08:02   0:06 postgres
+root        4982  0.0  0.0   2564  1424 ?        Ss   08:02   0:01 /usr/bin/tini -- /usr/local/bin/jenkins.sh
+root        5041  0.9  0.0 3153016 352408 ?      Ssl  08:02   2:52 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root        5974  0.6  0.0 42786264 725336 ?     Sl   08:02   2:06 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
+999         5999  0.0  0.0 17247940 139044 ?     Ss   08:02   0:00 postgres: checkpointer 
+999         6000  0.0  0.0 17247964 137392 ?     Ss   08:02   0:00 postgres: background writer 
+999         6002  0.0  0.0 17247808 22604 ?      Ss   08:02   0:00 postgres: walwriter 
+999         6003  0.0  0.0 17249404 9112 ?       Ss   08:02   0:00 postgres: autovacuum launcher 
+999         6004  0.0  0.0 17249392 8252 ?       Ss   08:02   0:00 postgres: logical replication launcher 
+999         6326  0.0  0.0 220500  8908 ?        Ss   08:02   0:00 postgres: checkpointer 
+999         6327  0.0  0.0 220524  7336 ?        Ss   08:02   0:00 postgres: background writer 
+999         6329  0.0  0.0 220368 10296 ?        Ss   08:02   0:00 postgres: walwriter 
+999         6330  0.0  0.0 221964  9060 ?        Ss   08:02   0:00 postgres: autovacuum launcher 
+999         6331  0.0  0.0 221952  8248 ?        Ss   08:02   0:00 postgres: logical replication launcher 
+999         6534  0.0  0.0 225728 19804 ?        Ss   08:02   0:01 postgres: postgres kb_manager 172.30.101.5(52014) idle
+root      696239  0.5  0.0  58516 49848 ?        Rs   13:17   0:01 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+root      704041 59.7  0.0 1714844 292564 ?      Rsl  13:19   0:18 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+```
+
+## How to re-run
+```bash
+DANA_HOST_REPO=/splunk-data/production/Work_Credit-RAG_Phase1 bash /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/scripts/gpu_full_recover_report.sh
+```
+
+Artifacts live under `docs/ops/gpu-recover-reports/20261201T131903Z-ai-gpu1/` in Work_RAG-Server-Setup.
