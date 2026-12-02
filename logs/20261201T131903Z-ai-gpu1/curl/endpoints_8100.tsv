@@ -1,3 +1,0 @@
-8100	orchestrator[/health]	200	{"status":"ok"}
-8100	orchestrator[/ready]	200	{"status":"not_ready","dependencies":[{"name":"knowledgebase","status":"not_ready","url":"http://kb:8000","error":"Healt
-8100	orchestrator[/v1/chat/completions]	000	
