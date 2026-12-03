@@ -1,0 +1,429 @@
+{
+  "schema_version": "random-qa/v1",
+  "seed": 1796273639,
+  "n": 10,
+  "pool_size": 30,
+  "results": [
+    {
+      "question": "مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "expected_answer_preview": "برای اطلاع از ساختار معاونتی و مدیریتی شرکت اعتبارسنجی ایران، به لینک زیر مراجعه فرمایید:\nhttps://ics24.ir/about/managerteam",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 79.1,
+        "elapsed_ms": 50.1,
+        "rerank_ms": 17.4,
+        "stage_ms": {
+          "bm25": 6.3,
+          "dense": 26.0,
+          "hyde": 0.0,
+          "rrf": 0.2,
+          "rerank": 17.4,
+          "build_context": 0.0,
+          "total": 50.1
+        },
+        "hits": 6,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180099.0,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180178.1
+    },
+    {
+      "question": "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
+      "expected_answer_preview": "هر یک از موارد زیر در زمان استعلام، امتیاز شرکت را به ۲۵۰ (حداقل امتیاز ممکن) می‌رساند:\n1-چک برگشتی رفع سوءاثر نشده\n2-بدهی مالیاتی\n3-محکومیت مالی\n4-ورشکستگی و اعسار\n5-اقساط معوق و مشکوک‌الوصول",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 152.6,
+        "elapsed_ms": 121.9,
+        "rerank_ms": 30.6,
+        "stage_ms": {
+          "bm25": 13.3,
+          "dense": 76.9,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 30.6,
+          "build_context": 0.0,
+          "total": 121.9
+        },
+        "hits": 5,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180013.8,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180166.4
+    },
+    {
+      "question": "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+      "expected_answer_preview": "سوابق تسهیلاتی، چک و مالیاتی شرکت‌ها تا ۵ سال در پایگاه داده محاسبه می‌شود. اما با گذشت زمان اثر مثبت و منفی آن‌ کمرنگ‌تر شده و پس از ۵ سال کلاً حذف می‌گردند.",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 168.1,
+        "elapsed_ms": 135.5,
+        "rerank_ms": 38.7,
+        "stage_ms": {
+          "bm25": 18.0,
+          "dense": 77.4,
+          "hyde": 0.0,
+          "rrf": 0.7,
+          "rerank": 38.7,
+          "build_context": 0.0,
+          "total": 135.5
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180034.1,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180202.2
+    },
+    {
+      "question": "کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟",
+      "expected_answer_preview": "برای این کار، به وبسایت اعتباریتو مراجعه فرمایید.\nwww.etebarito.ics24.ir",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 95.7,
+        "elapsed_ms": 68.7,
+        "rerank_ms": 24.9,
+        "stage_ms": {
+          "bm25": 9.4,
+          "dense": 33.6,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 24.9,
+          "build_context": 0.0,
+          "total": 68.7
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180087.3,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180183.0
+    },
+    {
+      "question": "چگونه می توانم امتیازم را افزایش دهم؟",
+      "expected_answer_preview": "اگر در حال حاضر وام در جریان دارید: کلید اصلی افزایش امتیاز، تداوم رفتار اعتباری مثبت است. پرداخت منظم و به‌موقع اقساط، تسویه بدهی‌های سررسید شده پرداخت نشده، رفع سوءاثر چک‌ها، جلوگیری از برگشت چک، پرداخت بدهی مالیاتی و پرداخت مبلغ محکومیت مالی، مهم‌ترین عوامل افزایش امتیاز و رتبه اعتباری هستند.\nاگر",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 123.2,
+        "elapsed_ms": 97.8,
+        "rerank_ms": 36.3,
+        "stage_ms": {
+          "bm25": 10.2,
+          "dense": 50.0,
+          "hyde": 0.0,
+          "rrf": 0.7,
+          "rerank": 36.3,
+          "build_context": 0.0,
+          "total": 97.8
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180010.0,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180133.2
+    },
+    {
+      "question": "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
+      "expected_answer_preview": "دریافت گزارش از طریق سامانه وب‌سایت اعتباریتو (etebarito.ics24.ir) صورت می‌گیرد و پشتیبانی مشتریان از طریق شماره تلفن ۰۲۱۴۱۵۲۲۲۲۲ یا سامانه ثبت تیکت support.ics24.ir پاسخگوی کاربران است.",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 112.8,
+        "elapsed_ms": 86.7,
+        "rerank_ms": 30.8,
+        "stage_ms": {
+          "bm25": 10.5,
+          "dense": 44.6,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 30.8,
+          "build_context": 0.0,
+          "total": 86.7
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180100.3,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180213.1
+    },
+    {
+      "question": "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
+      "expected_answer_preview": "به جز اطلاعات تسهیلاتی که به صورت ماهانه به روزرسانی می شود، دیگر اطلاعات (مالیات، چک و محکومیت های مالی)، پس از ۲۴ ساعت به روز رسانی می شود.\nبرای مشاهده تاریخ به روزرسانی اطلاعات تسهیلات بانک ها و سایر تامین کنندگان، به لینک زیر مراجعه کنید:\nhttps://ics24.ir/about/updatecreditor",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 76.4,
+        "elapsed_ms": 48.7,
+        "rerank_ms": 29.4,
+        "stage_ms": {
+          "bm25": 8.8,
+          "dense": 9.9,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 29.4,
+          "build_context": 0.0,
+          "total": 48.7
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180100.2,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180176.6
+    },
+    {
+      "question": "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "expected_answer_preview": "گزارش اعتبارسنجی ابزاری مشورتی برای ارزیابی ریسک است و تصمیم‌گیری نهایی درباره اعطای وام و شرایط آن کاملاً بر عهده سیاست‌های داخلی خود بانک است.",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 131.6,
+        "elapsed_ms": 87.3,
+        "rerank_ms": 28.3,
+        "stage_ms": {
+          "bm25": 12.4,
+          "dense": 46.0,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 28.3,
+          "build_context": 0.0,
+          "total": 87.3
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180036.0,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180167.5
+    },
+    {
+      "question": "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "expected_answer_preview": "در این حالت، از داده‌های جایگزین مثل صدک درآمدی، سوابق مالیاتی و وضعیت ضمانت شما جهت محاسبه امتیاز اعتباری استفاده می شود و در این حالت، رتبه شما بین C1 تا C3 است.\nپس از ۵ ماه پرداخت قسط، امتیاز شما بر اساس مدل اصلی محاسبه خواهد شد و در صورت بازپرداخت به موقع اقساط، رتبه شما از C فراتر می رود.",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 151.0,
+        "elapsed_ms": 107.2,
+        "rerank_ms": 35.4,
+        "stage_ms": {
+          "bm25": 12.1,
+          "dense": 58.5,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 35.4,
+          "build_context": 0.0,
+          "total": 107.2
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180082.1,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180233.1
+    },
+    {
+      "question": "اگر چک برگشتی من رفع سوء اثر شده باشد، اما همچنان در گزارش اعتباری نمایش داده شود، چه اقداماتی باید انجام دهم تا از گزارش اعتباری من حذف شود؟",
+      "expected_answer_preview": "حداکثر تا ۲۴ ساعت بعد از رفع سوءاثر چک، گزارش اعتباری شما بروزرسانی شده و شما می توانید گزارش جدید خود را دریافت کنید. البته لازم به ذکر است که حتی پس از رفع سوءاثر چک برگشتی، سوابق آن در گزارش اعتباری درج خواهد شد و در امتیاز شما تاثیرگذار است.",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 90.9,
+        "elapsed_ms": 62.4,
+        "rerank_ms": 33.0,
+        "stage_ms": {
+          "bm25": 14.3,
+          "dense": 14.3,
+          "hyde": 0.0,
+          "rrf": 0.4,
+          "rerank": 33.0,
+          "build_context": 0.0,
+          "total": 62.4
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180028.8,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180119.7
+    }
+  ],
+  "summary": {
+    "schema_version": "qa-latency/v1",
+    "count": 10,
+    "passed": 0,
+    "failed": 10,
+    "e2e": {
+      "n": 10,
+      "avg_ms": 180177.3,
+      "p50_ms": 180178.1,
+      "p95_ms": 180213.1,
+      "max_ms": 180233.1
+    },
+    "retrieval": {
+      "n": 10,
+      "avg_ms": 118.1,
+      "p50_ms": 123.2,
+      "p95_ms": 152.6,
+      "max_ms": 168.1
+    },
+    "generation": {
+      "n": 10,
+      "avg_ms": 180059.2,
+      "p50_ms": 180082.1,
+      "p95_ms": 180100.2,
+      "max_ms": 180100.3
+    },
+    "stages": {
+      "retrieval.bm25": {
+        "n": 10,
+        "avg_ms": 11.5,
+        "p50_ms": 12.1,
+        "p95_ms": 14.3,
+        "max_ms": 18.0
+      },
+      "retrieval.build_context": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.dense": {
+        "n": 10,
+        "avg_ms": 43.7,
+        "p50_ms": 46.0,
+        "p95_ms": 76.9,
+        "max_ms": 77.4
+      },
+      "retrieval.hyde": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.rerank": {
+        "n": 10,
+        "avg_ms": 30.5,
+        "p50_ms": 30.8,
+        "p95_ms": 36.3,
+        "max_ms": 38.7
+      },
+      "retrieval.rrf": {
+        "n": 10,
+        "avg_ms": 0.4,
+        "p50_ms": 0.4,
+        "p95_ms": 0.7,
+        "max_ms": 0.7
+      },
+      "retrieval.total": {
+        "n": 10,
+        "avg_ms": 86.6,
+        "p50_ms": 87.3,
+        "p95_ms": 121.9,
+        "max_ms": 135.5
+      }
+    },
+    "questions": [
+      "مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
+      "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+      "کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟",
+      "چگونه می توانم امتیازم را افزایش دهم؟",
+      "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
+      "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
+      "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "اگر چک برگشتی من رفع سوء اثر شده باشد، اما همچنان در گزارش اعتباری نمایش داده شود، چه اقداماتی باید انجام دهم تا از گزارش اعتباری من حذف شود؟"
+    ],
+    "seed": 1796273639
+  }
+}
