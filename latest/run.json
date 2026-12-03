@@ -1,13 +1,13 @@
 {
   "schema_version": "health-run/v1",
-  "run_id": "20261203T021724Z-ai-gpu1",
-  "generated_at": "2026-12-03T02:17:24Z",
+  "run_id": "20261203T025004Z-ai-gpu1",
+  "generated_at": "2026-12-03T02:50:04Z",
   "machine": "ai-gpu1",
   "machine_type": "production_gpu",
   "host": {
     "schema_version": "host-inventory/v1",
     "hostname": "ai-gpu1",
-    "ts": "2026-12-03T03:05:31Z",
+    "ts": "2026-12-03T03:34:41Z",
     "ports": [
       {
         "port": 3000,
@@ -22,7 +22,7 @@
       {
         "port": 8000,
         "open": true,
-        "connect_ms": 0.2
+        "connect_ms": 0.1
       },
       {
         "port": 8001,
@@ -103,9 +103,9 @@
     "memory": {
       "total_mb": 1.0,
       "used_mb": 31744.0,
-      "free_mb": 878592.0,
+      "free_mb": 877568.0,
       "available_mb": 998400.0,
-      "raw": "Mem:           1.0Ti        31Gi       858Gi       1.4Gi       126Gi       975Gi"
+      "raw": "Mem:           1.0Ti        31Gi       857Gi       1.4Gi       126Gi       975Gi"
     },
     "disk": [
       {
@@ -140,7 +140,7 @@
         "mem_total_mb": 143771.0,
         "mem_used_mb": 4684.0,
         "util_pct": 0.0,
-        "temp_c": 28.0
+        "temp_c": 30.0
       },
       {
         "index": 1,
@@ -148,20 +148,20 @@
         "mem_total_mb": 143771.0,
         "mem_used_mb": 134431.0,
         "util_pct": 0.0,
-        "temp_c": 27.0
+        "temp_c": 29.0
       }
     ],
     "docker": [
       {
         "name": "dana-prod-orchestrator-1",
         "image": "rag-orchestrator:local",
-        "status": "Up 13 hours (healthy)",
+        "status": "Up 14 hours (healthy)",
         "ports": "0.0.0.0:8100->8100/tcp"
       },
       {
         "name": "dana-prod-guardrails-1",
         "image": "rag-guardrails:local",
-        "status": "Up 16 hours (healthy)",
+        "status": "Up 17 hours (healthy)",
         "ports": "0.0.0.0:8200->8200/tcp"
       },
       {
@@ -197,92 +197,92 @@
       {
         "name": "rag-embed-prod-8003",
         "image": "rag-embed:production",
-        "status": "Up 43 hours (healthy)",
+        "status": "Up 44 hours (healthy)",
         "ports": "0.0.0.0:8003->8001/tcp, [::]:8003->8001/tcp"
       },
       {
         "name": "rag-embed-prod-8002",
         "image": "rag-embed:production",
-        "status": "Up 43 hours (healthy)",
+        "status": "Up 44 hours (healthy)",
         "ports": "0.0.0.0:8002->8001/tcp, [::]:8002->8001/tcp"
       },
       {
         "name": "rag-embed-prod-8001",
         "image": "rag-embed:production",
-        "status": "Up 43 hours (healthy)",
+        "status": "Up 44 hours (healthy)",
         "ports": "0.0.0.0:8001->8001/tcp, [::]:8001->8001/tcp"
       },
       {
         "name": "dana-jenkins-prod",
         "image": "dana-jenkins:production",
-        "status": "Up 43 hours",
+        "status": "Up 44 hours",
         "ports": "127.0.0.1:50000->50000/tcp, 127.0.0.1:8085->8080/tcp"
       },
       {
         "name": "dana-stage-webui-1",
         "image": "4e76b1243fab",
-        "status": "Up 43 hours (healthy)",
+        "status": "Up 44 hours (healthy)",
         "ports": "127.0.0.1:13100->8080/tcp"
       },
       {
         "name": "dana-stage-orchestrator-1",
         "image": "a865567e3a18",
-        "status": "Up 43 hours (healthy)",
+        "status": "Up 44 hours (healthy)",
         "ports": "127.0.0.1:18100->8100/tcp"
       },
       {
         "name": "dana-stage-guardrails-1",
         "image": "0f3a49c6bfe2",
-        "status": "Up 43 hours (healthy)",
+        "status": "Up 44 hours (healthy)",
         "ports": "127.0.0.1:18200->8200/tcp"
       },
       {
         "name": "dana-stage-kb-1",
         "image": "e3e94a77cac2",
-        "status": "Up 43 hours (healthy)",
+        "status": "Up 44 hours (healthy)",
         "ports": "127.0.0.1:18000->8000/tcp"
       },
       {
         "name": "dana-stage-litellm-1",
         "image": "ghcr.io/berriai/litellm:main-latest",
-        "status": "Up 43 hours (healthy)",
+        "status": "Up 44 hours (healthy)",
         "ports": "127.0.0.1:14000->4000/tcp"
       },
       {
         "name": "dana-stage-redis-1",
         "image": "redis:7-alpine",
-        "status": "Up 43 hours (healthy)",
+        "status": "Up 44 hours (healthy)",
         "ports": "127.0.0.1:26379->6379/tcp"
       },
       {
         "name": "dana-stage-postgres-1",
         "image": "pgvector/pgvector:pg16",
-        "status": "Up 43 hours (healthy)",
+        "status": "Up 44 hours (healthy)",
         "ports": "127.0.0.1:25432->5432/tcp"
       },
       {
         "name": "dana-stage-tracing-1",
         "image": "129c506c7412",
-        "status": "Up 43 hours (healthy)",
+        "status": "Up 44 hours (healthy)",
         "ports": "127.0.0.1:13001->3000/tcp"
       },
       {
         "name": "pgvector-kb-prod",
         "image": "pgvector/pgvector:pg16",
-        "status": "Up 43 hours",
+        "status": "Up 44 hours",
         "ports": "127.0.0.1:5432->5432/tcp"
       }
     ],
     "listening_raw": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \nudp   UNCONN 0      0         127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=1419,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     \nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=1419,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     \nudp   UNCONN 0      0            0.0.0.0:15000      0.0.0.0:*    users:((\"klnagent\",pid=1844,fd=31))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \nudp   UNCONN 0      0               [::]:15000         [::]:*    users:((\"klnagent\",pid=1844,fd=32))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \ntcp   LISTEN 0      4096       127.0.0.1:18200      0.0.0.0:*    users:((\"docker-proxy\",pid=6176,fd=8))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \ntcp   LISTEN 0      4096       127.0.0.1:18100      0.0.0.0:*    users:((\"docker-proxy\",pid=6073,fd=8))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \ntcp   LISTEN 0      4096       127.0.0.1:18000      0.0.0.0:*    users:((\"docker-proxy\",pid=6112,fd=8))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \ntcp   LISTEN 0      4096       127.0.0.1:25432      0.0.0.0:*    users:((\"docker-proxy\",pid=6250,fd=8))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \ntcp   LISTEN 0      4096       127.0.0.1:26379      0.0.0.0:*    users:((\"docker-proxy\",pid=5822,fd=8))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ",
     "loadavg": [
-      2.16162109375,
-      2.0263671875,
-      1.9736328125
+      1.65869140625,
+      1.8291015625,
+      1.86669921875
     ]
   },
   "mode": "compose",
   "origin": "report",
-  "status": "DEGRADED",
+  "status": "HEALTHY",
   "core_services_down": [],
   "services": [
     {
@@ -424,8 +424,8 @@
       },
       {
         "test": "random_qa_4",
-        "http_code": "000",
-        "passed": false
+        "http_code": "200",
+        "passed": true
       },
       {
         "test": "random_qa_5",
@@ -434,8 +434,8 @@
       },
       {
         "test": "random_qa_6",
-        "http_code": "000",
-        "passed": false
+        "http_code": "200",
+        "passed": true
       },
       {
         "test": "random_qa_7",
@@ -463,42 +463,42 @@
         "passed": true
       }
     ],
-    "passed": 0,
+    "passed": 2,
     "total": 10,
     "kb_search_ok": null,
     "latency": {
       "schema_version": "qa-latency/v1",
       "count": 10,
-      "passed": 0,
-      "failed": 10,
+      "passed": 2,
+      "failed": 8,
       "e2e": {
         "n": 10,
-        "avg_ms": 180182.4,
-        "p50_ms": 180196.9,
-        "p95_ms": 180218.6,
-        "max_ms": 180226.4
+        "avg_ms": 159246.9,
+        "p50_ms": 180200.6,
+        "p95_ms": 180209.1,
+        "max_ms": 180212.4
       },
       "retrieval": {
         "n": 10,
-        "avg_ms": 115.7,
-        "p50_ms": 126.4,
-        "p95_ms": 139.5,
-        "max_ms": 148.3
+        "avg_ms": 119.6,
+        "p50_ms": 123.8,
+        "p95_ms": 133.5,
+        "max_ms": 137.7
       },
       "generation": {
         "n": 10,
-        "avg_ms": 180066.7,
-        "p50_ms": 180076.8,
-        "p95_ms": 180100.2,
-        "max_ms": 180100.6
+        "avg_ms": 159127.3,
+        "p50_ms": 180081.5,
+        "p95_ms": 180100.1,
+        "max_ms": 180100.4
       },
       "stages": {
         "retrieval.bm25": {
           "n": 10,
-          "avg_ms": 11.5,
-          "p50_ms": 12.0,
-          "p95_ms": 13.2,
-          "max_ms": 14.2
+          "avg_ms": 12.0,
+          "p50_ms": 11.9,
+          "p95_ms": 15.5,
+          "max_ms": 17.1
         },
         "retrieval.build_context": {
           "n": 10,
@@ -509,10 +509,10 @@
         },
         "retrieval.dense": {
           "n": 10,
-          "avg_ms": 51.0,
-          "p50_ms": 57.3,
-          "p95_ms": 67.8,
-          "max_ms": 68.4
+          "avg_ms": 49.4,
+          "p50_ms": 50.4,
+          "p95_ms": 69.3,
+          "max_ms": 70.0
         },
         "retrieval.hyde": {
           "n": 10,
@@ -523,87 +523,85 @@
         },
         "retrieval.rerank": {
           "n": 10,
-          "avg_ms": 28.2,
-          "p50_ms": 27.2,
-          "p95_ms": 34.3,
-          "max_ms": 40.2
+          "avg_ms": 26.8,
+          "p50_ms": 28.4,
+          "p95_ms": 30.6,
+          "max_ms": 32.0
         },
         "retrieval.rrf": {
           "n": 10,
           "avg_ms": 0.4,
           "p50_ms": 0.3,
           "p95_ms": 0.6,
-          "max_ms": 0.7
+          "max_ms": 0.6
         },
         "retrieval.total": {
           "n": 10,
-          "avg_ms": 91.5,
-          "p50_ms": 98.2,
-          "p95_ms": 107.4,
-          "max_ms": 113.4
+          "avg_ms": 89.0,
+          "p50_ms": 89.4,
+          "p95_ms": 105.3,
+          "max_ms": 108.4
+        },
+        "retrieve": {
+          "n": 2,
+          "avg_ms": 15199.0,
+          "p50_ms": 15326.6,
+          "p95_ms": 15071.3,
+          "max_ms": 15326.6
+        },
+        "validate_input": {
+          "n": 2,
+          "avg_ms": 60075.3,
+          "p50_ms": 60096.3,
+          "p95_ms": 60054.3,
+          "max_ms": 60096.3
         }
       },
       "questions": [
-        "چه عواملی امتیاز اعتباری من را کاهش می‌دهد؟",
-        "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
         "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
-        "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+        "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
         "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
-        "مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+        "خطوط قرمز امتیاز اعتباری برای افراد چیست؟",
+        "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
+        "خطوط قرمز امتیاز اعتباری چیست؟",
+        "اگر چک برگشتی من رفع سوء اثر شده باشد، اما همچنان در گزارش اعتباری نمایش داده شود، چه اقداماتی باید انجام دهم تا از گزارش اعتباری من حذف شود؟",
         "کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟",
-        "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
         "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
         "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟"
       ],
-      "seed": 1796264287
+      "seed": 1796266247
     },
     "random_qa": {
-      "seed": 1796264287,
+      "seed": 1796266247,
       "n": 10,
       "pool_size": 30,
       "questions": [
-        "چه عواملی امتیاز اعتباری من را کاهش می‌دهد؟",
-        "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
         "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
-        "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+        "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
         "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
-        "مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+        "خطوط قرمز امتیاز اعتباری برای افراد چیست؟",
+        "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
+        "خطوط قرمز امتیاز اعتباری چیست؟",
+        "اگر چک برگشتی من رفع سوء اثر شده باشد، اما همچنان در گزارش اعتباری نمایش داده شود، چه اقداماتی باید انجام دهم تا از گزارش اعتباری من حذف شود؟",
         "کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟",
-        "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
         "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
         "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟"
       ],
       "samples": [
         {
-          "question": "چه عواملی امتیاز اعتباری من را کاهش می‌دهد؟",
-          "answer_preview": "",
-          "passed": false,
-          "http": 0,
-          "wall_ms": 180083.9,
-          "chunks_used": null
-        },
-        {
-          "question": "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
-          "answer_preview": "",
-          "passed": false,
-          "http": 0,
-          "wall_ms": 180226.4,
-          "chunks_used": null
-        },
-        {
           "question": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
           "answer_preview": "",
           "passed": false,
           "http": 0,
-          "wall_ms": 180218.6,
+          "wall_ms": 180206.8,
           "chunks_used": null
         },
         {
-          "question": "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+          "question": "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
           "answer_preview": "",
           "passed": false,
           "http": 0,
-          "wall_ms": 180196.9,
+          "wall_ms": 180189.2,
           "chunks_used": null
         },
         {
@@ -611,15 +609,39 @@
           "answer_preview": "",
           "passed": false,
           "http": 0,
-          "wall_ms": 180206.3,
+          "wall_ms": 180177.1,
           "chunks_used": null
         },
         {
-          "question": "مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+          "question": "خطوط قرمز امتیاز اعتباری برای افراد چیست؟",
+          "answer_preview": "آیا منظورتان رتبه رنگی گزارش اعتبارسنجی چک است (مثل سبز/آبی) یا رتبه تسهیلات؟",
+          "passed": true,
+          "http": 200,
+          "wall_ms": 75292.0,
+          "chunks_used": 0
+        },
+        {
+          "question": "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
           "answer_preview": "",
           "passed": false,
           "http": 0,
-          "wall_ms": 180174.5,
+          "wall_ms": 180209.1,
+          "chunks_used": null
+        },
+        {
+          "question": "خطوط قرمز امتیاز اعتباری چیست؟",
+          "answer_preview": "آیا منظورتان رتبه رنگی گزارش اعتبارسنجی چک است (مثل سبز/آبی) یا رتبه تسهیلات؟",
+          "passed": true,
+          "http": 200,
+          "wall_ms": 75589.8,
+          "chunks_used": 0
+        },
+        {
+          "question": "اگر چک برگشتی من رفع سوء اثر شده باشد، اما همچنان در گزارش اعتباری نمایش داده شود، چه اقداماتی باید انجام دهم تا از گزارش اعتباری من حذف شود؟",
+          "answer_preview": "",
+          "passed": false,
+          "http": 0,
+          "wall_ms": 180188.1,
           "chunks_used": null
         },
         {
@@ -627,15 +649,7 @@
           "answer_preview": "",
           "passed": false,
           "http": 0,
-          "wall_ms": 180115.0,
-          "chunks_used": null
-        },
-        {
-          "question": "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
-          "answer_preview": "",
-          "passed": false,
-          "http": 0,
-          "wall_ms": 180192.5,
+          "wall_ms": 180212.4,
           "chunks_used": null
         },
         {
@@ -643,7 +657,7 @@
           "answer_preview": "",
           "passed": false,
           "http": 0,
-          "wall_ms": 180214.1,
+          "wall_ms": 180204.3,
           "chunks_used": null
         },
         {
@@ -651,7 +665,7 @@
           "answer_preview": "",
           "passed": false,
           "http": 0,
-          "wall_ms": 180195.6,
+          "wall_ms": 180200.6,
           "chunks_used": null
         }
       ]
@@ -660,36 +674,36 @@
   "latency": {
     "schema_version": "qa-latency/v1",
     "count": 10,
-    "passed": 0,
-    "failed": 10,
+    "passed": 2,
+    "failed": 8,
     "e2e": {
       "n": 10,
-      "avg_ms": 180182.4,
-      "p50_ms": 180196.9,
-      "p95_ms": 180218.6,
-      "max_ms": 180226.4
+      "avg_ms": 159246.9,
+      "p50_ms": 180200.6,
+      "p95_ms": 180209.1,
+      "max_ms": 180212.4
     },
     "retrieval": {
       "n": 10,
-      "avg_ms": 115.7,
-      "p50_ms": 126.4,
-      "p95_ms": 139.5,
-      "max_ms": 148.3
+      "avg_ms": 119.6,
+      "p50_ms": 123.8,
+      "p95_ms": 133.5,
+      "max_ms": 137.7
     },
     "generation": {
       "n": 10,
-      "avg_ms": 180066.7,
-      "p50_ms": 180076.8,
-      "p95_ms": 180100.2,
-      "max_ms": 180100.6
+      "avg_ms": 159127.3,
+      "p50_ms": 180081.5,
+      "p95_ms": 180100.1,
+      "max_ms": 180100.4
     },
     "stages": {
       "retrieval.bm25": {
         "n": 10,
-        "avg_ms": 11.5,
-        "p50_ms": 12.0,
-        "p95_ms": 13.2,
-        "max_ms": 14.2
+        "avg_ms": 12.0,
+        "p50_ms": 11.9,
+        "p95_ms": 15.5,
+        "max_ms": 17.1
       },
       "retrieval.build_context": {
         "n": 10,
@@ -700,10 +714,10 @@
       },
       "retrieval.dense": {
         "n": 10,
-        "avg_ms": 51.0,
-        "p50_ms": 57.3,
-        "p95_ms": 67.8,
-        "max_ms": 68.4
+        "avg_ms": 49.4,
+        "p50_ms": 50.4,
+        "p95_ms": 69.3,
+        "max_ms": 70.0
       },
       "retrieval.hyde": {
         "n": 10,
@@ -714,43 +728,57 @@
       },
       "retrieval.rerank": {
         "n": 10,
-        "avg_ms": 28.2,
-        "p50_ms": 27.2,
-        "p95_ms": 34.3,
-        "max_ms": 40.2
+        "avg_ms": 26.8,
+        "p50_ms": 28.4,
+        "p95_ms": 30.6,
+        "max_ms": 32.0
       },
       "retrieval.rrf": {
         "n": 10,
         "avg_ms": 0.4,
         "p50_ms": 0.3,
         "p95_ms": 0.6,
-        "max_ms": 0.7
+        "max_ms": 0.6
       },
       "retrieval.total": {
         "n": 10,
-        "avg_ms": 91.5,
-        "p50_ms": 98.2,
-        "p95_ms": 107.4,
-        "max_ms": 113.4
+        "avg_ms": 89.0,
+        "p50_ms": 89.4,
+        "p95_ms": 105.3,
+        "max_ms": 108.4
+      },
+      "retrieve": {
+        "n": 2,
+        "avg_ms": 15199.0,
+        "p50_ms": 15326.6,
+        "p95_ms": 15071.3,
+        "max_ms": 15326.6
+      },
+      "validate_input": {
+        "n": 2,
+        "avg_ms": 60075.3,
+        "p50_ms": 60096.3,
+        "p95_ms": 60054.3,
+        "max_ms": 60096.3
       }
     },
     "questions": [
-      "چه عواملی امتیاز اعتباری من را کاهش می‌دهد؟",
-      "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
       "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
-      "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+      "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
       "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
-      "مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "خطوط قرمز امتیاز اعتباری برای افراد چیست؟",
+      "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
+      "خطوط قرمز امتیاز اعتباری چیست؟",
+      "اگر چک برگشتی من رفع سوء اثر شده باشد، اما همچنان در گزارش اعتباری نمایش داده شود، چه اقداماتی باید انجام دهم تا از گزارش اعتباری من حذف شود؟",
       "کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟",
-      "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
       "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
       "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟"
     ],
-    "seed": 1796264287
+    "seed": 1796266247
   },
   "jenkins": {
     "schema_version": "jenkins-status/v2",
-    "ts": "2026-12-03T03:05:33Z",
+    "ts": "2026-12-03T03:34:43Z",
     "healthy": false,
     "images_ok": false,
     "build_ok": false,
@@ -834,7 +862,7 @@
         "id": "sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f",
         "id_short": "sha256:e85e42371adc",
         "created": "2026-12-02T08:23:17.492715335Z",
-        "age_hours": 18.7,
+        "age_hours": 19.2,
         "tags": "[\"rag-kb:local\",\"rag-kb:tantivy-e85e42371adc\"]",
         "digests": "[\"rag-kb@sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f\"]"
       },
@@ -844,7 +872,7 @@
         "id": "sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855",
         "id_short": "sha256:60069e8ec138",
         "created": "2026-12-02T08:23:34.428367401Z",
-        "age_hours": 18.7,
+        "age_hours": 19.2,
         "tags": "[\"rag-orchestrator:6334e4b\",\"rag-orchestrator:local\"]",
         "digests": "[\"rag-orchestrator@sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855\"]"
       },
@@ -854,7 +882,7 @@
         "id": "sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175",
         "id_short": "sha256:c39415764b01",
         "created": "2026-12-02T08:22:05.750886166Z",
-        "age_hours": 18.7,
+        "age_hours": 19.2,
         "tags": "[\"rag-guardrails:6334e4b\",\"rag-guardrails:local\"]",
         "digests": "[\"rag-guardrails@sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175\"]"
       },
@@ -864,7 +892,7 @@
         "id": "sha256:24eb9ebdf199707debe13678961b9c116f8d9ae04329a0d0dc14aaf6132f1aff",
         "id_short": "sha256:24eb9ebdf199",
         "created": "2026-12-02T08:19:04.844374286Z",
-        "age_hours": 18.8,
+        "age_hours": 19.3,
         "tags": "[\"rag-webui:6334e4b\",\"rag-webui:dana\",\"rag-webui:local\"]",
         "digests": "[\"rag-webui@sha256:24eb9ebdf199707debe13678961b9c116f8d9ae04329a0d0dc14aaf6132f1aff\"]"
       },
@@ -874,7 +902,7 @@
         "id": "sha256:3ddefb909a9a3e394d082b3df25446c89187d1f58ea73c2a04f02ec8388e4514",
         "id_short": "sha256:3ddefb909a9a",
         "created": "2026-11-16T09:11:56.582922014Z",
-        "age_hours": 401.9,
+        "age_hours": 402.4,
         "tags": "[\"rag-tracing:6334e4b\",\"rag-tracing:local\"]",
         "digests": "[\"rag-tracing@sha256:3ddefb909a9a3e394d082b3df25446c89187d1f58ea73c2a04f02ec8388e4514\"]"
       },
@@ -884,7 +912,7 @@
         "id": "sha256:34834aeb907ca4aa485239dd011a2d6d8fedf2d8071c3fd6b5907267de71e73a",
         "id_short": "sha256:34834aeb907c",
         "created": "2026-11-16T08:36:08.515560602Z",
-        "age_hours": 402.5,
+        "age_hours": 403.0,
         "tags": "[\"dana-jenkins:lts\",\"dana-jenkins:production\"]",
         "digests": "[\"dana-jenkins@sha256:34834aeb907ca4aa485239dd011a2d6d8fedf2d8071c3fd6b5907267de71e73a\"]"
       }
@@ -894,7 +922,7 @@
       "rag-tracing:local",
       "dana-jenkins:lts"
     ],
-    "max_image_age_hours": 402.5,
+    "max_image_age_hours": 403.0,
     "stale_hours_threshold": 168.0,
     "snapshots": [
       "20261115T124350Z"
@@ -903,7 +931,7 @@
   },
   "webui_watch": {
     "schema_version": "webui-watch/v1",
-    "ts": "2026-12-03T03:05:34Z",
+    "ts": "2026-12-03T03:34:46Z",
     "submodule": "components/webui",
     "remote": "https://github.com/AliNikkhah2001/Work_RAG-WebUI.git",
     "pinned_sha": "2b4674ecb41480ecd402eb781270d63cb4a69dba",
@@ -1008,9 +1036,9 @@
     "describe": "v1.5.0"
   },
   "links": {
-    "detail": "logs/20261203T021724Z-ai-gpu1/dashboard.html",
-    "record": "runs/20261203T021724Z-ai-gpu1.json",
-    "logs": "logs/20261203T021724Z-ai-gpu1/",
+    "detail": "logs/20261203T025004Z-ai-gpu1/dashboard.html",
+    "record": "runs/20261203T025004Z-ai-gpu1.json",
+    "logs": "logs/20261203T025004Z-ai-gpu1/",
     "screenshots": [
       "gemma-docs.png",
       "guard-docs.png",
@@ -1023,8 +1051,8 @@
       "webui-main.png",
       "webui-stage.png"
     ],
-    "screenshots_dir": "logs/20261203T021724Z-ai-gpu1/screenshots",
-    "jenkins_dir": "logs/20261203T021724Z-ai-gpu1/meta/jenkins/",
+    "screenshots_dir": "logs/20261203T025004Z-ai-gpu1/screenshots",
+    "jenkins_dir": "logs/20261203T025004Z-ai-gpu1/meta/jenkins/",
     "jenkins_artifacts": [
       "build.json",
       "consoleText.txt",
@@ -1033,8 +1061,8 @@
       "stages.json",
       "wfapi.json"
     ],
-    "jenkins_console": "logs/20261203T021724Z-ai-gpu1/meta/jenkins/consoleText.txt",
-    "jenkins_excerpt": "logs/20261203T021724Z-ai-gpu1/meta/jenkins/console_excerpt.txt",
-    "random_qa": "logs/20261203T021724Z-ai-gpu1/e2e/random_qa.json"
+    "jenkins_console": "logs/20261203T025004Z-ai-gpu1/meta/jenkins/consoleText.txt",
+    "jenkins_excerpt": "logs/20261203T025004Z-ai-gpu1/meta/jenkins/console_excerpt.txt",
+    "random_qa": "logs/20261203T025004Z-ai-gpu1/e2e/random_qa.json"
   }
 }
