@@ -1,0 +1,429 @@
+{
+  "schema_version": "random-qa/v1",
+  "seed": 1796264287,
+  "n": 10,
+  "pool_size": 30,
+  "results": [
+    {
+      "question": "چه عواملی امتیاز اعتباری من را کاهش می‌دهد؟",
+      "expected_answer_preview": "به‌طور خلاصه، هر رفتاری که از دید نظام مالی کشور نشان‌دهنده‌ی افزایش ریسک عدم ایفای تعهدات باشد، باعث کاهش امتیاز اعتباری خواهد شد. در نتیجه:\nهرگونه تأخیر در پرداخت اقساط تسهیلات، حتی کوتاه‌مدت، می‌تواند امتیاز را کاهش دهد. همچنین وجود سابقه چک برگشتی و تاخیر در رفع سوءاثر آن، امتیاز شما را کاهش می ",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 31.7,
+        "elapsed_ms": 42.3,
+        "rerank_ms": 24.6,
+        "stage_ms": {
+          "bm25": 7.6,
+          "dense": 9.5,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 24.6,
+          "build_context": 0.0,
+          "total": 42.3
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180052.3,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180083.9
+    },
+    {
+      "question": "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
+      "expected_answer_preview": "هر یک از موارد زیر در زمان استعلام، امتیاز شرکت را به ۲۵۰ (حداقل امتیاز ممکن) می‌رساند:\n1-چک برگشتی رفع سوءاثر نشده\n2-بدهی مالیاتی\n3-محکومیت مالی\n4-ورشکستگی و اعسار\n5-اقساط معوق و مشکوک‌الوصول",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 126.4,
+        "elapsed_ms": 103.3,
+        "rerank_ms": 19.6,
+        "stage_ms": {
+          "bm25": 14.2,
+          "dense": 68.4,
+          "hyde": 0.0,
+          "rrf": 0.7,
+          "rerank": 19.6,
+          "build_context": 0.0,
+          "total": 103.3
+        },
+        "hits": 5,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180100.0,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180226.4
+    },
+    {
+      "question": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "expected_answer_preview": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران به شرح زیر است:\nدکتر رضا قاسم پور: مدیرعامل شرکت اعتبارسنجی ایران. این شخص دانش‌آموخته دکتری ریاضی کاربردی و کارشناسی ارشد اقتصاد از دانشگاه تهران بوده و پیش از این مدیر طرح و برنامه بانک رفاه کارگران و عضو هیئت مدیره شرکت اعتبارسنجی ایران بوده است.\nدر دوره مدی",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 118.4,
+        "elapsed_ms": 93.7,
+        "rerank_ms": 23.6,
+        "stage_ms": {
+          "bm25": 12.2,
+          "dense": 57.3,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 23.6,
+          "build_context": 0.0,
+          "total": 93.7
+        },
+        "hits": 8,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180100.2,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180218.6
+    },
+    {
+      "question": "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+      "expected_answer_preview": "سوابق تسهیلاتی، چک و مالیاتی شرکت‌ها تا ۵ سال در پایگاه داده محاسبه می‌شود. اما با گذشت زمان اثر مثبت و منفی آن‌ کمرنگ‌تر شده و پس از ۵ سال کلاً حذف می‌گردند.",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 104.3,
+        "elapsed_ms": 81.1,
+        "rerank_ms": 34.3,
+        "stage_ms": {
+          "bm25": 10.5,
+          "dense": 35.6,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 34.3,
+          "build_context": 0.0,
+          "total": 81.1
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180092.6,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180196.9
+    },
+    {
+      "question": "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+      "expected_answer_preview": "در مدل امتیاز اعتباری، در صورتی که هیچ تسهیلاتی دریافت نکرده باشید، بر اساس سایر اطلاعات تکمیلی نظیر مالیات، صدک درآمدی خانوار، چکهای برگشتی و نقدشده، امتیاز اعتباری شخص محاسبه میشود. در حال حاضر، در صورت نداشتن وضعیت منفی نظیر محکومیت مالی اجرانشده با مبلغ بالا، چک برگشتی سوءاثرنشده و بدهی مالیاتی ",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 105.7,
+        "elapsed_ms": 87.2,
+        "rerank_ms": 27.2,
+        "stage_ms": {
+          "bm25": 11.7,
+          "dense": 47.6,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 27.2,
+          "build_context": 0.0,
+          "total": 87.2
+        },
+        "hits": 6,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180100.6,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180206.3
+    },
+    {
+      "question": "مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "expected_answer_preview": "برای اطلاع از ساختار معاونتی و مدیریتی شرکت اعتبارسنجی ایران، به لینک زیر مراجعه فرمایید:\nhttps://ics24.ir/about/managerteam",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 133.3,
+        "elapsed_ms": 103.3,
+        "rerank_ms": 29.3,
+        "stage_ms": {
+          "bm25": 13.2,
+          "dense": 60.0,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 29.3,
+          "build_context": 0.0,
+          "total": 103.3
+        },
+        "hits": 6,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180041.2,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180174.5
+    },
+    {
+      "question": "کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟",
+      "expected_answer_preview": "برای این کار، به وبسایت اعتباریتو مراجعه فرمایید.\nwww.etebarito.ics24.ir",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 112.2,
+        "elapsed_ms": 85.6,
+        "rerank_ms": 25.5,
+        "stage_ms": {
+          "bm25": 12.6,
+          "dense": 46.7,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 25.5,
+          "build_context": 0.0,
+          "total": 85.6
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180002.9,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180115.0
+    },
+    {
+      "question": "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
+      "expected_answer_preview": "اگر شما گیرنده چک باشید، برای دریافت گزارش اعتبارسنجی شخص صادر کننده چک (تا قبل از نقد شدن یا انتقال چک) نیازی به اجازه صادرکننده نیست و فقط به شناسه صیادی ۱۶ رقمی نیاز دارید. برای دریافت گزارش چک صادر کننده به وبسایت https://etebarito.ir مراجعه کنید.",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 139.5,
+        "elapsed_ms": 113.4,
+        "rerank_ms": 40.2,
+        "stage_ms": {
+          "bm25": 11.2,
+          "dense": 61.2,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 40.2,
+          "build_context": 0.0,
+          "total": 113.4
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180052.9,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180192.5
+    },
+    {
+      "question": "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
+      "expected_answer_preview": "بانک‌ها و دیگر وام دهندگان طبق قانون ملزم به استفاده از ابزار اعتبارسنجی هستند، اما تصمیم نهایی برای اعطای وام با خود بانک است. بسته به سیاست‌های داخلی هر بانک، ممکن است با وجود رتبه پایین، با دریافت ضمانت و وثیقه بیشتر به شما تسهیلات اعطا شود.",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 137.2,
+        "elapsed_ms": 98.2,
+        "rerank_ms": 31.2,
+        "stage_ms": {
+          "bm25": 10.1,
+          "dense": 56.1,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 31.2,
+          "build_context": 0.0,
+          "total": 98.2
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180076.8,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180214.1
+    },
+    {
+      "question": "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "expected_answer_preview": "گزارش اعتبارسنجی ابزاری مشورتی برای ارزیابی ریسک است و تصمیم‌گیری نهایی درباره اعطای وام و شرایط آن کاملاً بر عهده سیاست‌های داخلی خود بانک است.",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 148.3,
+        "elapsed_ms": 107.4,
+        "rerank_ms": 26.4,
+        "stage_ms": {
+          "bm25": 12.0,
+          "dense": 67.8,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 26.4,
+          "build_context": 0.0,
+          "total": 107.4
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180047.3,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180195.6
+    }
+  ],
+  "summary": {
+    "schema_version": "qa-latency/v1",
+    "count": 10,
+    "passed": 0,
+    "failed": 10,
+    "e2e": {
+      "n": 10,
+      "avg_ms": 180182.4,
+      "p50_ms": 180196.9,
+      "p95_ms": 180218.6,
+      "max_ms": 180226.4
+    },
+    "retrieval": {
+      "n": 10,
+      "avg_ms": 115.7,
+      "p50_ms": 126.4,
+      "p95_ms": 139.5,
+      "max_ms": 148.3
+    },
+    "generation": {
+      "n": 10,
+      "avg_ms": 180066.7,
+      "p50_ms": 180076.8,
+      "p95_ms": 180100.2,
+      "max_ms": 180100.6
+    },
+    "stages": {
+      "retrieval.bm25": {
+        "n": 10,
+        "avg_ms": 11.5,
+        "p50_ms": 12.0,
+        "p95_ms": 13.2,
+        "max_ms": 14.2
+      },
+      "retrieval.build_context": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.dense": {
+        "n": 10,
+        "avg_ms": 51.0,
+        "p50_ms": 57.3,
+        "p95_ms": 67.8,
+        "max_ms": 68.4
+      },
+      "retrieval.hyde": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.rerank": {
+        "n": 10,
+        "avg_ms": 28.2,
+        "p50_ms": 27.2,
+        "p95_ms": 34.3,
+        "max_ms": 40.2
+      },
+      "retrieval.rrf": {
+        "n": 10,
+        "avg_ms": 0.4,
+        "p50_ms": 0.3,
+        "p95_ms": 0.6,
+        "max_ms": 0.7
+      },
+      "retrieval.total": {
+        "n": 10,
+        "avg_ms": 91.5,
+        "p50_ms": 98.2,
+        "p95_ms": 107.4,
+        "max_ms": 113.4
+      }
+    },
+    "questions": [
+      "چه عواملی امتیاز اعتباری من را کاهش می‌دهد؟",
+      "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
+      "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+      "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+      "مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟",
+      "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
+      "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
+      "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟"
+    ],
+    "seed": 1796264287
+  }
+}
