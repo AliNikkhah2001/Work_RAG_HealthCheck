@@ -1,0 +1,429 @@
+{
+  "schema_version": "random-qa/v1",
+  "seed": 1796258923,
+  "n": 10,
+  "pool_size": 30,
+  "results": [
+    {
+      "question": "هدف از اعتبارسنجی چیست؟",
+      "expected_answer_preview": "در گذشته، اعتبار و شهرت افراد در جامعه به واسطه آشنایی‌های شخصی و تجربیات فردی در مراوده با یکدیگر شکل می‌گرفت. عواملی نظیر رشد جمعیت، بزرگ‌تر شدن جوامع، پیچیده‌تر شدن روابط انسانی و افزایش تنوع در معاملات باعث شدند تا افراد شناخت کافی درباره‌ی کسانی که با آن‌ها در تعامل هستند، نداشته باشند.\nدر این ",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 105.8,
+        "elapsed_ms": 61.8,
+        "rerank_ms": 22.0,
+        "stage_ms": {
+          "bm25": 8.1,
+          "dense": 31.2,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 22.0,
+          "build_context": 0.0,
+          "total": 61.8
+        },
+        "hits": 8,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180083.5,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180189.3
+    },
+    {
+      "question": "کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟",
+      "expected_answer_preview": "برای این کار، به وبسایت اعتباریتو مراجعه فرمایید.\nwww.etebarito.ics24.ir",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 126.5,
+        "elapsed_ms": 105.2,
+        "rerank_ms": 21.0,
+        "stage_ms": {
+          "bm25": 14.7,
+          "dense": 68.4,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 21.0,
+          "build_context": 0.0,
+          "total": 105.2
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180091.9,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180218.4
+    },
+    {
+      "question": "چه مواردی باعث می شود امتیاز اعتباری من ۲۵۰ شود؟",
+      "expected_answer_preview": "هر یک از موارد زیر در زمان استعلام، امتیاز شما را به ۲۵۰ و رتبه‌تان را به E3 می‌رساند:\n1-چک برگشتی رفع سوءاثر نشده\n2-بدهی مالیاتی (برای دریافت جزئیات بیشتر درباره پرونده های مالیاتی خود، به وبسایت my.tax.gov مراجعه کنید)\n3-محکومیت مالی اجرانشده\n4-ورشکستگی و اعسار\n5-اقساط معوق و مشکوک‌الوصول\n6-تاخیر ",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 6.3,
+        "elapsed_ms": 64.8,
+        "rerank_ms": 39.2,
+        "stage_ms": {
+          "bm25": 8.2,
+          "dense": 16.1,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 39.2,
+          "build_context": 0.0,
+          "total": 64.8
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180101.1,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180107.4
+    },
+    {
+      "question": "چگونه می توانم امتیازم را افزایش دهم؟",
+      "expected_answer_preview": "اگر در حال حاضر وام در جریان دارید: کلید اصلی افزایش امتیاز، تداوم رفتار اعتباری مثبت است. پرداخت منظم و به‌موقع اقساط، تسویه بدهی‌های سررسید شده پرداخت نشده، رفع سوءاثر چک‌ها، جلوگیری از برگشت چک، پرداخت بدهی مالیاتی و پرداخت مبلغ محکومیت مالی، مهم‌ترین عوامل افزایش امتیاز و رتبه اعتباری هستند.\nاگر",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 98.9,
+        "elapsed_ms": 74.9,
+        "rerank_ms": 25.9,
+        "stage_ms": {
+          "bm25": 9.0,
+          "dense": 39.2,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 25.9,
+          "build_context": 0.0,
+          "total": 74.9
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180044.5,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180143.3
+    },
+    {
+      "question": "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+      "expected_answer_preview": "در مدل امتیاز اعتباری، در صورتی که هیچ تسهیلاتی دریافت نکرده باشید، بر اساس سایر اطلاعات تکمیلی نظیر مالیات، صدک درآمدی خانوار، چکهای برگشتی و نقدشده، امتیاز اعتباری شخص محاسبه میشود. در حال حاضر، در صورت نداشتن وضعیت منفی نظیر محکومیت مالی اجرانشده با مبلغ بالا، چک برگشتی سوءاثرنشده و بدهی مالیاتی ",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 112.5,
+        "elapsed_ms": 85.2,
+        "rerank_ms": 28.5,
+        "stage_ms": {
+          "bm25": 10.3,
+          "dense": 45.7,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 28.5,
+          "build_context": 0.0,
+          "total": 85.2
+        },
+        "hits": 6,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180100.4,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180212.9
+    },
+    {
+      "question": "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
+      "expected_answer_preview": "دریافت گزارش از طریق سامانه وب‌سایت اعتباریتو (etebarito.ics24.ir) صورت می‌گیرد و پشتیبانی مشتریان از طریق شماره تلفن ۰۲۱۴۱۵۲۲۲۲۲ یا سامانه ثبت تیکت support.ics24.ir پاسخگوی کاربران است.",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 111.4,
+        "elapsed_ms": 87.2,
+        "rerank_ms": 30.4,
+        "stage_ms": {
+          "bm25": 12.0,
+          "dense": 44.1,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 30.4,
+          "build_context": 0.0,
+          "total": 87.2
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180100.5,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180211.9
+    },
+    {
+      "question": "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "expected_answer_preview": "گزارش اعتبارسنجی ابزاری مشورتی برای ارزیابی ریسک است و تصمیم‌گیری نهایی درباره اعطای وام و شرایط آن کاملاً بر عهده سیاست‌های داخلی خود بانک است.",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 152.4,
+        "elapsed_ms": 109.9,
+        "rerank_ms": 30.0,
+        "stage_ms": {
+          "bm25": 16.9,
+          "dense": 61.8,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 30.0,
+          "build_context": 0.0,
+          "total": 109.9
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180100.2,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180252.6
+    },
+    {
+      "question": "هدف اصلی از اعتبارسنجی چیست؟",
+      "expected_answer_preview": "ارزیابی میزان ریسک افراد و کسب و کارها بر اساس سوابق مالی گذشته، جهت برقراری عدالت در ارائه خدمات مالی و هدایت جامعه به سمت انضباط مالی است.",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 117.2,
+        "elapsed_ms": 84.8,
+        "rerank_ms": 25.0,
+        "stage_ms": {
+          "bm25": 13.7,
+          "dense": 45.5,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 25.0,
+          "build_context": 0.0,
+          "total": 84.8
+        },
+        "hits": 8,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180070.7,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180187.9
+    },
+    {
+      "question": "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
+      "expected_answer_preview": "به جز اطلاعات تسهیلاتی که به صورت ماهانه به روزرسانی می شود، دیگر اطلاعات (مالیات، چک و محکومیت های مالی)، پس از ۲۴ ساعت به روز رسانی می شود.\nبرای مشاهده تاریخ به روزرسانی اطلاعات تسهیلات بانک ها و سایر تامین کنندگان، به لینک زیر مراجعه کنید:\nhttps://ics24.ir/about/updatecreditor",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 84.6,
+        "elapsed_ms": 56.4,
+        "rerank_ms": 23.6,
+        "stage_ms": {
+          "bm25": 12.7,
+          "dense": 18.9,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 23.6,
+          "build_context": 0.0,
+          "total": 56.4
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180068.5,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180153.1
+    },
+    {
+      "question": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "expected_answer_preview": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران به شرح زیر است:\nدکتر رضا قاسم پور: مدیرعامل شرکت اعتبارسنجی ایران. این شخص دانش‌آموخته دکتری ریاضی کاربردی و کارشناسی ارشد اقتصاد از دانشگاه تهران بوده و پیش از این مدیر طرح و برنامه بانک رفاه کارگران و عضو هیئت مدیره شرکت اعتبارسنجی ایران بوده است.\nدر دوره مدی",
+      "passed": false,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 113.8,
+        "elapsed_ms": 88.1,
+        "rerank_ms": 24.9,
+        "stage_ms": {
+          "bm25": 11.9,
+          "dense": 50.7,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 24.9,
+          "build_context": 0.0,
+          "total": 88.1
+        },
+        "hits": 8,
+        "ok": true
+      },
+      "generation": {
+        "http": 0,
+        "wall_ms": 180030.0,
+        "latency_ms": null,
+        "stage_timing_ms": {},
+        "retrieval_method": null,
+        "chunks_used": null,
+        "ok": false,
+        "answer_preview": ""
+      },
+      "e2e_wall_ms": 180143.8
+    }
+  ],
+  "summary": {
+    "schema_version": "qa-latency/v1",
+    "count": 10,
+    "passed": 0,
+    "failed": 10,
+    "e2e": {
+      "n": 10,
+      "avg_ms": 180182.1,
+      "p50_ms": 180189.3,
+      "p95_ms": 180218.4,
+      "max_ms": 180252.6
+    },
+    "retrieval": {
+      "n": 10,
+      "avg_ms": 102.9,
+      "p50_ms": 112.5,
+      "p95_ms": 126.5,
+      "max_ms": 152.4
+    },
+    "generation": {
+      "n": 10,
+      "avg_ms": 180079.1,
+      "p50_ms": 180091.9,
+      "p95_ms": 180100.5,
+      "max_ms": 180101.1
+    },
+    "stages": {
+      "retrieval.bm25": {
+        "n": 10,
+        "avg_ms": 11.8,
+        "p50_ms": 12.0,
+        "p95_ms": 14.7,
+        "max_ms": 16.9
+      },
+      "retrieval.build_context": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.dense": {
+        "n": 10,
+        "avg_ms": 42.2,
+        "p50_ms": 45.5,
+        "p95_ms": 61.8,
+        "max_ms": 68.4
+      },
+      "retrieval.hyde": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.rerank": {
+        "n": 10,
+        "avg_ms": 27.1,
+        "p50_ms": 25.9,
+        "p95_ms": 30.4,
+        "max_ms": 39.2
+      },
+      "retrieval.rrf": {
+        "n": 10,
+        "avg_ms": 0.4,
+        "p50_ms": 0.3,
+        "p95_ms": 0.6,
+        "max_ms": 0.6
+      },
+      "retrieval.total": {
+        "n": 10,
+        "avg_ms": 81.8,
+        "p50_ms": 85.2,
+        "p95_ms": 105.2,
+        "max_ms": 109.9
+      }
+    },
+    "questions": [
+      "هدف از اعتبارسنجی چیست؟",
+      "کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟",
+      "چه مواردی باعث می شود امتیاز اعتباری من ۲۵۰ شود؟",
+      "چگونه می توانم امتیازم را افزایش دهم؟",
+      "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+      "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
+      "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "هدف اصلی از اعتبارسنجی چیست؟",
+      "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
+      "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟"
+    ],
+    "seed": 1796258923
+  }
+}
