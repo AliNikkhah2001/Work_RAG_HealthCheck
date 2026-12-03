@@ -1,0 +1,50 @@
+[2026-12-02T08:10:00.332Z] From https://github.com/AliNikkhah2001/Work_RAG-WebUI
+[2026-12-02T08:10:00.332Z] DANA_ROLE=prod
+[2026-12-02T08:10:00.332Z] CI_MAY_DEPLOY_STAGE=0
+[2026-12-02T08:10:00.332Z] CI_MAY_DEPLOY_PROD=1
+[Pipeline] { (Build images)
+[2026-12-02T08:10:29.667Z] ci_apply_iran_mirrors: mode=fallback-only (upstream primary)
+[2026-12-02T08:10:29.667Z] ci_apply_iran_mirrors: PIP_INDEX_URL=https://pypi.org/simple
+[2026-12-02T08:10:29.667Z] ci_apply_iran_mirrors: PIP_EXTRA_INDEX_URL=https://mirror-pypi.pkg.shecan.ir/simple/ https://mirror-pypi.runflare.com/simple/ https://package-mirror.liara.ir/repository/pypi/simple/
+[2026-12-02T08:10:29.667Z] ci_apply_iran_mirrors: NPM_CONFIG_REGISTRY=https://registry.npmjs.org/
+[2026-12-02T08:10:29.667Z] ci_apply_iran_mirrors: IRAN_NPM_REGISTRIES=https://mirror-npm.pkg.shecan.ir/ https://mirror-npm.runflare.com/ https://package-mirror.liara.ir/repository/npm/
+[2026-12-02T08:10:29.667Z] ci_apply_iran_mirrors: PIP_TRUSTED_HOST=pypi.org mirror-pypi.pkg.shecan.ir mirror-pypi.runflare.com package-mirror.liara.ir
+[2026-12-02T08:10:29.667Z] ci_apply_iran_mirrors: wrote export env → .ci_iran_mirrors.env
+[2026-12-02T08:13:51.088Z] 1620:       {@const failure = sessionFailures[tab.id]}
+[2026-12-02T08:14:27.801Z] 1620:       {@const failure = sessionFailures[tab.id]}
+[2026-12-02T08:16:33.732Z] .svelte-kit/output/server/entries/pages/error/_page.svelte.js                                 0.57 kB │ map:     2.18 kB
+[2026-12-02T08:16:33.732Z] .svelte-kit/output/server/entries/pages/_error.svelte.js                                      0.72 kB │ map:     0.57 kB
+[2026-12-02T08:16:35.990Z] Building compose services: kb guardrails orchestrator tracing webui (parallel_limit=1)
+[2026-12-02T08:16:35.990Z] docker compose build attempt 1/3 (PIP_INDEX_URL=https://pypi.org/simple)
+[2026-12-02T08:16:37.334Z] build attempt 1 failed — retrying in 20s (often PyPI ReadTimeout)
+[2026-12-02T08:16:59.137Z] docker compose build attempt 2/3 (PIP_INDEX_URL=https://pypi.org/simple)
+[Pipeline] { (Deploy prod)
+[2026-12-02T08:30:40.878Z] + docker tag rag-webui:6334e4b rag-webui:dana
+[2026-12-02T08:30:40.878Z] + docker tag rag-webui:local rag-webui:dana
+[2026-12-02T08:30:41.128Z] + export DANA_WEBUI_IMAGE=rag-webui:dana
+[2026-12-02T08:30:41.128Z] Using WebUI image: rag-webui:dana
+[2026-12-02T08:30:41.379Z] docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint dana-webui-prod (29bbef750bd6cd53b78513cfeb1bed02de938741ab1ed797965c2d9819875afe): Bind for 0.0.0.0:13000 failed: port is already allocated
+[2026-12-02T08:30:41.746Z] + bash scripts/ci_github_status.sh --sha 6334e4bac938c711755c5d433e09d4f17acc12e3 --state failure --context dana/prod-deploy --description prod deploy or health probe failed --target-url 
+[2026-12-02T08:30:42.657Z] ci_github_status: reported failure for 6334e4bac938c711755c5d433e09d4f17acc12e3 (dana/prod-deploy)
+[2026-12-02T08:30:44.882Z] COVERAGE_VERDICT=unexpected-missing
+[2026-12-02T08:30:44.883Z] COVERAGE_RAN=lint,build
+[2026-12-02T08:30:44.883Z] COVERAGE_EXPECTED=lint,build,prod-deploy
+[2026-12-02T08:30:44.883Z] COVERAGE_MISSING=prod-deploy
+[2026-12-02T08:30:44.883Z] COVERAGE_STATE=failure
+[2026-12-02T08:30:44.883Z] COVERAGE_DESCRIPTION=main missing prod verification: prod-deploy
+[2026-12-02T08:30:44.883Z] COVERAGE_GUARD=fail
+[2026-12-02T08:30:44.883Z] COVERAGE_VERDICT=unexpected-missing
+[2026-12-02T08:30:44.883Z] COVERAGE_RAN=lint,build
+[2026-12-02T08:30:44.883Z] COVERAGE_EXPECTED=lint,build,prod-deploy
+[2026-12-02T08:30:44.883Z] COVERAGE_MISSING=prod-deploy
+[2026-12-02T08:30:44.883Z] COVERAGE_STATE=failure
+[2026-12-02T08:30:44.883Z] COVERAGE_DESCRIPTION=main missing prod verification: prod-deploy
+[2026-12-02T08:30:44.883Z] COVERAGE_GUARD=fail
+[2026-12-02T08:30:44.883Z] + sed -n s/^COVERAGE_GUARD=//p .ci_coverage.env
+[2026-12-02T08:30:44.883Z] + sed -n s/^COVERAGE_STATE=//p .ci_coverage.env
+[2026-12-02T08:30:44.883Z] + sed -n s/^COVERAGE_DESCRIPTION=//p .ci_coverage.env
+[2026-12-02T08:30:45.355Z] + bash scripts/ci_github_status.sh --sha 6334e4bac938c711755c5d433e09d4f17acc12e3 --state failure --context dana/validate --description build FAILURE: main missing prod verification: prod-deploy --target-url 
+[2026-12-02T08:30:47.837Z] ci_github_status: reported failure for 6334e4bac938c711755c5d433e09d4f17acc12e3 (dana/validate)
+[2026-12-02T08:30:47.931Z] Pipeline failed — inspect Jenkins console, archived .ci-evidence/, and HC meta/jenkins/
+ERROR: script returned exit code 125
+Finished: FAILURE
