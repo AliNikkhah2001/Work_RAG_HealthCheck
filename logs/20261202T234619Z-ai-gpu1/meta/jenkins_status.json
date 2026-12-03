@@ -1,0 +1,153 @@
+{
+  "schema_version": "jenkins-status/v2",
+  "ts": "2026-12-03T00:32:41Z",
+  "healthy": false,
+  "images_ok": false,
+  "build_ok": false,
+  "status": "DEGRADED",
+  "reasons": [
+    "stale_images:rag-tracing:local,dana-jenkins:lts",
+    "last_build_FAILURE",
+    "docker_compose_build_failed",
+    "jenkins_result_failure"
+  ],
+  "jenkins": {
+    "url": "http://127.0.0.1:8085",
+    "authenticated": true,
+    "who": {
+      "_class": "hudson.security.WhoAmI",
+      "anonymous": false,
+      "authenticated": true,
+      "authorities": [
+        "authenticated",
+        "FACTOR_PASSWORD"
+      ],
+      "name": "admin"
+    },
+    "job": "dana-rag-prod",
+    "job_http": 200,
+    "last_build": {
+      "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+      "duration": 1339905,
+      "number": 43,
+      "result": "FAILURE",
+      "timestamp": 1796198908216,
+      "url": "http://127.0.0.1:8085/job/dana-rag-prod/job/main/43/",
+      "branch": "main"
+    }
+  },
+  "forensics": {
+    "captured": true,
+    "build_number": 43,
+    "branch": "main",
+    "console_url": "http://127.0.0.1:8085/job/dana-rag-prod/job/main/43/consoleText",
+    "wfapi_url": "http://127.0.0.1:8085/job/dana-rag-prod/job/main/43/wfapi/describe",
+    "console_bytes": 474411,
+    "excerpt_lines": 50,
+    "stages": 13,
+    "diagnosis": {
+      "labels": [
+        "docker_compose_build_failed",
+        "jenkins_result_failure"
+      ],
+      "tip": "Real image build failure — inspect console_excerpt.txt / consoleText.txt and archived .ci-evidence/compose-build.log."
+    },
+    "ci_evidence_files": [
+      "agent_context.txt",
+      "build",
+      "compose-build.log",
+      "coverage.env",
+      "iran_mirrors.env",
+      "lint",
+      "shell_probe.txt"
+    ],
+    "artifacts": [
+      "consoleText.txt",
+      "console_excerpt.txt",
+      "build.json",
+      "diagnosis.json",
+      "wfapi.json",
+      "stages.json",
+      "ci-evidence/agent_context.txt",
+      "ci-evidence/build",
+      "ci-evidence/compose-build.log",
+      "ci-evidence/coverage.env",
+      "ci-evidence/iran_mirrors.env",
+      "ci-evidence/lint",
+      "ci-evidence/shell_probe.txt"
+    ]
+  },
+  "images": [
+    {
+      "ref": "rag-kb:local",
+      "present": true,
+      "id": "sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f",
+      "id_short": "sha256:e85e42371adc",
+      "created": "2026-12-02T08:23:17.492715335Z",
+      "age_hours": 16.2,
+      "tags": "[\"rag-kb:local\",\"rag-kb:tantivy-e85e42371adc\"]",
+      "digests": "[\"rag-kb@sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f\"]"
+    },
+    {
+      "ref": "rag-orchestrator:local",
+      "present": true,
+      "id": "sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855",
+      "id_short": "sha256:60069e8ec138",
+      "created": "2026-12-02T08:23:34.428367401Z",
+      "age_hours": 16.2,
+      "tags": "[\"rag-orchestrator:6334e4b\",\"rag-orchestrator:local\"]",
+      "digests": "[\"rag-orchestrator@sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855\"]"
+    },
+    {
+      "ref": "rag-guardrails:local",
+      "present": true,
+      "id": "sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175",
+      "id_short": "sha256:c39415764b01",
+      "created": "2026-12-02T08:22:05.750886166Z",
+      "age_hours": 16.2,
+      "tags": "[\"rag-guardrails:6334e4b\",\"rag-guardrails:local\"]",
+      "digests": "[\"rag-guardrails@sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175\"]"
+    },
+    {
+      "ref": "rag-webui:dana",
+      "present": true,
+      "id": "sha256:24eb9ebdf199707debe13678961b9c116f8d9ae04329a0d0dc14aaf6132f1aff",
+      "id_short": "sha256:24eb9ebdf199",
+      "created": "2026-12-02T08:19:04.844374286Z",
+      "age_hours": 16.2,
+      "tags": "[\"rag-webui:6334e4b\",\"rag-webui:dana\",\"rag-webui:local\"]",
+      "digests": "[\"rag-webui@sha256:24eb9ebdf199707debe13678961b9c116f8d9ae04329a0d0dc14aaf6132f1aff\"]"
+    },
+    {
+      "ref": "rag-tracing:local",
+      "present": true,
+      "id": "sha256:3ddefb909a9a3e394d082b3df25446c89187d1f58ea73c2a04f02ec8388e4514",
+      "id_short": "sha256:3ddefb909a9a",
+      "created": "2026-11-16T09:11:56.582922014Z",
+      "age_hours": 399.3,
+      "tags": "[\"rag-tracing:6334e4b\",\"rag-tracing:local\"]",
+      "digests": "[\"rag-tracing@sha256:3ddefb909a9a3e394d082b3df25446c89187d1f58ea73c2a04f02ec8388e4514\"]"
+    },
+    {
+      "ref": "dana-jenkins:lts",
+      "present": true,
+      "id": "sha256:34834aeb907ca4aa485239dd011a2d6d8fedf2d8071c3fd6b5907267de71e73a",
+      "id_short": "sha256:34834aeb907c",
+      "created": "2026-11-16T08:36:08.515560602Z",
+      "age_hours": 399.9,
+      "tags": "[\"dana-jenkins:lts\",\"dana-jenkins:production\"]",
+      "digests": "[\"dana-jenkins@sha256:34834aeb907ca4aa485239dd011a2d6d8fedf2d8071c3fd6b5907267de71e73a\"]"
+    }
+  ],
+  "missing_images": [],
+  "stale_images": [
+    "rag-tracing:local",
+    "dana-jenkins:lts"
+  ],
+  "max_image_age_hours": 399.9,
+  "stale_hours_threshold": 168.0,
+  "snapshots": [
+    "20261115T124350Z"
+  ],
+  "latest_snapshot": "20261115T124350Z"
+}

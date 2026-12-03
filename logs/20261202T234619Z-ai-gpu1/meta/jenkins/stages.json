@@ -1,0 +1,80 @@
+[
+  {
+    "name": "Declarative: Checkout SCM",
+    "status": "SUCCESS",
+    "durationMillis": 22795,
+    "id": "8"
+  },
+  {
+    "name": "Checkout",
+    "status": "SUCCESS",
+    "durationMillis": 60169,
+    "id": "19"
+  },
+  {
+    "name": "Skip",
+    "status": "NOT_EXECUTED",
+    "durationMillis": 225,
+    "id": "33"
+  },
+  {
+    "name": "Lint",
+    "status": "SUCCESS",
+    "durationMillis": 26802,
+    "id": "38"
+  },
+  {
+    "name": "Rollback prod",
+    "status": "NOT_EXECUTED",
+    "durationMillis": 170,
+    "id": "43"
+  },
+  {
+    "name": "Force-heal from snapshot",
+    "status": "NOT_EXECUTED",
+    "durationMillis": 99,
+    "id": "48"
+  },
+  {
+    "name": "Snapshot images",
+    "status": "NOT_EXECUTED",
+    "durationMillis": 105,
+    "id": "53"
+  },
+  {
+    "name": "Build images",
+    "status": "SUCCESS",
+    "durationMillis": 1209105,
+    "id": "58"
+  },
+  {
+    "name": "Deploy stage",
+    "status": "NOT_EXECUTED",
+    "durationMillis": 279,
+    "id": "72"
+  },
+  {
+    "name": "E2E stage",
+    "status": "NOT_EXECUTED",
+    "durationMillis": 442,
+    "id": "77"
+  },
+  {
+    "name": "Prod approval (interactive only)",
+    "status": "NOT_EXECUTED",
+    "durationMillis": 431,
+    "id": "82"
+  },
+  {
+    "name": "Deploy prod",
+    "status": "FAILED",
+    "durationMillis": 3265,
+    "id": "87"
+  },
+  {
+    "name": "Declarative: Post Actions",
+    "status": "SUCCESS",
+    "durationMillis": 5194,
+    "id": "101"
+  }
+]

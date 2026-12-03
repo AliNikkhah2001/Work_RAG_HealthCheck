@@ -1,0 +1,9 @@
+{
+  "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+  "duration": 1339905,
+  "number": 43,
+  "result": "FAILURE",
+  "timestamp": 1796198908216,
+  "url": "http://127.0.0.1:8085/job/dana-rag-prod/job/main/43/",
+  "branch": "main"
+}
