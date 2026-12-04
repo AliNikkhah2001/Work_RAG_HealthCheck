@@ -1,1 +1,0 @@
-[publish] repo=/var/lib/dana-health/Work_RAG_HealthCheck run=20261202T204227Z-ai-gpu1 status=DEGRADED machine=ai-gpu1
