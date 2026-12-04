@@ -6,11 +6,15 @@ jenkins logs: dana-jenkins-prod
 no /tmp/*.log files
 
 === Compose directory ===
-total 96
-drwxr-xr-x  3 root root  4096 Dec  2 09:25 .
+total 128
+drwxr-xr-x  4 root root  4096 Dec  2 14:03 .
 drwxr-xr-x 12 root root  4096 Dec  2 07:26 ..
 -rw-r--r--  1 root root 10043 Dec  2 08:17 compose.base.yml
--rw-r--r--  1 root root  2955 Dec  2 09:25 compose.gpu.yml
+-rw-r--r--  1 root root  3998 Dec  2 14:03 compose.gpu.yml
+-rw-r--r--  1 root root  2955 Dec  2 09:25 compose.gpu.yml.bak-20261202-102508
+-rw-r--r--  1 root root  3823 Dec  2 10:25 compose.gpu.yml.bak-20261202-105317
+-rw-r--r--  1 root root  3870 Dec  2 10:53 compose.gpu.yml.bak-20261202-140232
+-rw-r--r--  1 root root  3998 Dec  2 14:02 compose.gpu.yml.bak-20261202-140313
 -rw-r--r--  1 root root   803 Dec  2 08:38 compose.kb-offline-models.yml
 -rw-r--r--  1 root root  4619 Dec  1 13:01 compose.local.yml
 -rw-r--r--  1 root root   445 Nov 14 17:59 compose.prod-sim.yml
@@ -19,12 +23,16 @@ drwxr-xr-x 12 root root  4096 Dec  2 07:26 ..
 -rw-r--r--  1 root root  2281 Nov 15 12:51 .env.example
 -rw-r--r--  1 root root  4412 Nov 15 21:37 env.gpu.example
 -rw-r--r--  1 root root  4096 Nov 15 21:37 env.laptop.example
--rw-r--r--  1 root root   924 Nov 11 05:52 .env.prod
+-rw-r--r--  1 root root   971 Dec  2 10:53 .env.prod
+-rw-r--r--  1 root root   924 Nov 11 05:52 .env.prod.bak-20261202-102508
+-rw-r--r--  1 root root   969 Dec  2 10:25 .env.prod.bak-20261202-103914
+-rw-r--r--  1 root root   969 Dec  2 10:25 .env.prod.bak-20261202-105317
 -rw-r--r--  1 root root  1507 Nov 17 17:17 .last_good.json
 -rw-r--r--  1 root root  1507 Nov 17 17:17 .last_good.json.prev
 -rw-r--r--  1 root root    41 Nov 17 17:17 .last_good_sha
 -rw-r--r--  1 root root    41 Dec  2 08:30 .last_good_sha.prev
 -rw-r--r--  1 root root   937 Nov 14 17:59 litellm.local.yaml
+drwxr-xr-x  2 root root  4096 Dec  2 14:02 overrides
 -rw-r--r--  1 root root  3064 Nov 15 13:17 README.md
 drwxr-xr-x  2 root root  4096 Dec  1 12:58 temp-backup-m
 
