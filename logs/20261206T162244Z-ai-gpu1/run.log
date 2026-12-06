@@ -1,11 +1,11 @@
 
 [0;36m======================================================================[0m
-[0;36m  GPU Full Recovery Report — 20261204T173513Z-ai-gpu1[0m
+[0;36m  GPU Full Recovery Report — 20261206T162244Z-ai-gpu1[0m
 [0;36m======================================================================[0m
   Host:        ai-gpu1
   Repo:        /splunk-data/production/Work_Credit-RAG_Phase1
   Server-setup: /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup
-  Output:      /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1
+  Output:      /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1
   Root:        no
   Push:        enabled
   Restart:     enabled
@@ -19,18 +19,18 @@
 [0;36m[██████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  15%  Collecting host metadata
 [0;34m[INFO][0m Step 3/20: Collecting host metadata
 [0;34m[INFO][0m Step 3/20: Collecting host metadata
-[0;32m[OK][0m   host metadata -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/meta/host_metadata.txt
-[0;32m[OK][0m   host metadata -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/meta/host_metadata.txt
+[0;32m[OK][0m   host metadata -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/meta/host_metadata.txt
+[0;32m[OK][0m   host metadata -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/meta/host_metadata.txt
 [0;36m[████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  20%  Collecting all git commits (last 3 days)
 [0;34m[INFO][0m Step 4/20: Collecting all git commits (last 3 days)
 [0;34m[INFO][0m Step 4/20: Collecting all git commits (last 3 days)
-[0;32m[OK][0m   umbrella commits -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/commits/umbrella_commits.txt
-[0;32m[OK][0m   umbrella commits -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/commits/umbrella_commits.txt
+[0;32m[OK][0m   umbrella commits -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/commits/umbrella_commits.txt
+[0;32m[OK][0m   umbrella commits -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/commits/umbrella_commits.txt
 [0;36m[██████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  25%  Collecting shell command history (last 3 days)
 [0;34m[INFO][0m Step 5/20: Collecting shell command history (last 3 days)
 [0;34m[INFO][0m Step 5/20: Collecting shell command history (last 3 days)
-[0;32m[OK][0m   shell history -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/commands/shell_history.txt
-[0;32m[OK][0m   shell history -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/commands/shell_history.txt
+[0;32m[OK][0m   shell history -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/commands/shell_history.txt
+[0;32m[OK][0m   shell history -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/commands/shell_history.txt
 [0;36m[████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  30%  Collecting all container logs
 [0;34m[INFO][0m Step 6/20: Collecting all container logs
 [0;34m[INFO][0m Step 6/20: Collecting all container logs
@@ -39,8 +39,8 @@
 [0;36m[██████████████░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  35%  Collecting database and DVC logs
 [0;34m[INFO][0m Step 7/20: Collecting database and DVC logs
 [0;34m[INFO][0m Step 7/20: Collecting database and DVC logs
-[0;32m[OK][0m   database and dvc logs -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/logs/database_and_dvc.log
-[0;32m[OK][0m   database and dvc logs -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/logs/database_and_dvc.log
+[0;32m[OK][0m   database and dvc logs -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/logs/database_and_dvc.log
+[0;32m[OK][0m   database and dvc logs -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/logs/database_and_dvc.log
 [0;36m[████████████████░░░░░░░░░░░░░░░░░░░░░░░░][0m  40%  Collecting host /tmp logs
 [0;34m[INFO][0m Step 8/20: Collecting host /tmp logs
 [0;34m[INFO][0m Step 8/20: Collecting host /tmp logs
@@ -49,51 +49,51 @@
 [0;36m[██████████████████░░░░░░░░░░░░░░░░░░░░░░][0m  45%  Collecting builds and runs
 [0;34m[INFO][0m Step 9/20: Collecting builds and runs
 [0;34m[INFO][0m Step 9/20: Collecting builds and runs
-[0;32m[OK][0m   builds/runs -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/builds/builds_and_runs.txt
-[0;32m[OK][0m   builds/runs -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/builds/builds_and_runs.txt
+[0;32m[OK][0m   builds/runs -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/builds/builds_and_runs.txt
+[0;32m[OK][0m   builds/runs -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/builds/builds_and_runs.txt
 [0;36m[████████████████████░░░░░░░░░░░░░░░░░░░░][0m  50%  Collecting knowledgebase details
 [0;34m[INFO][0m Step 10/20: Collecting knowledgebase details
 [0;34m[INFO][0m Step 10/20: Collecting knowledgebase details
-[0;32m[OK][0m   kb version probe -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/kb/kb_version.json (verdict: match)
-[0;32m[OK][0m   kb version probe -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/kb/kb_version.json (verdict: match)
-[0;32m[OK][0m   knowledgebase details -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/kb/kb_details.txt
-[0;32m[OK][0m   knowledgebase details -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/kb/kb_details.txt
+[0;32m[OK][0m   kb version probe -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/kb/kb_version.json (verdict: match)
+[0;32m[OK][0m   kb version probe -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/kb/kb_version.json (verdict: match)
+[0;32m[OK][0m   knowledgebase details -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/kb/kb_details.txt
+[0;32m[OK][0m   knowledgebase details -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/kb/kb_details.txt
 [0;36m[██████████████████████░░░░░░░░░░░░░░░░░░][0m  55%  Attempting service restart
 [0;34m[INFO][0m Step 11/20: Attempting service restart
 [0;34m[INFO][0m Step 11/20: Attempting service restart
 [0;32m[OK][0m   compose up succeeded
 [0;32m[OK][0m   jenkins compose up succeeded
-[0;32m[OK][0m   restart log -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/restart/restart.log
-[0;32m[OK][0m   restart log -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/restart/restart.log
+[0;32m[OK][0m   restart log -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/restart/restart.log
+[0;32m[OK][0m   restart log -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/restart/restart.log
 --- Post-restart processes ---
-root        4034  0.2  0.0  58284 56436 ?        Ss   Dec01  12:42 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-999         4620  0.0  0.0 17247808 409496 ?     Ss   Dec01   0:18 postgres
-999         4970  0.0  0.0 220368 71932 ?        Ss   Dec01   1:43 postgres
-root        4982  0.0  0.0   2564  2268 ?        Ss   Dec01   0:16 /usr/bin/tini -- /usr/local/bin/jenkins.sh
-root        5041  0.8  0.0 5061612 405792 ?      Ssl  Dec01  41:37 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-root        5974  0.3  0.1 42800340 1123688 ?    Sl   Dec01  18:13 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
+root        4034  0.2  0.0  58284 56448 ?        Ss   Dec01  20:23 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999         4620  0.0  0.0 17247808 409496 ?     Ss   Dec01   0:30 postgres
+999         4970  0.0  0.0 220368 71932 ?        Ss   Dec01   2:51 postgres
+root        4982  0.0  0.0   2564  2268 ?        Ss   Dec01   0:27 /usr/bin/tini -- /usr/local/bin/jenkins.sh
+root        5041  0.8  0.0 5497552 416288 ?      Ssl  Dec01  66:20 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root        5974  0.3  0.1 42800340 1304292 ?    Sl   Dec01  26:31 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
 999         5999  0.0  0.0 17247940 192628 ?     Ss   Dec01   0:00 postgres: checkpointer 
-999         6000  0.0  0.0 17247964 192304 ?     Ss   Dec01   0:03 postgres: background writer 
-999         6002  0.0  0.0 17247808 77460 ?      Ss   Dec01   0:04 postgres: walwriter 
-999         6003  0.0  0.0 17249404 62076 ?      Ss   Dec01   0:04 postgres: autovacuum launcher 
+999         6000  0.0  0.0 17247964 192304 ?     Ss   Dec01   0:06 postgres: background writer 
+999         6002  0.0  0.0 17247808 77460 ?      Ss   Dec01   0:06 postgres: walwriter 
+999         6003  0.0  0.0 17249404 62080 ?      Ss   Dec01   0:06 postgres: autovacuum launcher 
 999         6004  0.0  0.0 17249392 61636 ?      Ss   Dec01   0:00 postgres: logical replication launcher 
 999         6326  0.0  0.0 220500 62560 ?        Ss   Dec01   0:00 postgres: checkpointer 
-999         6327  0.0  0.0 220524 62256 ?        Ss   Dec01   0:03 postgres: background writer 
-999         6329  0.0  0.0 220368 65160 ?        Ss   Dec01   0:03 postgres: walwriter 
-999         6330  0.0  0.0 221964 62004 ?        Ss   Dec01   0:06 postgres: autovacuum launcher 
+999         6327  0.0  0.0 220524 62256 ?        Ss   Dec01   0:05 postgres: background writer 
+999         6329  0.0  0.0 220368 65160 ?        Ss   Dec01   0:05 postgres: walwriter 
+999         6330  0.0  0.0 221964 62008 ?        Ss   Dec01   0:10 postgres: autovacuum launcher 
 999         6331  0.0  0.0 221952 61636 ?        Ss   Dec01   0:00 postgres: logical replication launcher 
-999         6534  0.0  0.0 225728 68964 ?        Ss   Dec01   0:17 postgres: postgres kb_manager 172.30.101.5(52014) idle
-root      714577  0.2  0.0  59288 57688 ?        Ss   Dec01  12:26 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-999       714580  0.0  0.0 220368 71912 ?        Ss   Dec01   1:41 postgres
+999         6534  0.0  0.0 225728 68964 ?        Ss   Dec01   0:23 postgres: postgres kb_manager 172.30.101.5(52014) idle
+root      714577  0.2  0.0  59288 57700 ?        Ss   Dec01  20:29 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999       714580  0.0  0.0 220368 71912 ?        Ss   Dec01   2:50 postgres
 999       714917  0.0  0.0 220500 70256 ?        Ss   Dec01   0:00 postgres: checkpointer 
-999       714920  0.0  0.0 220524 62408 ?        Ss   Dec01   0:03 postgres: background writer 
-999       714926  0.0  0.0 220368 65192 ?        Ss   Dec01   0:03 postgres: walwriter 
-999       714928  0.0  0.0 221964 61992 ?        Ss   Dec01   0:06 postgres: autovacuum launcher 
+999       714920  0.0  0.0 220524 62408 ?        Ss   Dec01   0:05 postgres: background writer 
+999       714926  0.0  0.0 220368 65192 ?        Ss   Dec01   0:06 postgres: walwriter 
+999       714928  0.0  0.0 221964 61996 ?        Ss   Dec01   0:10 postgres: autovacuum launcher 
 999       714929  0.0  0.0 221952 61696 ?        Ss   Dec01   0:00 postgres: logical replication launcher 
-root     3239316  0.9  0.0 5524480 435356 ?      Ssl  Dec02  32:36 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-999      3504080  0.0  0.0 225920 76384 ?        Ss   Dec02   1:18 postgres: postgres kb_manager 172.30.110.6(43500) idle
-999      3522152  0.0  0.0 228556 78904 ?        Ss   Dec02   1:12 postgres: postgres kb_manager 172.30.110.6(35846) idle
-999      3956597  0.0  0.0 222592 16512 ?        Ss   Dec03   0:02 postgres: postgres kb_manager 172.30.101.5(37300) idle
+root     3239316  0.9  0.0 5524480 436132 ?      Ssl  Dec02  60:31 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+999      3504080  0.0  0.0 225920 76384 ?        Ss   Dec02   2:36 postgres: postgres kb_manager 172.30.110.6(43500) idle
+999      3522152  0.0  0.0 228556 78904 ?        Ss   Dec02   2:26 postgres: postgres kb_manager 172.30.110.6(35846) idle
+999      3956597  0.0  0.0 222592 16512 ?        Ss   Dec03   0:08 postgres: postgres kb_manager 172.30.101.5(37300) idle
 [0;32m[OK][0m   post-restart process check
 [0;32m[OK][0m   post-restart process check
 [0;36m[████████████████████████░░░░░░░░░░░░░░░░][0m  60%  Testing all service endpoints (curl health matrix)
@@ -103,7 +103,6 @@ root     3239316  0.9  0.0 5524480 435356 ?      Ssl  Dec02  32:36 /usr/local/bi
 [0;32m[OK][0m   WebUI publishes :13000 (port overlay applied correctly)
 [0;36m[██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m   5%  probing port 90009000	manager	000	
 [0;36m[████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  11%  probing port 80008000	kb	200	
-tr: write error: Broken pipe
 [0;32m[OK][0m   :8000 (kb) up
 [0;32m[OK][0m   :8000 (kb) up
 [0;36m[███████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  17%  probing port 82008200	guardrails	200	
@@ -135,17 +134,17 @@ tr: write error: Broken pipe
 [0;36m[██████████████████████████░░░░░░░░░░░░░░][0m  65%  Running E2E random KB FAQ QA (10) + latency metrics
 [0;34m[INFO][0m Step 13/20: Running E2E random KB FAQ QA (10) + latency metrics
 [0;34m[INFO][0m Step 13/20: Running E2E random KB FAQ QA (10) + latency metrics
-[qa] 1/10: خطوط قرمز امتیاز اعتباری چیست؟
-[qa] 2/10: اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟
-[qa] 3/10: کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟
-[qa] 4/10: مدیرعامل شرکت اعتبارسنجی ایران کیست؟
-[qa] 5/10: شرکت اعتبارسنجی ایران را معرفی کن.
-[qa] 6/10: هدف اصلی از اعتبارسنجی چیست؟
-[qa] 7/10: آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟
-[qa] 8/10: تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟
-[qa] 9/10: آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟
-[qa] 10/10: خطوط قرمز امتیاز اعتباری برای افراد چیست؟
-[qa] done passed=10/10 seed=1796405759 e2e_p50=8304.7ms
+[qa] 1/10: چگونه با شرکت اعتبارسنجی ایران تماس بگیرم؟
+[qa] 2/10: خطوط قرمز امتیاز اعتباری چیست؟
+[qa] 3/10: خطوط قرمز امتیاز اعتباری برای افراد چیست؟
+[qa] 4/10: اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟
+[qa] 5/10: آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟
+[qa] 6/10: اگر چک برگشتی من رفع سوء اثر شده باشد، اما همچنان در گزارش اعتباری نمایش داده شو
+[qa] 7/10: شرکت اعتبارسنجی ایران را معرفی کن.
+[qa] 8/10: چگونه می توانم امتیازم را افزایش دهم؟
+[qa] 9/10: امتیاز اعتباری چیست و با رتبه اعتباری چه تفاوتی دارد؟
+[qa] 10/10: هدف اصلی از اعتبارسنجی چیست؟
+[qa] done passed=10/10 seed=1796574208 e2e_p50=9925.1ms
 [0;32m[OK][0m   random KB QA batch passed
 [0;32m[OK][0m   random KB QA batch passed
 [0;36m[████████████████████████████░░░░░░░░░░░░][0m  70%  Capturing headless screenshots
@@ -187,56 +186,56 @@ tr: write error: Broken pipe
 [shot] gemma-docs: OK via chrome (http://127.0.0.1:18000/docs)
 [shot] done 9/11
 total 1004
-drwxr-xr-x 12 root root   4096 Dec  4 17:54 .
-drwxr-xr-x 15 root root   4096 Dec  4 17:35 ..
-drwxr-xr-x  2 root root   4096 Dec  4 17:40 .chrome-profile-gemma-docs
-drwxr-xr-x  2 root root   4096 Dec  4 17:38 .chrome-profile-guard-docs
-drwxr-xr-x  2 root root   4096 Dec  4 17:40 .chrome-profile-jenkins-login
-drwxr-xr-x  2 root root   4096 Dec  4 17:37 .chrome-profile-kb-manager-docs
-drwxr-xr-x  2 root root   4096 Dec  4 17:46 .chrome-profile-kb-manager-redoc
-drwxr-xr-x  2 root root   4096 Dec  4 17:40 .chrome-profile-manager-docs
-drwxr-xr-x  2 root root   4096 Dec  4 17:40 .chrome-profile-manager-ui
-drwxr-xr-x  2 root root   4096 Dec  4 17:37 .chrome-profile-orch-docs
-drwxr-xr-x  2 root root   4096 Dec  4 17:40 .chrome-profile-webui-alt
-drwxr-xr-x  2 root root   4096 Dec  4 17:39 .chrome-profile-webui-home
--rw-r--r--  1 root root   1724 Dec  4 17:54 gallery.json
--rw-r--r--  1 root root    731 Dec  4 17:40 gemma-docs.chrome.log
--rw-r--r--  1 root root   5738 Dec  4 17:54 gemma-docs.png
--rw-r--r--  1 root root     22 Dec  4 17:54 gemma-docs.py.log
--rw-r--r--  1 root root    731 Dec  4 17:38 guard-docs.chrome.log
--rw-r--r--  1 root root   5738 Dec  4 17:52 guard-docs.png
--rw-r--r--  1 root root     22 Dec  4 17:52 guard-docs.py.log
--rw-r--r--  1 root root    731 Dec  4 17:40 jenkins-login.chrome.log
--rw-r--r--  1 root root 492327 Dec  4 17:40 jenkins-login.png
--rw-r--r--  1 root root      0 Dec  4 17:40 jenkins-login.py.log
--rw-r--r--  1 root root  51106 Dec  4 17:41 jenkins-status.png
--rw-r--r--  1 root root    731 Dec  4 17:37 kb-manager-docs.chrome.log
--rw-r--r--  1 root root   5738 Dec  4 17:43 kb-manager-docs.png
--rw-r--r--  1 root root     22 Dec  4 17:43 kb-manager-docs.py.log
--rw-r--r--  1 root root   5738 Dec  4 17:45 kb-manager-redoc.png
--rw-r--r--  1 root root     22 Dec  4 17:45 kb-manager-redoc.py.log
--rw-r--r--  1 root root      0 Dec  4 17:54 listing.txt
--rw-r--r--  1 root root    731 Dec  4 17:40 manager-docs.chrome.log
--rw-r--r--  1 root root   1577 Dec  4 17:47 manager-docs.py.log
--rw-r--r--  1 root root     27 Dec  4 17:47 manager-docs.url.txt
--rw-r--r--  1 root root    731 Dec  4 17:40 manager-ui.chrome.log
--rw-r--r--  1 root root   1569 Dec  4 17:47 manager-ui.py.log
--rw-r--r--  1 root root     23 Dec  4 17:47 manager-ui.url.txt
--rw-r--r--  1 root root    731 Dec  4 17:37 orch-docs.chrome.log
--rw-r--r--  1 root root   5738 Dec  4 17:49 orch-docs.png
--rw-r--r--  1 root root     22 Dec  4 17:49 orch-docs.py.log
--rw-r--r--  1 root root    731 Dec  4 17:40 webui-alt.chrome.log
--rw-r--r--  1 root root 132987 Dec  4 17:46 webui-alt.png
--rw-r--r--  1 root root      0 Dec  4 17:40 webui-alt.py.log
--rw-r--r--  1 root root    731 Dec  4 17:39 webui-home.chrome.log
--rw-r--r--  1 root root    165 Dec  4 17:40 webui-home.py.log
--rw-r--r--  1 root root     24 Dec  4 17:40 webui-home.url.txt
--rw-r--r--  1 root root 100881 Dec  4 17:46 webui-main.png
--rw-r--r--  1 root root  62961 Dec  4 17:47 webui-stage.png
+drwxr-xr-x 12 root root   4096 Dec  6 16:42 .
+drwxr-xr-x 15 root root   4096 Dec  6 16:22 ..
+drwxr-xr-x  2 root root   4096 Dec  6 16:28 .chrome-profile-gemma-docs
+drwxr-xr-x  2 root root   4096 Dec  6 16:26 .chrome-profile-guard-docs
+drwxr-xr-x  2 root root   4096 Dec  6 16:28 .chrome-profile-jenkins-login
+drwxr-xr-x  2 root root   4096 Dec  6 16:24 .chrome-profile-kb-manager-docs
+drwxr-xr-x  2 root root   4096 Dec  6 16:33 .chrome-profile-kb-manager-redoc
+drwxr-xr-x  2 root root   4096 Dec  6 16:28 .chrome-profile-manager-docs
+drwxr-xr-x  2 root root   4096 Dec  6 16:28 .chrome-profile-manager-ui
+drwxr-xr-x  2 root root   4096 Dec  6 16:25 .chrome-profile-orch-docs
+drwxr-xr-x  2 root root   4096 Dec  6 16:28 .chrome-profile-webui-alt
+drwxr-xr-x  2 root root   4096 Dec  6 16:27 .chrome-profile-webui-home
+-rw-r--r--  1 root root   1724 Dec  6 16:42 gallery.json
+-rw-r--r--  1 root root    731 Dec  6 16:28 gemma-docs.chrome.log
+-rw-r--r--  1 root root   5738 Dec  6 16:42 gemma-docs.png
+-rw-r--r--  1 root root     22 Dec  6 16:42 gemma-docs.py.log
+-rw-r--r--  1 root root    731 Dec  6 16:26 guard-docs.chrome.log
+-rw-r--r--  1 root root   5738 Dec  6 16:39 guard-docs.png
+-rw-r--r--  1 root root     22 Dec  6 16:39 guard-docs.py.log
+-rw-r--r--  1 root root    731 Dec  6 16:28 jenkins-login.chrome.log
+-rw-r--r--  1 root root 492327 Dec  6 16:28 jenkins-login.png
+-rw-r--r--  1 root root      0 Dec  6 16:28 jenkins-login.py.log
+-rw-r--r--  1 root root  51173 Dec  6 16:29 jenkins-status.png
+-rw-r--r--  1 root root    731 Dec  6 16:24 kb-manager-docs.chrome.log
+-rw-r--r--  1 root root   5738 Dec  6 16:31 kb-manager-docs.png
+-rw-r--r--  1 root root     22 Dec  6 16:31 kb-manager-docs.py.log
+-rw-r--r--  1 root root   5738 Dec  6 16:33 kb-manager-redoc.png
+-rw-r--r--  1 root root     22 Dec  6 16:33 kb-manager-redoc.py.log
+-rw-r--r--  1 root root      0 Dec  6 16:42 listing.txt
+-rw-r--r--  1 root root    731 Dec  6 16:28 manager-docs.chrome.log
+-rw-r--r--  1 root root   1577 Dec  6 16:35 manager-docs.py.log
+-rw-r--r--  1 root root     27 Dec  6 16:35 manager-docs.url.txt
+-rw-r--r--  1 root root    731 Dec  6 16:28 manager-ui.chrome.log
+-rw-r--r--  1 root root   1569 Dec  6 16:35 manager-ui.py.log
+-rw-r--r--  1 root root     23 Dec  6 16:35 manager-ui.url.txt
+-rw-r--r--  1 root root    731 Dec  6 16:25 orch-docs.chrome.log
+-rw-r--r--  1 root root   5738 Dec  6 16:37 orch-docs.png
+-rw-r--r--  1 root root     22 Dec  6 16:37 orch-docs.py.log
+-rw-r--r--  1 root root    731 Dec  6 16:28 webui-alt.chrome.log
+-rw-r--r--  1 root root 132987 Dec  6 16:34 webui-alt.png
+-rw-r--r--  1 root root      0 Dec  6 16:28 webui-alt.py.log
+-rw-r--r--  1 root root    731 Dec  6 16:27 webui-home.chrome.log
+-rw-r--r--  1 root root    165 Dec  6 16:28 webui-home.py.log
+-rw-r--r--  1 root root     24 Dec  6 16:28 webui-home.url.txt
+-rw-r--r--  1 root root 100881 Dec  6 16:34 webui-main.png
+-rw-r--r--  1 root root  62937 Dec  6 16:35 webui-stage.png
 [0;36m[████████████████████████████████░░░░░░░░][0m  80%  Host inventory + Jenkins status
 [0;34m[INFO][0m Step 16/20: Host inventory + Jenkins status
 [0;34m[INFO][0m Step 16/20: Host inventory + Jenkins status
-[host] ports_open=14/18 gpus=2
+[host] ports_open=14/18 gpus=1
 [jenkins] status=DEGRADED healthy=False reasons=['stale_images:rag-tracing:local,dana-jenkins:lts', 'last_build_FAILURE', 'docker_compose_build_failed', 'jenkins_result_failure'] forensics=['docker_compose_build_failed', 'jenkins_result_failure']
 [1;33m[WARN][0m jenkins_status reported degraded (recorded anyway)
 [1;33m[WARN][0m jenkins_status reported degraded (recorded anyway)
@@ -245,18 +244,18 @@ drwxr-xr-x  2 root root   4096 Dec  4 17:39 .chrome-profile-webui-home
 [0;36m[██████████████████████████████████░░░░░░][0m  85%  Collecting command/shutdown/reboot/user metadata
 [0;34m[INFO][0m Step 17/20: Collecting command/shutdown/reboot/user metadata
 [0;34m[INFO][0m Step 17/20: Collecting command/shutdown/reboot/user metadata
-[0;32m[OK][0m   command/shutdown/reboot/user metadata -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/logs/command_shutdown_reboot_user.log
-[0;32m[OK][0m   command/shutdown/reboot/user metadata -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/logs/command_shutdown_reboot_user.log
+[0;32m[OK][0m   command/shutdown/reboot/user metadata -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/logs/command_shutdown_reboot_user.log
+[0;32m[OK][0m   command/shutdown/reboot/user metadata -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/logs/command_shutdown_reboot_user.log
 [0;36m[████████████████████████████████████░░░░][0m  90%  Writing REPORT.md
 [0;34m[INFO][0m Step 18/20: Writing REPORT.md
 [0;34m[INFO][0m Step 18/20: Writing REPORT.md
-[0;32m[OK][0m   wrote /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/REPORT.md
-[0;32m[OK][0m   wrote /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/REPORT.md
+[0;32m[OK][0m   wrote /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/REPORT.md
+[0;32m[OK][0m   wrote /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/REPORT.md
 [0;36m[██████████████████████████████████████░░][0m  95%  Generating HTML dashboard
 [0;34m[INFO][0m Step 19/20: Generating HTML dashboard
 [0;34m[INFO][0m Step 19/20: Generating HTML dashboard
-[0;32m[OK][0m   html dashboard -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/html/dashboard.html
-[0;32m[OK][0m   html dashboard -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261204T173513Z-ai-gpu1/html/dashboard.html
+[0;32m[OK][0m   html dashboard -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/html/dashboard.html
+[0;32m[OK][0m   html dashboard -> /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261206T162244Z-ai-gpu1/html/dashboard.html
 [0;36m[████████████████████████████████████████][0m 100%  Redacting secrets and pushing to GitHub
 [0;34m[INFO][0m Step 20/20: Redacting secrets and pushing to GitHub
 [0;34m[INFO][0m Step 20/20: Redacting secrets and pushing to GitHub
