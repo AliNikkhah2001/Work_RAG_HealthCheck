@@ -1807,3 +1807,115 @@
 2026-12-05T08:03:05.983175278Z 2026-12-05 08:03:05.982+0000 [id=10157]	SEVERE	hudson.PluginManager#doCheckUpdatesServer: Error checking update sites for 1 attempt(s). Last exception was: UnknownHostException: updates.jenkins.io
 2026-12-05T08:11:51.200765425Z 2026-12-05 08:11:51.198+0000 [id=10192]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #128 from /172.30.100.1:39410 failed: null
 2026-12-05T09:11:47.578909875Z 2026-12-05 09:11:47.577+0000 [id=10295]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #129 from /172.30.100.1:49898 failed: null
+2026-12-05T10:11:40.489949996Z 2026-12-05 10:11:40.489+0000 [id=10395]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #130 from /172.30.100.1:57838 failed: null
+2026-12-05T11:13:34.925819269Z 2026-12-05 11:13:34.925+0000 [id=10497]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #131 from /172.30.100.1:48398 failed: null
+2026-12-05T12:14:02.401799543Z 2026-12-05 12:14:02.400+0000 [id=10604]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #132 from /172.30.100.1:37246 failed: null
+2026-12-05T13:13:32.604186402Z 2026-12-05 13:13:32.602+0000 [id=10703]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #133 from /172.30.100.1:53444 failed: null
+2026-12-05T13:15:56.946726416Z 2026-12-05 13:15:56.945+0000 [id=10717]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #134 from /172.30.100.1:48754 failed: null
+2026-12-05T14:17:35.598184834Z 2026-12-05 14:17:35.597+0000 [id=10801]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #135 from /172.30.100.1:48938 failed: null
+2026-12-05T15:19:35.768707300Z 2026-12-05 15:19:35.767+0000 [id=10902]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #136 from /172.30.100.1:35514 failed: null
+2026-12-05T16:20:35.969850083Z 2026-12-05 16:20:35.969+0000 [id=11005]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #137 from /172.30.100.1:54070 failed: null
+2026-12-05T17:22:23.915044304Z 2026-12-05 17:22:23.914+0000 [id=11100]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #138 from /172.30.100.1:51042 failed: null
+2026-12-05T18:23:22.739600582Z 2026-12-05 18:23:22.738+0000 [id=11201]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #139 from /172.30.100.1:45154 failed: null
+2026-12-05T19:23:22.926285434Z 2026-12-05 19:23:22.924+0000 [id=11306]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #140 from /172.30.100.1:57434 failed: null
+2026-12-05T20:24:07.777973034Z 2026-12-05 20:24:07.777+0000 [id=11410]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #141 from /172.30.100.1:56828 failed: null
+2026-12-05T21:24:27.769063484Z 2026-12-05 21:24:27.768+0000 [id=11513]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #142 from /172.30.100.1:33472 failed: null
+2026-12-05T22:25:34.571624681Z 2026-12-05 22:25:34.570+0000 [id=11613]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #143 from /172.30.100.1:50126 failed: null
+2026-12-05T23:26:52.006650374Z 2026-12-05 23:26:52.005+0000 [id=11717]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #144 from /172.30.100.1:53638 failed: null
+2026-12-06T00:27:18.415630850Z 2026-12-06 00:27:18.414+0000 [id=11819]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #145 from /172.30.100.1:57350 failed: null
+2026-12-06T01:29:10.941589682Z 2026-12-06 01:29:10.940+0000 [id=11921]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #146 from /172.30.100.1:35190 failed: null
+2026-12-06T02:30:36.188564441Z 2026-12-06 02:30:36.187+0000 [id=12026]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #147 from /172.30.100.1:52888 failed: null
+2026-12-06T03:32:38.202472379Z 2026-12-06 03:32:38.201+0000 [id=12131]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #148 from /172.30.100.1:33608 failed: null
+2026-12-06T04:33:20.972254532Z 2026-12-06 04:33:20.971+0000 [id=12235]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #149 from /172.30.100.1:52042 failed: null
+2026-12-06T05:33:24.017562521Z 2026-12-06 05:33:24.016+0000 [id=12338]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #150 from /172.30.100.1:50970 failed: null
+2026-12-06T06:33:11.325248441Z 2026-12-06 06:33:11.324+0000 [id=12440]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #151 from /172.30.100.1:52938 failed: null
+2026-12-06T07:34:16.046685677Z 2026-12-06 07:34:16.046+0000 [id=12545]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #152 from /172.30.100.1:48352 failed: null
+2026-12-06T08:02:49.970452402Z 2026-12-06 08:02:49.969+0000 [id=12604]	INFO	hudson.util.Retrier#start: Attempt #1 to do the action check updates server
+2026-12-06T08:03:05.982701258Z 2026-12-06 08:03:05.981+0000 [id=12604]	INFO	hudson.util.Retrier#start: The attempt #1 to do the action check updates server failed with an allowed exception:
+2026-12-06T08:03:05.982783394Z java.net.UnknownHostException: updates.jenkins.io
+2026-12-06T08:03:05.982795449Z 	at java.base/sun.nio.ch.NioSocketImpl.connect(Unknown Source)
+2026-12-06T08:03:05.982803434Z 	at java.base/java.net.SocksSocketImpl.connect(Unknown Source)
+2026-12-06T08:03:05.982810894Z 	at java.base/java.net.Socket.connect(Unknown Source)
+2026-12-06T08:03:05.982818869Z 	at java.base/sun.security.ssl.SSLSocketImpl.connect(Unknown Source)
+2026-12-06T08:03:05.982826468Z 	at java.base/sun.net.NetworkClient.doConnect(Unknown Source)
+2026-12-06T08:03:05.982833854Z 	at java.base/sun.net.www.http.HttpClient.openServer(Unknown Source)
+2026-12-06T08:03:05.982841533Z 	at java.base/sun.net.www.http.HttpClient.openServer(Unknown Source)
+2026-12-06T08:03:05.982849093Z 	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(Unknown Source)
+2026-12-06T08:03:05.982857194Z 	at java.base/sun.net.www.protocol.https.HttpsClient.New(Unknown Source)
+2026-12-06T08:03:05.982864709Z 	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(Unknown Source)
+2026-12-06T08:03:05.982872909Z 	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(Unknown Source)
+2026-12-06T08:03:05.982880904Z 	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(Unknown Source)
+2026-12-06T08:03:05.982888314Z 	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(Unknown Source)
+2026-12-06T08:03:05.982896013Z 	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(Unknown Source)
+2026-12-06T08:03:05.982903514Z 	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(Unknown Source)
+2026-12-06T08:03:05.982911304Z 	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(Unknown Source)
+2026-12-06T08:03:05.982918846Z 	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(Unknown Source)
+2026-12-06T08:03:05.982926588Z 	at hudson.model.DownloadService.loadJSON(DownloadService.java:122)
+2026-12-06T08:03:05.982933744Z 	at hudson.model.UpdateSite.updateDirectlyNow(UpdateSite.java:235)
+2026-12-06T08:03:05.982940954Z 	at hudson.model.UpdateSite.updateDirectlyNow(UpdateSite.java:230)
+2026-12-06T08:03:05.982948158Z 	at hudson.PluginManager.checkUpdatesServer(PluginManager.java:2152)
+2026-12-06T08:03:05.982955934Z 	at hudson.util.Retrier.start(Retrier.java:62)
+2026-12-06T08:03:05.982963199Z 	at hudson.PluginManager.doCheckUpdatesServer(PluginManager.java:2123)
+2026-12-06T08:03:05.982993398Z 	at jenkins.DailyCheck.execute(DailyCheck.java:93)
+2026-12-06T08:03:05.983001044Z 	at hudson.model.AsyncPeriodicWork.lambda$doRun$0(AsyncPeriodicWork.java:110)
+2026-12-06T08:03:05.983007164Z 	at java.base/java.lang.Thread.run(Unknown Source)
+2026-12-06T08:03:05.983013149Z 2026-12-06 08:03:05.982+0000 [id=12604]	INFO	hudson.util.Retrier#start: Calling the listener of the allowed exception 'updates.jenkins.io' at the attempt #1 to do the action check updates server
+2026-12-06T08:03:05.983021774Z 2026-12-06 08:03:05.982+0000 [id=12604]	INFO	hudson.util.Retrier#start: Attempted the action check updates server for 1 time(s) with no success
+2026-12-06T08:03:05.983028178Z 2026-12-06 08:03:05.982+0000 [id=12604]	SEVERE	hudson.PluginManager#doCheckUpdatesServer: Error checking update sites for 1 attempt(s). Last exception was: UnknownHostException: updates.jenkins.io
+2026-12-06T08:34:54.245463484Z 2026-12-06 08:34:54.244+0000 [id=12653]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #153 from /172.30.100.1:58210 failed: null
+2026-12-06T09:36:02.326620255Z 2026-12-06 09:36:02.325+0000 [id=12759]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #154 from /172.30.100.1:42686 failed: null
+2026-12-06T10:36:33.181465931Z 2026-12-06 10:36:33.180+0000 [id=12862]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #155 from /172.30.100.1:52924 failed: null
+2026-12-06T11:37:27.584575184Z 2026-12-06 11:37:27.583+0000 [id=12968]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #156 from /172.30.100.1:40464 failed: null
+2026-12-06T12:39:38.391783882Z 2026-12-06 12:39:38.391+0000 [id=13070]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #157 from /172.30.100.1:51702 failed: null
+2026-12-06T13:40:44.921367354Z 2026-12-06 13:40:44.920+0000 [id=13152]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #158 from /172.30.100.1:41616 failed: null
+2026-12-06T14:41:58.285111938Z 2026-12-06 14:41:58.284+0000 [id=13261]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #159 from /172.30.100.1:34868 failed: null
+2026-12-06T15:42:05.627070325Z 2026-12-06 15:42:05.626+0000 [id=13361]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #160 from /172.30.100.1:55958 failed: null
+2026-12-06T16:42:22.810899169Z 2026-12-06 16:42:22.810+0000 [id=13461]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #161 from /172.30.100.1:44508 failed: null
+2026-12-06T17:43:43.734853287Z 2026-12-06 17:43:43.734+0000 [id=13579]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #162 from /172.30.100.1:42782 failed: null
+2026-12-06T18:44:55.398538225Z 2026-12-06 18:44:55.397+0000 [id=13680]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #163 from /172.30.100.1:39736 failed: null
+2026-12-06T19:46:00.794233712Z 2026-12-06 19:46:00.793+0000 [id=13782]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #164 from /172.30.100.1:42364 failed: null
+2026-12-06T20:46:39.636953590Z 2026-12-06 20:46:39.636+0000 [id=13887]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #165 from /172.30.100.1:48876 failed: null
+2026-12-06T21:47:14.500338033Z 2026-12-06 21:47:14.499+0000 [id=13993]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #166 from /172.30.100.1:43648 failed: null
+2026-12-06T22:47:51.999165266Z 2026-12-06 22:47:51.998+0000 [id=14095]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #167 from /172.30.100.1:40446 failed: null
+2026-12-06T23:49:15.552871905Z 2026-12-06 23:49:15.552+0000 [id=14199]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #168 from /172.30.100.1:33390 failed: null
+2026-12-07T00:51:07.496094528Z 2026-12-07 00:51:07.495+0000 [id=14301]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #169 from /172.30.100.1:45826 failed: null
+2026-12-07T01:52:03.091467751Z 2026-12-07 01:52:03.090+0000 [id=14402]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #170 from /172.30.100.1:58024 failed: null
+2026-12-07T02:53:00.340955570Z 2026-12-07 02:53:00.340+0000 [id=14503]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #171 from /172.30.100.1:52044 failed: null
+2026-12-07T03:53:25.574118942Z 2026-12-07 03:53:25.573+0000 [id=14606]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #172 from /172.30.100.1:35574 failed: null
+2026-12-07T04:55:39.806898302Z 2026-12-07 04:55:39.806+0000 [id=14708]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #173 from /172.30.100.1:60592 failed: null
+2026-12-07T05:55:54.132912007Z 2026-12-07 05:55:54.132+0000 [id=14808]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #174 from /172.30.100.1:44890 failed: null
+2026-12-07T06:57:37.167089911Z 2026-12-07 06:57:37.166+0000 [id=14915]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #175 from /172.30.100.1:57496 failed: null
+2026-12-07T07:58:07.692620789Z 2026-12-07 07:58:07.691+0000 [id=15019]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #176 from /172.30.100.1:34076 failed: null
+2026-12-07T08:02:49.970480098Z 2026-12-07 08:02:49.969+0000 [id=15061]	INFO	hudson.util.Retrier#start: Attempt #1 to do the action check updates server
+2026-12-07T08:03:05.981621184Z 2026-12-07 08:03:05.980+0000 [id=15061]	INFO	hudson.util.Retrier#start: The attempt #1 to do the action check updates server failed with an allowed exception:
+2026-12-07T08:03:05.981709434Z java.net.UnknownHostException: updates.jenkins.io
+2026-12-07T08:03:05.981724009Z 	at java.base/sun.nio.ch.NioSocketImpl.connect(Unknown Source)
+2026-12-07T08:03:05.981732634Z 	at java.base/java.net.SocksSocketImpl.connect(Unknown Source)
+2026-12-07T08:03:05.981741504Z 	at java.base/java.net.Socket.connect(Unknown Source)
+2026-12-07T08:03:05.981749899Z 	at java.base/sun.security.ssl.SSLSocketImpl.connect(Unknown Source)
+2026-12-07T08:03:05.981759923Z 	at java.base/sun.net.NetworkClient.doConnect(Unknown Source)
+2026-12-07T08:03:05.981772159Z 	at java.base/sun.net.www.http.HttpClient.openServer(Unknown Source)
+2026-12-07T08:03:05.981780639Z 	at java.base/sun.net.www.http.HttpClient.openServer(Unknown Source)
+2026-12-07T08:03:05.981787964Z 	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(Unknown Source)
+2026-12-07T08:03:05.981824558Z 	at java.base/sun.net.www.protocol.https.HttpsClient.New(Unknown Source)
+2026-12-07T08:03:05.981832849Z 	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(Unknown Source)
+2026-12-07T08:03:05.981841133Z 	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(Unknown Source)
+2026-12-07T08:03:05.981849899Z 	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(Unknown Source)
+2026-12-07T08:03:05.981857904Z 	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(Unknown Source)
+2026-12-07T08:03:05.981866639Z 	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(Unknown Source)
+2026-12-07T08:03:05.981874689Z 	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(Unknown Source)
+2026-12-07T08:03:05.981882484Z 	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(Unknown Source)
+2026-12-07T08:03:05.981891013Z 	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(Unknown Source)
+2026-12-07T08:03:05.981898393Z 	at hudson.model.DownloadService.loadJSON(DownloadService.java:122)
+2026-12-07T08:03:05.981905539Z 	at hudson.model.UpdateSite.updateDirectlyNow(UpdateSite.java:235)
+2026-12-07T08:03:05.981913239Z 	at hudson.model.UpdateSite.updateDirectlyNow(UpdateSite.java:230)
+2026-12-07T08:03:05.981921308Z 	at hudson.PluginManager.checkUpdatesServer(PluginManager.java:2152)
+2026-12-07T08:03:05.981928154Z 	at hudson.util.Retrier.start(Retrier.java:62)
+2026-12-07T08:03:05.981935859Z 	at hudson.PluginManager.doCheckUpdatesServer(PluginManager.java:2123)
+2026-12-07T08:03:05.981943554Z 	at jenkins.DailyCheck.execute(DailyCheck.java:93)
+2026-12-07T08:03:05.981954374Z 	at hudson.model.AsyncPeriodicWork.lambda$doRun$0(AsyncPeriodicWork.java:110)
+2026-12-07T08:03:05.981963033Z 	at java.base/java.lang.Thread.run(Unknown Source)
+2026-12-07T08:03:05.981971963Z 2026-12-07 08:03:05.980+0000 [id=15061]	INFO	hudson.util.Retrier#start: Calling the listener of the allowed exception 'updates.jenkins.io' at the attempt #1 to do the action check updates server
+2026-12-07T08:03:05.981982763Z 2026-12-07 08:03:05.981+0000 [id=15061]	INFO	hudson.util.Retrier#start: Attempted the action check updates server for 1 time(s) with no success
+2026-12-07T08:03:05.981990434Z 2026-12-07 08:03:05.981+0000 [id=15061]	SEVERE	hudson.PluginManager#doCheckUpdatesServer: Error checking update sites for 1 attempt(s). Last exception was: UnknownHostException: updates.jenkins.io
+2026-12-07T08:58:54.942427077Z 2026-12-07 08:58:54.941+0000 [id=15123]	INFO	h.TcpSlaveAgentListener$ConnectionHandler#run: Connection #177 from /172.30.100.1:60288 failed: null
