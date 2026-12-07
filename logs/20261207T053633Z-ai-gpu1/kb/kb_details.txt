@@ -659,16 +659,16 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
         }
     ],
     "injected_entities": [],
-    "elapsed_ms": 61.0,
-    "rerank_ms": 26.2,
+    "elapsed_ms": 65.2,
+    "rerank_ms": 27.1,
     "stage_ms": {
-        "bm25": 6.1,
-        "dense": 28.1,
+        "bm25": 7.3,
+        "dense": 30.0,
         "hyde": 0.0,
         "rrf": 0.3,
-        "rerank": 26.2,
+        "rerank": 27.1,
         "build_context": 0.0,
-        "total": 61.0
+        "total": 65.2
     },
     "config": {
         "keyword_boost": 3.0,
