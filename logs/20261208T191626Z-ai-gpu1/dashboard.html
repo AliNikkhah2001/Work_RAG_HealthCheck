@@ -1,0 +1,3101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPU Recovery Dashboard — 20261208T191626Z-ai-gpu1</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 20px; background: #f5f5f7; color: #1d1d1f; line-height: 1.5; }
+  .container { max-width: 1400px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #1d1d1f 0%, #0a84ff 100%); color: #fff; padding: 32px; border-radius: 16px; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  header h1 { margin: 0 0 12px 0; font-size: 28px; font-weight: 600; }
+  header .meta { font-size: 14px; opacity: 0.9; line-height: 1.6; }
+  header .meta strong { color: #ffffff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e5e5ea; }
+  .card h2 { margin-top: 0; font-size: 16px; color: #0a84ff; border-bottom: 2px solid #0a84ff; padding-bottom: 8px; margin-bottom: 12px; }
+  .status-healthy { color: #34c759; font-weight: 700; }
+  .status-degraded { color: #ff9500; font-weight: 700; }
+  .status-down { color: #ff3b30; font-weight: 700; }
+  .status-passed { color: #34c759; font-weight: 700; }
+  .status-failed { color: #ff3b30; font-weight: 700; }
+  .status-skipped { color: #ff9500; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e5e5ea; }
+  th { background: #f2f2f7; font-weight: 600; color: #1d1d1f; }
+  tr:hover { background: #fafafa; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .badge-pass { background: #e6f7e6; color: #2e7d32; }
+  .badge-fail { background: #fdecea; color: #c62828; }
+  .badge-skip { background: #fff4e6; color: #e6a200; }
+  .screenshot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .screenshot-item { border: 1px solid #e5e5ea; border-radius: 8px; overflow: hidden; background: #fff; }
+  .screenshot-item img { width: 100%; height: auto; display: block; }
+  .screenshot-item .caption { padding: 8px; font-size: 12px; background: #f2f2f7; color: #666; }
+  pre { background: #1e1e1e; color: #d4d4d4; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 12px; margin: 12px 0; }
+  .section { margin-bottom: 24px; }
+  .section h3 { color: #1d1d1f; margin-bottom: 12px; font-size: 18px; border-left: 4px solid #0a84ff; padding-left: 12px; }
+  .collapsible { background: #fff; border: 1px solid #e5e5ea; border-radius: 8px; margin: 12px 0; overflow: hidden; }
+  .collapsible-header { background: #f2f2f7; padding: 14px 18px; font-weight: 600; color: #1d1d1f; cursor: pointer; border-bottom: 1px solid #e5e5ea; user-select: none; display: flex; justify-content: space-between; align-items: center; }
+  .collapsible-header:hover { background: #e8e8ed; }
+  .collapsible-header .arrow { display: inline-block; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 5px solid #666; transition: transform 0.2s; }
+  .collapsible-header.expanded .arrow { transform: rotate(-90deg); }
+  .collapsible-content { padding: 0; max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: #fff; }
+  .collapsible-content.expanded { max-height: 2000px; padding: 18px; }
+  .qa-item { background: #fff; border: 1px solid #e5e5ea; border-radius: 8px; margin: 12px 0; padding: 16px; }
+  .qa-item h4 { margin: 0 0 8px 0; color: #0a84ff; font-size: 15px; }
+  .qa-question { font-weight: 600; color: #1d1d1f; margin-bottom: 6px; }
+  .qa-answer { background: #f2f2f7; padding: 12px; border-radius: 6px; color: #333; white-space: pre-wrap; font-size: 13px; }
+  .qa-status { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; }
+  .artifact-list { list-style: none; padding: 0; }
+  .artifact-list li { padding: 8px 0; border-bottom: 1px solid #f2f2f7; }
+  .artifact-list li a { color: #0a84ff; text-decoration: none; }
+  .artifact-list li a:hover { text-decoration: underline; }
+  .artifact-list li:last-child { border-bottom: none; }
+  .auto-open { position: fixed; top: 20px; right: 20px; background: #0a84ff; color: #fff; padding: 12px 20px; border-radius: 8px; font-weight: 600; z-index: 1000; box-shadow: 0 4px 12px rgba(10,132,255,0.3); }
+  .auto-open.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <h1>🖥️ GPU Full Recovery Dashboard</h1>
+  <div class="meta">
+    <strong>Run ID:</strong> 20261208T191626Z-ai-gpu1<br>
+    <strong>Host:</strong> ai-gpu1<br>
+    <strong>Machine:</strong> production_gpu<br>
+    <strong>UTC:</strong> 2026-12-08T19:36:04Z<br>
+    <strong>Mode:</strong> compose<br>
+    <strong>Umbrella HEAD:</strong> 6334e4b<br>
+    <strong>Overall Status:</strong> <span class="status-HEALTHY">HEALTHY</span>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>Overall Status</h2>
+    <div class="badge status-HEALTHY">HEALTHY</div>
+  </div>
+  <div class="card">
+    <h2>QA Results</h2>
+    <div class="badge badge-pass">E2E: 10 / 10</div>
+    <div class="badge badge-pass">Smoke: PASSED</div>
+  </div>
+  <div class="card">
+    <h2>Restart</h2>
+    <div class="badge badge-pass">PASSED</div>
+  </div>
+  <div class="card">
+    <h2>GitHub Push</h2>
+    <div class="badge badge-skip">NOT_ATTEMPTED</div>
+  </div>
+</div>
+
+<!-- QA Test Results Section -->
+<div class="section">
+  <div class="card">
+    <h2>💬 End-to-End QA Test Results</h2>
+    <div class="qa-results">
+<div class="qa-item"><h4>random_qa_1</h4><div class="qa-question">❓ خطوط قرمز امتیاز اعتباری چیست؟</div><div class="qa-answer">🤖 آیا منظورتان رتبه رنگی گزارش اعتبارسنجی چک است (مثل سبز/آبی) یا رتبه تسهیلات؟</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=10 chunks_used=0 wall_ms=1184.4</div></div><div class="qa-item"><h4>random_qa_2</h4><div class="qa-question">❓ خطوط قرمز امتیاز اعتباری برای افراد چیست؟</div><div class="qa-answer">🤖 آیا منظورتان رتبه رنگی گزارش اعتبارسنجی چک است (مثل سبز/آبی) یا رتبه تسهیلات؟</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=9 chunks_used=0 wall_ms=946.3</div></div><div class="qa-item"><h4>random_qa_3</h4><div class="qa-question">❓ اگر فکر می کنم اطلاعات گزارش اعتباری من اشتباه است، چه کاری باید انجام بدهم؟</div><div class="qa-answer">🤖 آیا این مورد مربوط به تسهیلات (شخصی یا شرکتی) است یا گزارش چک؟</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=10 chunks_used=0 wall_ms=5550.2</div></div><div class="qa-item"><h4>random_qa_4</h4><div class="qa-question">❓ کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟</div><div class="qa-answer">🤖 با سلام، من دستیار هوشمند شرکت اعتبارسنجی ایران هستم و در زمینه‌های مربوط به گزارش اعتباری، امتیاز و رتبه، روش‌های بهبود امتیاز، سوابق منفی و چک‌ها به شما کمک می‌کنم.
+
+برای دریافت گزارش اعتبارسنجی تسهیلات و گزارش اعتبارسنجی چک، می‌توانید به سامانه رسمی اعتباریتو به نشانی etebarito.ir یا etebarito.ics24.ir مراجعه کنید. در این وب‌سایت، پس از احراز هویت و پرداخت هزینه مصوب، گزارش شما صادر شده و لینک </div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=10 chunks_used=5 wall_ms=9591.6</div></div><div class="qa-item"><h4>random_qa_5</h4><div class="qa-question">❓ اطلاعات موجود در گزارش اعتباری هر چند وقت یک‌بار به روزرسانی می‌شوند؟</div><div class="qa-answer">🤖 با سلام، من دستیار هوشمند شرکت اعتبارسنجی ایران هستم و در زمینه‌هایی نظیر گزارش اعتباری، امتیاز و رتبه، روش‌های بهبود امتیاز، سوابق منفی و چک‌ها به شما کمک می‌کنم.
+
+زمان به‌روزرسانی اطلاعات در گزارش اعتباری بسته به نوع داده‌ها متفاوت است. برخی از اطلاعات مانند سوابق چک، محکومیت‌های مالی و مالیات در بازه زمانی کوتاهی، یعنی حداقل ۲۴ ساعت، به‌روزرسانی می‌شوند.
+
+در مقابل، اطلاعات مربوط به وام‌ها و تسه</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=10 chunks_used=5 wall_ms=10060.8</div></div><div class="qa-item"><h4>random_qa_6</h4><div class="qa-question">❓ سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟</div><div class="qa-answer">🤖 با سلام، من دستیار هوشمند شرکت اعتبارسنجی ایران هستم و در زمینه‌هایی نظیر گزارش اعتباری، امتیاز و رتبه، روش‌های بهبود امتیاز، سوابق منفی و چک‌ها به شما کمک می‌کنم.
+
+سوابق اعتباری و تسهیلاتی افراد تا ۵ سال در گزارش اعتباری نمایش داده می‌شود. این بازه زمانی شامل تمامی سوابق رفتار تسهیلاتی، اقساط پرداخت شده یا نشده و همچنین وام‌های تسویه شده است.
+
+وام‌هایی که بازپرداخت آن‌ها به پایان رسیده است، تحت ع</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=10 chunks_used=5 wall_ms=10777.2</div></div><div class="qa-item"><h4>random_qa_7</h4><div class="qa-question">❓ مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟</div><div class="qa-answer">🤖 سهامداران «سهامداران» در گروه‌های بانک‌ها (17)، شرکت‌های لیزینگ و مالی (4)، بانک مرکزی (3)، شرکت‌های بیمه (3) قرار دارند.</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=6 chunks_used=5 wall_ms=10928.4</div></div><div class="qa-item"><h4>random_qa_8</h4><div class="qa-question">❓ به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟</div><div class="qa-answer">🤖 آیا اعتراض شما مربوط به امتیاز چک است یا امتیاز تسهیلات؟</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=6 chunks_used=0 wall_ms=5558.7</div></div><div class="qa-item"><h4>random_qa_9</h4><div class="qa-question">❓ هدف از اعتبارسنجی چیست؟</div><div class="qa-answer">🤖 با سلام، من دستیار هوشمند شرکت اعتبارسنجی ایران هستم و در زمینه‌هایی نظیر گزارش اعتباری، امتیاز و رتبه، بهبود امتیاز، سوابق منفی و چک‌ها به شما کمک می‌کنم.
+
+هدف اصلی از اعتبارسنجی، ارزیابی میزان اعتماد به یک شخص حقیقی یا یک کسب‌وکار از طریق بررسی سوابق آن‌ها است. این فرآیند به دنبال برقراری عدالت در دریافت خدمات مالی و ترغیب افراد به بهبود رفتارهای مالی است.
+
+در عمل، اعتبارسنجی به بانک‌ها، شرکت‌ها</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=8 chunks_used=5 wall_ms=8743.9</div></div><div class="qa-item"><h4>random_qa_10</h4><div class="qa-question">❓ چه عواملی امتیاز اعتباری من را کاهش می‌دهد؟</div><div class="qa-answer">🤖 با سلام، من دستیار هوشمند شرکت اعتبارسنجی ایران هستم و در زمینه‌های گزارش اعتباری، امتیاز و رتبه، بهبود امتیاز، سوابق منفی و چک‌ها به شما کمک می‌کنم.
+
+امتیاز اعتباری شما تحت تأثیر عوامل متعددی قرار دارد. مهم‌ترین این موارد شامل نحوه بازپرداخت اقساط تسهیلات خودتان و همچنین اقساط تسهیلاتی است که برای دیگران ضمانت کرده‌اید؛ چرا که تأخیر در پرداخت توسط شخص مورد ضمانت نیز می‌تواند امتیاز شما را کاهش ده</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=10 chunks_used=5 wall_ms=11891.2</div></div><div class="qa-item"><h4>random_qa_batch</h4><div class="qa-question">❓ batch seed=1796757433 n=10</div><div class="qa-answer">🤖 See random_qa.json for full payloads (10 samples).</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div></div>
+    </div>
+    <div style="margin-top:16px; font-family:monospace; font-size:13px; white-space:pre-wrap; background:#f2f2f7; padding:12px; border-radius:8px;">qa_pass=10/10</div>
+  </div>
+</div>
+
+<!-- Health Matrix Section -->
+<div class="section">
+  <div class="card">
+    <h2>🌐 Health Matrix (All Endpoints)</h2>
+    <table>
+      <thead><tr><th>Port</th><th>Service</th><th>Code</th><th>Preview</th></tr></thead>
+      <tbody>
+      <tr><td>9000</td><td>manager</td><td><span class="badge badge-fail">000</span></td><td></td></tr>
+      <tr><td>8000</td><td>kb</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>8200</td><td>guardrails</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>8100</td><td>orchestrator</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>3000</td><td>trace-collector</td><td><span class="badge badge-fail">000</span></td><td></td></tr>
+      <tr><td>3001</td><td>langfuse</td><td><span class="badge badge-fail">000</span></td><td></td></tr>
+      <tr><td>13000</td><td>webui</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>8085</td><td>jenkins</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>8088</td><td>service:8088</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>8010</td><td>service:8010</td><td><span class="badge badge-fail">000</span></td><td></td></tr>
+      <tr><td>8001</td><td>service:8001</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>8002</td><td>service:8002</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>8003</td><td>service:8003</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>18000</td><td>gemma</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>18100</td><td>service:18100</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>18200</td><td>service:18200</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>13100</td><td>service:13100</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Knowledgebase Section -->
+<div class="section">
+  <div class="card">
+    <h2>📚 Knowledgebase Details</h2>
+    <pre>=== Knowledgebase container ===
+KB container: dana-prod-kb-1
+--- KB container env ---
+KB_OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+KB_EMBED_MODEL=/opt/dana-hf-cache/models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+KB_RERANKER_DEVICE=cuda:0
+KB_DB_MODE=pgvector
+KB_REDIS_URL=redis://REDACTED
+KB_USE_TANTIVY=true
+KB_RERANKER_BACKEND=local
+KB_OPENROUTER_API_KEY=
+KB_WEB_PORT=8000
+KB_DB_URL=postgresql://REDACTED
+KB_EMBED_BACKEND=local
+KB_EMBED_DIM=384
+KB_EMBED_DEVICE=cuda:0
+KB_RERANKER_MODEL=/opt/dana-hf-cache/models--BAAI--bge-reranker-v2-m3/snapshots/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+KB_WEB_HOST=0.0.0.0
+
+--- KB container processes ---
+OCI runtime exec failed: exec failed: unable to start container process: exec: "ps": executable file not found in $PATH
+
+=== KB search API health ===
+{
+    "status": "ok",
+    "db_mode": "pgvector",
+    "db_driver": "asyncpg",
+    "db_url": "postgres:5432/kb_manager",
+    "db_ok": true,
+    "doc_count": 21,
+    "chunk_count": 1319,
+    "reranker_ok": true,
+    "embed_backend": "local",
+    "reranker_backend": "local",
+    "reranker_model": "/opt/dana-hf-cache/models--BAAI--bge-reranker-v2-m3/snapshots/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "reranker_error": null,
+    "dense_ok": true,
+    "llm_upstream_mode": "self_hosted",
+    "error": null
+}
+
+=== KB search test (sample query) ===
+{
+    "query": "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc",
+    "normalized_query": "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc",
+    "tokens": [
+        "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc",
+        "\u0627\u0639\u062a",
+        "\u0639\u062a\u0628",
+        "\u062a\u0628\u0627",
+        "\u0628\u0627\u0631",
+        "\u0627\u0631\u0633",
+        "\u0631\u0633\u0646",
+        "\u0633\u0646\u062c",
+        "\u0646\u062c\u06cc"
+    ],
+    "total_chunks_indexed": 1298,
+    "bm25_results": [
+        {
+            "chunk_id": "cb143421-5868-4723-bb14-a92671cb3deb",
+            "doc_id": "7468c636-f116-4967-be6e-41671e960eb7",
+            "doc_title": "\u0628\u0627\u0646\u06a9 \u0633\u0648\u0627\u0644\u0627\u062a \u0627\u0641\u0631\u0627\u062f \u062f\u0631 \u0632\u0645\u06cc\u0646\u0647 \u06af\u0632\u0627\u0631\u0634 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a-\u0627\u0635\u0644\u06cc",
+            "heading_path": "Sheet: Sheet1",
+            "folder_hierarchy": [
+                "\u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u0646\u0634",
+                "\u0627\u0634\u062e\u0627\u0635 \u062d\u0642\u06cc\u0642\u06cc",
+                "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a",
+                "\u0628\u0627\u0646\u06a9 \u0633\u0648\u0627\u0644\u0627\u062a"
+            ],
+            "content_preview": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0633\u0627\u0628\u0642\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0633\u0627\u0645\u0627\u0646\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0645\u0646 \u0627\u062b\u0631 \u0645\u06cc\u200c\u06af\u0630\u0627\u0631\u062f\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f. \u0633\u0627\u0628\u0642\u0647 \u062a\u0633\u0647\u06cc\u0644\u0627\u062a (\u0686\u0647 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0648 \u0686\u0647 \u062f\u0631 \u0646\u0642\u0634 \u0636\u0627\u0645\u0646) \u060c \u0686\u06a9\u200c\u0647\u0627\u06cc \u0628\u0631\u06af\u0634\u062a\u06cc\u060c \u0628\u062f\u0647\u06cc\u200c\u0647\u0627\u06cc \u0645\u0627\u0644\u06cc\u0627\u062a\u06cc\u060c \u0645\u062d\u06a9\u0648\u0645\u06cc\u062a \u0645\u0627\u0644\u06cc \u0648 \u0642\u0636\u0627\u06cc\u06cc \u0648 \u0635\u062f\u06a9 \u062f\u0631\u0622\u0645\u062f\u06cc \u062f\u0631 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0627\u0639\u062a\u0628\u0627\u0631\u06cc \u0627\u0641\u0631\u0627\u062f \u062a\u0627\u062b\u06cc\u0631\u06af\u0630\u0627\u0631 \u0627\u0633\u062a.\n\u062f\u0633\u062a\u0647\u200c\u0628\u0646\u062f\u06cc: \u0633\u0648\u0627\u0628\u0642 \u0645\u0646\u0641\u06cc \u0648 \u0628\u062f\u0647\u06cc\u200c\u0647\u0627",
+            "content": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0633\u0627\u0628\u0642\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0633\u0627\u0645\u0627\u0646\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0645\u0646 \u0627\u062b\u0631 \u0645\u06cc\u200c\u06af\u0630\u0627\u0631\u062f\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f. \u0633\u0627\u0628\u0642\u0647 \u062a\u0633\u0647\u06cc\u0644\u0627\u062a (\u0686\u0647 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0648 \u0686\u0647 \u062f\u0631 \u0646\u0642\u0634 \u0636\u0627\u0645\u0646) \u060c \u0686\u06a9\u200c\u0647\u0627\u06cc \u0628\u0631\u06af\u0634\u062a\u06cc\u060c \u0628\u062f\u0647\u06cc\u200c\u0647\u0627\u06cc \u0645\u0627\u0644\u06cc\u0627\u062a\u06cc\u060c \u0645\u062d\u06a9\u0648\u0645\u06cc\u062a \u0645\u0627\u0644\u06cc \u0648 \u0642\u0636\u0627\u06cc\u06cc \u0648 \u0635\u062f\u06a9 \u062f\u0631\u0622\u0645\u062f\u06cc \u062f\u0631 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0627\u0639\u062a\u0628\u0627\u0631\u06cc \u0627\u0641\u0631\u0627\u062f \u062a\u0627\u062b\u06cc\u0631\u06af\u0630\u0627\u0631 \u0627\u0633\u062a.\n\u062f\u0633\u062a\u0647\u200c\u0628\u0646\u062f\u06cc: \u0633\u0648\u0627\u0628\u0642 \u0645\u0646\u0641\u06cc \u0648 \u0628\u062f\u0647\u06cc\u200c\u0647\u0627",
+            "bm25_score": 76.9812,
+            "semantic_score": 0.0,
+            "dense_score": 0.0,
+            "hybrid_score": 0.0,
+            "rerank_score": 0.0,
+            "ordinal": 230
+        },
+        {
+            "chunk_id": "74b21260-ee67-4006-aef3-a9b07cf38e08",
+            "doc_id": "706eff4e-e9ba-4f4a-8fda-f1f358a8e3de",
+            "doc_title": "\u0628\u0627\u0646\u06a9 \u0633\u0648\u0627\u0644\u0627\u062a \u0627\u0641\u0631\u0627\u062f \u062f\u0631 \u0632\u0645\u06cc\u0646\u0647 \u06af\u0632\u0627\u0631\u0634 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a",
+            "heading_path": "Sheet: \u0633\u0648\u0627\u0644\u0627\u062a \u062d\u0642\u0648\u0642\u06cc",
+            "folder_hierarchy": [
+                "\u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u0646\u0634",
+                "\u0627\u0634\u062e\u0627\u0635 \u062d\u0642\u0648\u0642\u06cc",
+                "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a",
+                "\u0628\u0627\u0646\u06a9 \u0633\u0648\u0627\u0644\u0627\u062a \u0627\u0641\u0631\u0627\u062f \u062f\u0631 \u0632\u0645\u06cc\u0646\u0647 \u06af\u0632\u0627\u0631\u0634 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a"
+            ],
+            "content_preview": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0633\u0627\u0628\u0642\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0633\u0627\u0645\u0627\u0646\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0645\u0646 \u0627\u062b\u0631 \u0645\u06cc\u200c\u06af\u0630\u0627\u0631\u062f\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f. \u0633\u0627\u0628\u0642\u0647 \u062a\u0633\u0647\u06cc\u0644\u0627\u062a (\u0686\u0647 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0648 \u0686\u0647 \u062f\u0631 \u0646\u0642\u0634 \u0636\u0627\u0645\u0646)\u060c \u0686\u06a9\u200c\u0647\u0627\u06cc \u0628\u0631\u06af\u0634\u062a\u06cc\u060c \u0628\u062f\u0647\u06cc\u200c\u0647\u0627\u06cc \u0645\u0627\u0644\u06cc\u0627\u062a\u06cc\u060c \u0645\u062d\u06a9\u0648\u0645\u06cc\u062a \u0645\u0627\u0644\u06cc \u0648 \u0642\u0636\u0627\u06cc\u06cc \u0648 \u0635\u062f\u06a9 \u062f\u0631\u0622\u0645\u062f\u06cc \u062f\u0631 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0627\u0639\u062a\u0628\u0627\u0631\u06cc \u0627\u0641\u0631\u0627\u062f \u062a\u0627\u062b\u06cc\u0631\u06af\u0630\u0627\u0631 \u0627\u0633\u062a.\n\u062f\u0633\u062a\u0647\u200c\u0628\u0646\u062f\u06cc: \u0639\u0648\u0627\u0645\u0644 \u0645\u0648\u062b\u0631 \u0628\u0631 \u0627\u0645\u062a\u06cc\u0627\u0632",
+            "content": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0633\u0627\u0628\u0642\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0633\u0627\u0645\u0627\u0646\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0645\u0646 \u0627\u062b\u0631 \u0645\u06cc\u200c\u06af\u0630\u0627\u0631\u062f\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f. \u0633\u0627\u0628\u0642\u0647 \u062a\u0633\u0647\u06cc\u0644\u0627\u062a (\u0686\u0647 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0648 \u0686\u0647 \u062f\u0631 \u0646\u0642\u0634 \u0636\u0627\u0645\u0646)\u060c \u0686\u06a9\u200c\u0647\u0627\u06cc \u0628\u0631\u06af\u0634\u062a\u06cc\u060c \u0628\u062f\u0647\u06cc\u200c\u0647\u0627\u06cc \u0645\u0627\u0644\u06cc\u0627\u062a\u06cc\u060c \u0645\u062d\u06a9\u0648\u0645\u06cc\u062a \u0645\u0627\u0644\u06cc \u0648 \u0642\u0636\u0627\u06cc\u06cc \u0648 \u0635\u062f\u06a9 \u062f\u0631\u0622\u0645\u062f\u06cc \u062f\u0631 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0627\u0639\u062a\u0628\u0627\u0631\u06cc \u0627\u0641\u0631\u0627\u062f \u062a\u0627\u062b\u06cc\u0631\u06af\u0630\u0627\u0631 \u0627\u0633\u062a.\n\u062f\u0633\u062a\u0647\u200c\u0628\u0646\u062f\u06cc: \u0639\u0648\u0627\u0645\u0644 \u0645\u0648\u062b\u0631 \u0628\u0631 \u0627\u0645\u062a\u06cc\u0627\u0632",
+            "bm25_score": 76.9812,
+            "semantic_score": 0.0,
+            "dense_score": 0.0,
+            "hybrid_score": 0.0,
+            "rerank_score": 0.0,
+            "ordinal": 263
+        },
+        {
+            "chunk_id": "0e6263fd-640f-464e-a184-ac7a6da30f42",
+no kb data</pre>
+  </div>
+</div>
+
+<!-- Collapsible Logs Section -->
+<div class="section">
+  <div class="card">
+    <h2>📋 All Logs &amp; Artifacts (Expand/Collapse)</h2>
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">📄 host_metadata.txt <span class="arrow"></span></div>
+      <div class="collapsible-content" id="log-host_metadata_txt">
+        <pre>utc=2026-12-08T19:16:26Z
+hostname=ai-gpu1
+user=root
+uid=0
+Linux ai-gpu1 6.8.0-149-generic #149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:21:10 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+ 19:16:26 up 7 days, 11:14,  0 user,  load average: 1.21, 1.17, 1.16
+--- nvidia-smi ---
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 580.196
+nvidia-smi missing
+--- docker ps -a (all containers, up and down) ---
+NAMES                        STATUS                     IMAGE                                          PORTS
+dana-prod-orchestrator-1     Up 6 days (healthy)        rag-orchestrator:local                         0.0.0.0:8100-&gt;8100/tcp
+dana-prod-guardrails-1       Up 6 days (healthy)        rag-guardrails:local                           0.0.0.0:8200-&gt;8200/tcp
+dana-prod-kb-1               Up 6 days (healthy)        rag-kb:tantivy-e85e42371adc                    0.0.0.0:8000-&gt;8000/tcp
+dana-prod-webui-1            Up 6 days (healthy)        rag-webui:local                                0.0.0.0:13000-&gt;8080/tcp
+dana-webui-prod              Created                    rag-webui:dana                                 
+dana-prod-postgres-1         Up 7 days (healthy)        pgvector/pgvector:pg16                         0.0.0.0:15432-&gt;5432/tcp
+dana-prod-redis-1            Up 7 days (healthy)        redis:7-alpine                                 0.0.0.0:16379-&gt;6379/tcp
+dana-prod-tracing-1          Up 7 days (healthy)        32f32eb94ffc                                   0.0.0.0:13002-&gt;3000/tcp
+rag-embed-prod-8003          Up 7 days (healthy)        rag-embed:production                           0.0.0.0:8003-&gt;8001/tcp, [::]:8003-&gt;8001/tcp
+rag-embed-prod-8002          Up 7 days (healthy)        rag-embed:production                           0.0.0.0:8002-&gt;8001/tcp, [::]:8002-&gt;8001/tcp
+rag-embed-prod-8001          Up 7 days (healthy)        rag-embed:production                           0.0.0.0:8001-&gt;8001/tcp, [::]:8001-&gt;8001/tcp
+rag-embed-test-8001          Exited (137) 7 days ago    local-h200:5000/rag-embed:b1d48b6              
+dana-jenkins-prod            Up 7 days                  dana-jenkins:production                        127.0.0.1:50000-&gt;50000/tcp, 127.0.0.1:8085-&gt;8080/tcp
+dana-stage-webui-1           Up 7 days (healthy)        4e76b1243fab                                   127.0.0.1:13100-&gt;8080/tcp
+dana-stage-orchestrator-1    Up 7 days (healthy)        a865567e3a18                                   127.0.0.1:18100-&gt;8100/tcp
+dana-stage-guardrails-1      Up 7 days (healthy)        0f3a49c6bfe2                                   127.0.0.1:18200-&gt;8200/tcp
+dana-stage-kb-1              Up 7 days (healthy)        e3e94a77cac2                                   127.0.0.1:18000-&gt;8000/tcp
+dana-stage-litellm-1         Up 7 days (healthy)        ghcr.io/berriai/litellm:main-latest            127.0.0.1:14000-&gt;4000/tcp
+dana-stage-redis-1           Up 7 days (healthy)        redis:7-alpine                                 127.0.0.1:26379-&gt;6379/tcp
+dana-stage-postgres-1        Up 7 days (healthy)        pgvector/pgvector:pg16                         127.0.0.1:25432-&gt;5432/tcp
+dana-stage-tracing-1         Up 7 days (healthy)        129c506c7412                                   127.0.0.1:13001-&gt;3000/tcp
+pgvector-kb-prod             Up 7 days                  pgvector/pgvector:pg16                         127.0.0.1:5432-&gt;5432/tcp
+redis-kb-prod                Exited (0) 7 days ago      redis:7-alpine                                 
+rag-embed-prod-8003-old      Exited (137) 10 days ago   b8a783f99485                                   
+rag-embed-prod-8002-old      Exited (137) 10 days ago   b8a783f99485                                   
+rag-embed-prod-8001-backup   Exited (137) 10 days ago   b8a783f99485                                   
+rag-guardrails-test          Exited (0) 3 weeks ago     b085264f0ac7                                   
+rag-embed-test-8004          Exited (137) 3 weeks ago   b8a783f99485                                   
+rag-embed-test-8005          Exited (137) 3 weeks ago   b8a783f99485                                   
+rag-embed-test-8006          Exited (137) 3 weeks ago   b8a783f99485                                   
+rag-tracing-test             Exited (0) 3 weeks ago     edffec18b032                                   
+rag-manager-test             Exited (0) 3 weeks ago     f3811bed0f03                                   
+prometheus-test              Exited (0) 3 weeks ago     prom/prometheus:v2.52.0                        
+litellm-proxy                Exited (0) 3 weeks ago     ghcr.io/berriai/litellm:main-latest            
+otel-test                    Exited (0) 3 weeks ago     otel/opentelemetry-collector-contrib:0.105.0   
+jaeger-test                  Exited (0) 3 weeks ago     jaegertracing/all-in-one:latest                
+grafana-test                 Exited (0) 3 weeks ago     grafana/grafana:11.2.0                         
+node-exporter-test           Exited (143) 3 weeks ago   prom/node-exporter:v1.8.1                      
+milvus-test                  Exited (134) 3 weeks ago   milvusdb/milvus:latest                         
+--- df -h ---
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              101G  3.5M  101G   1% /run
+efivarfs                           256K   63K  189K  25% /sys/firmware/efi/efivars
+/dev/mapper/ubuntu--vg-ubuntu--lv   96G   39G   53G  43% /
+tmpfs                              504G  4.0K  504G   1% /dev/shm
+tmpfs                              5.0M     0  5.0M   0% /run/lock
+/dev/sda2                          2.0G  202M  1.6G  12% /boot
+/dev/sda1                          1.1G  6.2M  1.1G   1% /boot/efi
+/dev/sdb1                          6.0T  2.3T  3.4T  40% /splunk-data
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/f310a9ceb2b6d5a0cb0e411dfb3156223ce8111f8633ae0ca795aed4626091f6
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/865a09d526b1b2e6db828fef28b549d8f930f37cffea85f3e5f4b4408322de29
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/2f90e5eff1e2b3887838fd9d875068116110d68e188358e72479a2a6d0a99f01
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/d4c486684ce56f20b5e5934b2f8454b3076d19f236d97d8ced13275d75389397
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/a996437ff572357655a1e355bb46b6ecf89467dd136277a3e6f7e09dee60a399
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/44147e2be732d57e53abaa887192ca9dcae187399ce69518b84c8d375d9bcd0a
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/83c268ecbc989e704658c649f7d4660bb29b0760bf35fb2bbaa953e41498463d
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/43849738f3ae2ecc07f8a02f3ed90847c52c1eb559ff7d9c9c4b98b72ee47c1f
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/507d7b5e80dddfd5a76fee257873355e989381eadcb962659c57564c30f08cd8
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/19c642bd0344599417057ca47b4ed0d97b3eb13623bc93d8aca65b15df9ea6c5
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/a83a323a13167ab0a48001a455cba7754e498ec6301aca10461de12e3a83a8d0
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/a1defda1f8cd37cc69f58f88fb1b01cab7b3ec7073a2548c9f68ec6629b43203
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/7ac8e5347529de03da5cb73b4f5e27c21fee0e6dbade88aa299dab4f975e7797
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/4f67bacd532ef8dd3541c93079ae70a4a6849717deb5e6da08578f46ac2b1fc8
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/26eb88ea3371d7e7db699d8c023d0b480d0b26fab59fd77af7381a45a9b4b6a4
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/7bac6662243dc184a4c284289c29493d5ca8ecd8810c927f910d5e24bd53d136
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/buildkit/containerd-overlayfs/cachemounts/buildkit2457834286
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/626ef08ff08870bc3995a4978c1fcb083362fc81103561c77426b6a84df87133
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/654261b86c2823635336f2920b984429f5fd29826b358d7ac29bde19b8cd5bd1
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/eab2d3dd20e7bf0710ee774e0823c184419549755321be6dddff8d842ecf4e29
+overlay                            6.0T  2.3T  3.4T  40% /splunk-data/v1/docker-data/rootfs/overlayfs/d34e4e3bde08ce5da1bc8d40911b5da34610738fde64c679af557af5b5c4da43
+--- free -h ---
+               total        used        free      shared  buff/cache   available
+Mem:           1.0Ti        43Gi       747Gi       1.4Gi       224Gi       963Gi
+Swap:          8.0Gi          0B       8.0Gi
+--- git state ---
+git_umbrella=6334e4b
+git_ss=005dbda
+last_good=2578997c77df60f14efb81e6160b095c67afd1c4
+deployed=none
+--- release / deploy identity ---
+--- last reboots/shutdowns ---
+e.zare   pts/1        192.168.107.97   Tue Dec  8 08:22 - 10:51  (02:28)
+e.zare   pts/1        192.168.107.97   Tue Dec  8 07:48 - 08:18  (00:30)
+e.zare   pts/1        192.168.107.97   Sun Dec  6 07:24 - 09:49  (02:24)
+e.zare   pts/1        192.168.107.97   Sun Dec  6 04:38 - 05:11  (00:32)
+e.zare   pts/1        192.168.107.97   Sun Dec  6 03:58 - 04:04  (00:05)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 11:47 - 12:17  (00:30)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 11:35 - 11:43  (00:08)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 10:53 - 11:24  (00:30)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 10:44 - 10:49  (00:04)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 10:39 - 10:43  (00:04)
+software pts/1        192.168.107.97   Sat Dec  5 08:22 - 08:31  (00:09)
+software pts/1        192.168.107.97   Sat Dec  5 08:13 - 08:22  (00:09)
+software pts/1        192.168.107.97   Sat Dec  5 08:03 - 08:12  (00:09)
+software pts/1        192.168.107.97   Sat Dec  5 07:42 - 08:02  (00:20)
+software pts/1        192.168.107.97   Sat Dec  5 07:26 - 07:38  (00:11)
+software pts/1        192.168.107.97   Sat Dec  5 06:02 - 06:45  (00:43)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 13:47 - 14:08  (00:21)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 12:34 - 13:39  (01:05)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 11:43 - 12:31  (00:48)
+infra    pts/2        192.168.107.97   Wed Dec  2 07:58 - 08:29  (00:31)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:37 - 11:38  (04:01)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:32 - 07:37  (00:04)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:21 - 07:32  (00:11)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:09 - 07:11  (00:02)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:05 - 07:06  (00:00)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 06:56 - 07:02  (00:06)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 06:29 - 06:56  (00:27)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 06:25 - 06:29  (00:03)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 06:19 - 06:24  (00:05)
+infra    pts/0        192.168.107.97   Tue Dec  1 13:35 - 13:37  (00:01)
+last: write error
+last unavailable
+--- detected stack mode ---
+detected_mode=compose</pre>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">📄 command_shutdown_reboot_user.log <span class="arrow"></span></div>
+      <div class="collapsible-content" id="log-command_shutdown_reboot_user_log">
+        <pre>=== All commands run (from shell history) ===
+printf '\n=== MOUNTS ===\n'
+cat "$backup/mounts.txt"
+printf '\n=== SYSTEMD ===\n'
+for f in "$backup"/systemd/*.properties; do
+  echo "$(basename "$f" .properties)"
+  grep -E '^(LoadState|ActiveState|FragmentPath)=' "$f"
+done
+printf '\n=== COPIED FILE PATHS ===\n'
+(cd "$backup/host-files" &amp;&amp; find . -type f | sort)
+printf '\n=== MISSING REFERENCED FILES ===\n'
+if [[ -s "$backup/missing-files.txt" ]]; then
+  cat "$backup/missing-files.txt"
+else
+  echo none
+fi
+printf '\nBackup directory: %s\n' "$backup"
+BASH
+
+clear
+bash &lt;&lt;'BASH'
+set -eu
+umask 077
+backup=/splunk-data/production/dana-config-20261208T083101Z-KMslwH
+test -d "$backup/systemd"
+out=$(mktemp "$backup/gpu-inference-check.XXXXXX")
+
+{
+  echo '=== GPU / kernel ==='
+  printf 'Running kernel: '; uname -r
+  printf 'Loaded NVIDIA module: '
+  cat /sys/module/nvidia/version 2&gt;/dev/null || echo unavailable
+  printf 'NVIDIA module on disk for running kernel: '
+  modinfo -k "$(uname -r)" -F version nvidia 2&gt;/dev/null || echo unavailable
+  nvidia-smi -L 2&gt;&amp;1 || true
+  journalctl -k -b --no-pager -g 'NVRM: API mismatch' -n 3 || true
+
+  echo
+  echo '=== Inference startup ==='
+  for unit in dana-prod-inference.service dana-prod-trt.service; do
+    echo "$unit"
+    systemctl show "$unit" \
+      -p ActiveState -p SubState -p UnitFileState -p FragmentPath \
+      -p WorkingDirectory -p EnvironmentFiles
+  done
+
+  echo
+  echo '=== Inference listener ==='
+  ss -lntp 'sport = :8010'
+  for path in health v1/models; do
+    curl --noproxy '*' -sS -o /dev/null \
+      --connect-timeout 3 --max-time 10 \
+      -w "$path HTTP %{http_code} total=%{time_total}s\n" \
+      "http://172.30.110.1:8010/$path" || true
+  done
+} 2&gt;&amp;1 | tee "$out"
+BASH
+
+clear
+bash &lt;&lt;'BASH'
+set -euo pipefail
+umask 077
+
+old=/splunk-data/production/dana-config-20261208T083101Z-KMslwH
+new=/splunk-data/production/config_gpu_dana_backup
+trt=/splunk-data/v1/Work_RAG-Server-Setup
+
+[[ -d "$old" ]] || { echo "بک‌آپ قبلی پیدا نشد: $old"; exit 1; }
+[[ ! -e "$new" &amp;&amp; ! -L "$new" ]] || { echo "مقصد از قبل وجود دارد: $new"; exit 1; }
+
+gpu="$old/gpu"
+mkdir -p "$gpu/host-files"
+
+{
+  date -u
+  uname -r
+  printf 'Loaded NVIDIA module: '
+  cat /sys/module/nvidia/version
+  printf 'Installed NVIDIA module: '
+  modinfo -k "$(uname -r)" -F version nvidia
+  printf 'Kernel command line: '
+  cat /proc/cmdline
+  nvidia-smi -q 2&gt;&amp;1 || true
+} &gt; "$gpu/driver-state.txt"
+
+dpkg-query -W -f='${binary:Package}\t${Version}\t${db:Status-Status}\n' |
+  awk '$3=="installed" &amp;&amp; tolower($1) ~ /nvidia|cuda|tensorrt|nccl|cudnn/' \
+  &gt; "$gpu/packages.tsv"
+
+for unit in dana-prod-inference.service dana-prod-trt.service; do
+  systemctl cat "$unit" &gt; "$gpu/$unit.definition"
+  systemctl show "$unit" \
+    -p ExecStart -p Environment -p EnvironmentFiles -p WorkingDirectory \
+    -p User -p Group -p Restart -p After -p UnitFileState -p ActiveState \
+    &gt; "$gpu/$unit.settings"
+done
+
+pid=$(systemctl show dana-prod-inference.service -p MainPID --value)
+[[ "$pid" =~ ^[1-9][0-9]*$ &amp;&amp; -r "/proc/$pid/cmdline" ]]
+tr '\0' '\n' &lt; "/proc/$pid/cmdline" &gt; "$gpu/inference-live-args.txt"
+readlink -f "/proc/$pid/cwd" &gt; "$gpu/inference-live-workdir.txt"
+tr '\0' '\n' &lt; "/proc/$pid/environ" |
+  awk '/^(CUDA_VISIBLE_DEVICES|CUDA_DEVICE_ORDER|NVIDIA_VISIBLE_DEVICES|LD_LIBRARY_PATH|PATH|VIRTUAL_ENV)=/' \
+  &gt; "$gpu/inference-live-gpu-env.txt"
+
+# فایل‌های راه‌اندازی TRT که در فرمان اجرای همین سرور دیده شده‌اند
+for file in "$trt/scripts/serve_trtllm.sh" "$trt/scripts/trtllm_extra_options.yaml"; do
+  cp -L --parents -- "$file" "$gpu/host-files/"
+done
+
+# تنظیمات موجود Docker، NVIDIA Container Toolkit و ماژول‌های میزبان
+for path in /etc/docker/daemon.json /etc/nvidia-container-runtime \
+            /etc/cdi /run/cdi/nvidia.yaml /etc/modprobe.d /etc/modules-load.d; do
+  if [[ -e "$path" ]]; then
+    cp -a --parents -- "$path" "$gpu/host-files/"
+  fi
+done
+
+docker inspect dana-prod-kb-1 \
+  --format '{{json .HostConfig.DeviceRequests}}' &gt; "$gpu/kb-device-requests.json"
+docker info --format '{{json .Runtimes}}' &gt; "$gpu/docker-runtimes.json"
+
+(
+  cd "$old"
+  find . -type f ! -path './SHA256SUMS' -print0 |
+    sort -z | xargs -0 -r sha256sum &gt; SHA256SUMS
+  sha256sum --check --status SHA256SUMS
+)
+
+mv -Tn -- "$old" "$new"
+[[ ! -e "$old" &amp;&amp; -f "$new/SHA256SUMS" ]]
+printf 'Backup verified: %s\n' "$new"
+du -sh -- "$new"
+BASH
+
+زمثشق
+clear
+nvidia-smi 
+bash &lt;&lt;'BASH'
+set -euo pipefail
+umask 077
+
+backup=/splunk-data/production/config_gpu_dana_backup
+[[ -d "$backup/gpu" ]] || { echo "پوشه بک‌آپ GPU پیدا نشد: $backup/gpu"; exit 1; }
+
+kernel=$(uname -r)
+driver=$(modinfo -k "$kernel" -F version nvidia)
+pkg="libnvidia-compute-${driver%%.*}"
+arch=$(dpkg --print-architecture)
+nvml=$(dpkg-query -W -f='${Version}' "$pkg:$arch")
+nvml=${nvml#*:}
+
+[[ "$driver" == "580.196.07" &amp;&amp; "${nvml%%-*}" == "$driver" ]] || {
+  echo "نسخه‌ها نیاز به بررسی دارند: module=$driver package=$nvml"
+  exit 1
+}
+
+cat &gt; "$backup/gpu/deployment-target.txt" &lt;&lt;EOF
+NVIDIA_DRIVER_VERSION=$driver
+SOURCE_GPU_MODEL=NVIDIA H200 NVL
+SOURCE_ARCHITECTURE=$arch
+SOURCE_KERNEL=$kernel
+SOURCE_KB_GPU_DEVICE_ID=1
+VALIDATION_STATUS=pending_target_host_test
+
+Install the NVIDIA host driver for the target host's own kernel.
+Install and configure NVIDIA Container Toolkit for Docker.
+Check GPU numbering before applying the Compose device reservation.
+Acceptance: nvidia-smi succeeds, KB executes a CUDA operation,
+TRT generates a response, and the Dana chat API returns a real answer.
+EOF
+
+(
+  cd "$backup"
+  find . -type f ! -path './SHA256SUMS' -print0 |
+    sort -z | xargs -0 -r sha256sum &gt; SHA256SUMS
+  sha256sum --check --status SHA256SUMS
+)
+
+cat "$backup/gpu/deployment-target.txt"
+echo "Backup checksums verified."
+BASH
+
+cat /etc/os-release
+uname -rm
+lspci -nn | grep -Ei 'NVIDIA.*(VGA|3D controller)|(VGA|3D controller).*NVIDIA'
+clear
+bash &lt;&lt;'BASH'
+set -euo pipefail
+umask 077
+
+backup=/splunk-data/production/config_gpu_dana_backup
+[[ -d "$backup/gpu" ]] || { echo "Backup not found: $backup/gpu"; exit 1; }
+
+kernel=$(uname -r)
+target=$(modinfo -k "$kernel" -F version nvidia)
+loaded=$(cat /sys/module/nvidia/version)
+[[ "$target" == "580.196.07" ]] || {
+  echo "On-disk module changed: $target. Review before recording."
+  exit 1
+}
+
+nvml_link=$(ldconfig -p | awk '
+  $1 == "libnvidia-ml.so.1" &amp;&amp; /x86-64/ &amp;&amp; !found { print $NF; found=1 }
+')
+[[ -n "$nvml_link" &amp;&amp; -e "$nvml_link" ]] || {
+  echo "Could not locate the host x86-64 NVML library."
+  exit 1
+}
+nvml_file=$(readlink -f "$nvml_link")
+
+# Ubuntu may register the same file under /lib or /usr/lib.
+owner=$(dpkg-query -S "$nvml_file" 2&gt;/dev/null ||
+        dpkg-query -S "*/$(basename "$nvml_file")" 2&gt;/dev/null || true)
+
+cd "$backup"
+cat &gt; gpu/deployment-target.txt &lt;&lt;EOF
+NVIDIA_DRIVER_TARGET=$target
+TARGET_VALIDATION=pending
+SOURCE_HOST=$(hostname)
+SOURCE_OS=$(. /etc/os-release &amp;&amp; printf '%s' "$PRETTY_NAME")
+SOURCE_KERNEL=$kernel
+SOURCE_ARCH=$(uname -m)
+SOURCE_LOADED_NVIDIA_MODULE=$loaded
+SOURCE_ON_DISK_NVIDIA_MODULE=$target
+SOURCE_NVML_FILE=$nvml_file
+SOURCE_NVML_PACKAGE=${owner:-not identified by dpkg}
+SOURCE_KB_COMPOSE_GPU_ID=1
+
+DevOps: install the target driver for the destination kernel and configure
+NVIDIA Container Toolkit for Docker. Verify GPU numbering on that host.
+Acceptance: nvidia-smi works, KB runs a CUDA operation, and Dana returns
+a real answer to a chat request through the orchestrator.
+EOF
+
+manifest=$(mktemp "$backup/.SHA256SUMS.XXXXXX")
+trap 'rm -f -- "$manifest"' EXIT
+find . -type f ! -path './SHA256SUMS' ! -path "./${manifest##*/}" -print0 |
+  sort -z | xargs -0 -r sha256sum &gt; "$manifest"
+sha256sum --check --status "$manifest"
+mv -f -- "$manifest" SHA256SUMS
+
+cat gpu/deployment-target.txt
+echo "Backup checksums verified."
+BASH
+
+cd config_gpu_dana_backup/
+ls
+cd gpu/
+ls
+clear
+cd ..
+bash &lt;&lt;'BASH'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+out=$(mktemp -d "$base/dana-images-$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX")
+cd "$out"
+echo "Output: $out"
+df -h .
+
+services=(guardrails kb orchestrator postgres redis tracing)
+tags=()
+printf 'service\tcontainer\tsource_image\timage_id\tdelivery_tag\n' &gt; images.tsv
+
+for svc in "${services[@]}"; do
+  mapfile -t ids &lt; &lt;(docker ps -q \
+    --filter 'label=com.docker.compose.project=dana-prod' \
+    --filter "label=com.docker.compose.service=$svc")
+
+  if [[ ${#ids[@]} -ne 1 ]]; then
+    echo "Expected 1 running container for $svc, found ${#ids[@]}."
+    exit 1
+  fi
+
+  row=$(docker inspect --format '{{.Name}} {{.Config.Image}} {{.Image}}' "${ids[0]}")
+  read -r container source id &lt;&lt;&lt; "$row"
+  hex=${id#sha256:}
+  tag="dana-backend/$svc:${hex:0:16}"
+
+  existing=$(docker image inspect --format '{{.Id}}' "$tag" 2&gt;/dev/null || true)
+  if [[ -n "$existing" &amp;&amp; "$existing" != "$id" ]]; then
+    echo "Delivery tag already points to another image: $tag"
+    exit 1
+  fi
+  docker image tag "$id" "$tag"
+  tags+=("$tag")
+  printf '%s\t%s\t%s\t%s\t%s\n' "$svc" "${container#/}" "$source" "$id" "$tag" &gt;&gt; images.tsv
+done
+
+cat images.tsv
+echo "Saving 6 images..."
+partial=backend-images.tar.gz.partial
+trap 'rm -f -- "$partial"' EXIT
+
+if command -v pv &gt;/dev/null; then
+  docker image save "${tags[@]}" | pv -brt | gzip -1 &gt; "$partial"
+else
+  docker image save "${tags[@]}" | gzip -1 &gt; "$partial"
+fi
+
+echo "Verifying archived tags and image IDs..."
+python3 - "$partial" &lt;&lt;'PY'
+import csv, hashlib, json, sys, tarfile
+
+with open("images.tsv") as f:
+    expected = {r["delivery_tag"]: r["image_id"] for r in csv.DictReader(f, delimiter="\t")}
+
+# Read the compressed archive sequentially without extracting image layers to disk.
+needed = {v.split(":", 1)[1] for v in expected.values()}
+configs = {}
+manifest = None
+with tarfile.open(sys.argv[1], "r|gz") as archive:
+    for member in archive:
+        if not member.isfile():
+            continue
+        path = member.name.removeprefix("./")
+        if path == "manifest.json":
+            manifest = json.load(archive.extractfile(member))
+        elif path.rsplit("/", 1)[-1].removesuffix(".json") in needed:
+            configs[path] = "sha256:" + hashlib.sha256(archive.extractfile(member).read()).hexdigest()
+
+if manifest is None:
+    sys.exit("Missing manifest.json")
+actual = {
+    tag: configs.get(entry["Config"].removeprefix("./"))
+    for entry in manifest
+    for tag in entry.get("RepoTags") or []
+}
+for tag, image_id in expected.items():
+    if actual.get(tag) != image_id:
+        sys.exit(f"Archive verification failed: {tag}")
+    print("OK", tag)
+PY
+
+gzip -t "$partial"
+mv -- "$partial" backend-images.tar.gz
+sha256sum backend-images.tar.gz images.tsv &gt; SHA256SUMS
+printf '\nSaved: %s\n' "$out"
+du -h backend-images.tar.gz
+cat SHA256SUMS
+BASH
+
+clear
+bash &lt;&lt;'BASH'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+old="$base/dana-images-20261208T085609Z-yRRwFn"
+out="$base/dana_images_1.0.0_prod"
+version=1.0.0_prod
+services=(guardrails kb orchestrator postgres redis tracing)
+
+if [[ -e "$out" ]]; then
+  echo "مسیر مقصد از قبل وجود دارد؛ برای جلوگیری از بازنویسی متوقف شد: $out"
+  exit 1
+fi
+
+work=$(mktemp -d "$base/.dana_images_build.XXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+cd "$work"
+tags=()
+printf 'service\timage\timage_id\n' &gt; images.tsv
+
+for svc in "${services[@]}"; do
+  mapfile -t ids &lt; &lt;(docker ps -q \
+    --filter 'label=com.docker.compose.project=dana-prod' \
+    --filter "label=com.docker.compose.service=$svc")
+
+  if [[ ${#ids[@]} -ne 1 ]]; then
+    echo "برای سرویس $svc دقیقاً یک کانتینر فعال انتظار می‌رفت؛ تعداد: ${#ids[@]}"
+    exit 1
+  fi
+
+  id=$(docker inspect --format '{{.Image}}' "${ids[0]}")
+  tag="${svc}_dana:${version}"
+  existing=$(docker image inspect --format '{{.Id}}' "$tag" 2&gt;/dev/null || true)
+  if [[ -n "$existing" &amp;&amp; "$existing" != "$id" ]]; then
+    echo "تگ $tag از قبل روی image دیگری است؛ بازنویسی نشد."
+    exit 1
+  fi
+
+  docker image tag "$id" "$tag"
+  printf '%s\t%s\t%s\n' "$svc" "$tag" "$id" &gt;&gt; images.tsv
+  tags+=("$tag")
+done
+
+cat images.tsv
+echo "Exporting six backend images..."
+# ابتدا tar می‌سازیم تا بررسی محتوای آن به بازکردن چندبارهٔ gzip نیاز نداشته باشد.
+if command -v pv &gt;/dev/null; then
+  docker image save "${tags[@]}" | pv -brt &gt; dana_images.tar
+else
+  docker image save -o dana_images.tar "${tags[@]}"
+fi
+
+python3 - &lt;&lt;'PY'
+import csv
+import hashlib
+import json
+import tarfile
+
+with open("images.tsv") as f:
+    expected = {r["image"]: r["image_id"] for r in csv.DictReader(f, delimiter="\t")}
+
+def clean(path):
+    return path.removeprefix("./")
+
+with tarfile.open("dana_images.tar", "r:") as archive:
+    members = {clean(m.name): m for m in archive.getmembers()}
+    manifest = json.load(archive.extractfile(members["manifest.json"]))
+    found = {}
+    for entry in manifest:
+        config = members[clean(entry["Config"])]
+        with archive.extractfile(config) as stream:
+            image_id = "sha256:" + hashlib.sha256(stream.read()).hexdigest()
+        for tag in entry.get("RepoTags") or []:
+            tag = tag.removeprefix("docker.io/library/")
+            found[tag] = image_id
+
+    for tag, wanted in expected.items():
+        actual = found.get(tag)
+        if actual != wanted:
+            raise SystemExit(f"FAILED {tag}: expected={wanted}, archived={actual}, tags={list(found)}")
+        print(f"OK {tag} {wanted[:19]}")
+PY
+
+echo "Compressing dana_images.tar.gz ..."
+if command -v pv &gt;/dev/null; then
+  pv dana_images.tar | gzip -1 &gt; dana_images.tar.gz
+else
+  gzip -1 -c dana_images.tar &gt; dana_images.tar.gz
+fi
+
+gzip -t dana_images.tar.gz
+rm -- dana_images.tar
+sha256sum dana_images.tar.gz images.tsv &gt; SHA256SUMS
+sha256sum -c SHA256SUMS
+
+cd "$base"
+mv -Tn -- "$work" "$out"
+[[ ! -e "$work" ]] || { echo "انتقال به مقصد انجام نشد."; exit 1; }
+trap - EXIT
+
+# فقط خروجی‌های شناخته‌شدهٔ همان اجرای ناموفق قبلی
+if [[ -d "$old" &amp;&amp; ! -L "$old" ]]; then
+  rm -f -- "$old/backend-images.tar.gz.partial" "$old/backend-images.tar.gz" \
+           "$old/images.tsv" "$old/SHA256SUMS"
+  rmdir -- "$old" 2&gt;/dev/null || echo "پوشهٔ قبلی فایل دیگری دارد و حفظ شد: $old"
+fi
+
+printf '\nSaved: %s/dana_images.tar.gz\n' "$out"
+du -h "$out/dana_images.tar.gz"
+BASH
+
+clear
+bash &lt;&lt;'BASH'
+set -euo pipefail
+umask 077
+out=/splunk-data/production/dana_images_1.0.0_prod
+mkdir -p "$out"
+cd "$out"
+[[ ! -e dana_images.tar.gz ]] || { echo "Archive already exists; run step 2."; exit 0; }
+
+services=(guardrails kb orchestrator postgres redis tracing)
+tags=()
+printf 'service\timage\timage_id\n' &gt; images.tsv
+for svc in "${services[@]}"; do
+  container="dana-prod-${svc}-1"
+  tag="${svc}_dana:1.0.0_prod"
+  id=$(docker inspect --type container --format '{{.Image}}' "$container")
+  tag_id=$(docker image inspect --format '{{.Id}}' "$tag")
+  [[ "$tag_id" == "$id" ]] || {
+    echo "STOP: $tag points to $tag_id but $container uses $id"
+    exit 1
+  }
+  printf '%s\t%s\t%s\n' "$svc" "$tag" "$id" &gt;&gt; images.tsv
+  tags+=("$tag")
+done
+
+echo "Saving ${#tags[@]} images..."
+if command -v pv &gt;/dev/null; then
+  docker image save "${tags[@]}" | pv -brt | gzip -1 &gt; dana_images.tar.gz.partial
+else
+  docker image save "${tags[@]}" | gzip -1 &gt; dana_images.tar.gz.partial
+fi
+mv -- dana_images.tar.gz.partial dana_images.tar.gz
+sha256sum dana_images.tar.gz images.tsv &gt; SHA256SUMS
+du -h dana_images.tar.gz
+echo "Saved in $out"
+BASH
+
+cd /splunk-data/production/dana_images_1.0.0_prod &amp;&amp; python3 - &lt;&lt;'PY'
+import csv
+import hashlib
+import json
+import tarfile
+
+with open("images.tsv") as f:
+    expected = {r["image"]: r["image_id"] for r in csv.DictReader(f, delimiter="\t")}
+
+def short_tag(tag):
+    return tag.removeprefix("docker.io/library/")
+
+docs = {}
+legacy = []
+index = {}
+with tarfile.open("dana_images.tar.gz", "r|gz") as tar:
+    for m in tar:
+        name = m.name.removeprefix("./")
+        if not m.isfile():
+            continue
+        if name in ("manifest.json", "index.json"):
+            obj = json.load(tar.extractfile(m))
+            if name == "manifest.json":
+                legacy = obj
+            else:
+                index = obj
+        elif m.size &lt;= 16 * 1024 * 1024:
+            raw = tar.extractfile(m).read()
+            if not raw.lstrip().startswith(b"{"):
+                continue
+            try:
+                obj = json.loads(raw)
+            except (ValueError, UnicodeDecodeError):
+                continue
+            digest = "sha256:" + hashlib.sha256(raw).hexdigest()
+            docs[name] = (digest, obj)
+
+def chain(digest, seen):
+    if digest in seen:
+        return set()
+    seen.add(digest)
+    entry = docs.get("blobs/" + digest.replace(":", "/", 1))
+    if not entry or entry[0] != digest:
+        return set()
+    obj = entry[1]
+    result = {digest}
+    children = list(obj.get("manifests", []))
+    if "config" in obj and isinstance(obj["config"], dict):
+        children.append(obj["config"])
+    for child in children:
+        result.update(chain(child["digest"], seen))
+    return result
+
+failed = False
+for tag, wanted in expected.items():
+    candidates = set()
+    for entry in legacy:
+        if tag in [short_tag(t) for t in entry.get("RepoTags") or []]:
+            config = docs.get(entry["Config"].removeprefix("./"))
+            if config:
+                candidates.add(config[0])
+    for desc in index.get("manifests", []):
+        ann = desc.get("annotations", {})
+        names = [ann.get(k, "") for k in (
+            "org.opencontainers.image.ref.name", "io.containerd.image.name"
+        )]
+        if tag in [short_tag(n) for n in names]:
+            candidates.update(chain(desc["digest"], set()))
+    ok = wanted in candidates
+    print(("OK   " if ok else "CHECK"), tag, wanted, flush=True)
+    if not ok:
+        print("  archive digests:", sorted(candidates))
+        failed = True
+
+if failed:
+    raise SystemExit("Archive retained. Identity verification is incomplete.")
+print("All six image identities verified.")
+PY
+
+clear
+cd /splunk-data/production/dana_images_1.0.0_prod &amp;&amp; sha256sum -c SHA256SUMS &amp;&amp;
+python3 - &lt;&lt;'PY'
+import csv
+import hashlib
+import json
+import tarfile
+
+with open("images.tsv") as f:
+    rows = list(csv.DictReader(f, delimiter="\t"))
+
+services = {"guardrails", "kb", "orchestrator", "postgres", "redis", "tracing"}
+if len(rows) != 6 or {r["service"] for r in rows} != services:
+    raise SystemExit("CHECK: expected exactly the six backend services in images.tsv")
+
+# فقط اسناد کوچک JSON در حافظه می‌مانند. لایه‌های image استخراج نمی‌شوند.
+by_path = {}
+by_digest = {}
+index = {}
+manifest = []
+with tarfile.open("dana_images.tar.gz", "r|gz") as archive:
+    for member in archive:
+        if not member.isfile():
+            continue
+        path = member.name.removeprefix("./")
+        if path in ("index.json", "manifest.json"):
+            data = json.load(archive.extractfile(member))
+            if path == "index.json":
+                index = data
+            else:
+                manifest = data
+            continue
+        if member.size &gt; 16 * 1024 * 1024:
+            continue
+        raw = archive.extractfile(member).read()
+        if not raw.lstrip().startswith(b"{"):
+            continue
+        try:
+            doc = json.loads(raw)
+        except (ValueError, UnicodeDecodeError):
+            continue
+        digest = "sha256:" + hashlib.sha256(raw).hexdigest()
+        by_path[path] = digest
+        by_digest[digest] = doc
+
+def walk(digest, seen):
+    if digest in seen or digest not in by_digest:
+        return
+    seen.add(digest)
+    doc = by_digest[digest]
+    if doc.get("schemaVersion") != 2:
+        return
+    if isinstance(doc.get("manifests"), list):
+        children = doc["manifests"]
+    elif isinstance(doc.get("layers"), list):
+        children = [doc.get("config")]
+    else:
+        return
+    for child in children:
+        if isinstance(child, dict) and isinstance(child.get("digest"), str):
+            walk(child["digest"], seen)
+
+def normalize(tag):
+    return tag.removeprefix("docker.io/library/")
+
+failed = False
+for row in rows:
+    tag = row["image"]
+    wanted = row["image_id"]
+    if tag != f'{row["service"]}_dana:1.0.0_prod':
+        raise SystemExit(f"CHECK: unexpected delivery tag {tag}")
+
+    seen = set()
+    for entry in manifest:
+        if tag in {normalize(t) for t in entry.get("RepoTags") or []}:
+            digest = by_path.get(entry["Config"].removeprefix("./"))
+            if digest:
+                seen.add(digest)
+
+    for desc in index.get("manifests", []):
+        annotations = desc.get("annotations", {})
+        names = [annotations.get(key, "") for key in
+                 ("org.opencontainers.image.ref.name", "io.containerd.image.name")]
+        if tag in {normalize(name) for name in names}:
+            walk(desc["digest"], seen)
+
+    if wanted in seen:
+        print("OK", tag, flush=True)
+    else:
+        failed = True
+        print("CHECK", tag, "\n  expected:", wanted,
+              "\n  archive:", sorted(seen), flush=True)
+
+if failed:
+    raise SystemExit("Identity check incomplete. Keep the existing archive.")
+print("All six image identities verified.")
+PY
+
+cd ..
+clear
+docker exec -i dana-prod-postgres-1 sh -eu &lt;&lt;'SH'
+export PGUSER="${POSTGRES_USER:-postgres}"
+export PGCONNECT_TIMEOUT=5
+
+echo '=== Databases and sizes ==='
+psql -X -v ON_ERROR_STOP=1 -d postgres -c "
+  SELECT datname AS database,
+         pg_size_pretty(pg_database_size(datname)) AS size
+  FROM pg_database
+  WHERE datallowconn AND NOT datistemplate
+  ORDER BY pg_database_size(datname) DESC;"
+
+databases=$(psql -XAt -v ON_ERROR_STOP=1 -d postgres -c "
+  SELECT datname FROM pg_database
+  WHERE datallowconn AND NOT datistemplate ORDER BY datname;")
+
+printf '%s\n' "$databases" | while IFS= read -r db; do
+  printf '\n=== %s: extensions and largest application tables ===\n' "$db"
+  psql -X -v ON_ERROR_STOP=1 -d "$db" -c "
+    SELECT extname, extversion FROM pg_extension ORDER BY extname;"
+  psql -X -v ON_ERROR_STOP=1 -d "$db" -c "
+    SELECT schemaname, relname AS table_name,
+           n_live_tup AS estimated_rows,
+           pg_size_pretty(pg_total_relation_size(relid)) AS total_size
+    FROM pg_stat_user_tables
+    ORDER BY pg_total_relation_size(relid) DESC
+    LIMIT 15;"
+done
+SH
+
+clear
+bash &lt;&lt;'DANA_BACKUP'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+repo="$base/Work_Credit-RAG_Phase1"
+envsrc="$repo/deploy/compose/.env.prod"
+envbackup="$base/config_gpu_dana_backup/host-files$envsrc"
+out="$base/dana_database_1.0.0_prod"
+src=dana-prod-postgres-1
+image=postgres_dana:1.0.0_prod
+
+[[ -s "$envsrc" ]] || { echo "Missing or empty: $envsrc"; exit 1; }
+[[ ! -e "$out" ]] || { echo "Output already exists: $out"; exit 1; }
+
+source_id=$(docker inspect --type container -f '{{.Image}}' "$src")
+delivery_id=$(docker image inspect -f '{{.Id}}' "$image")
+[[ "$source_id" == "$delivery_id" ]] || {
+  echo "Source PostgreSQL image differs from delivery image."
+  exit 1
+}
+
+work=$(mktemp -d "$base/.dana-db-build.XXXXXX")
+test_id=
+cleanup() {
+  if [[ -n "$test_id" ]]; then
+    docker rm -fv "$test_id" &gt;/dev/null || true
+  fi
+}
+trap cleanup EXIT
+
+echo "Working directory: $work"
+cd "$work"
+mkdir -p database config
+install -m 600 "$envsrc" config/.env.prod
+
+if [[ -f "$envbackup" ]] &amp;&amp; cmp -s config/.env.prod "$envbackup"; then
+  echo "Production env: matches config backup"
+else
+  echo "Production env: current repository copy included; backup differs or is unavailable"
+fi
+
+echo "Dumping kb_manager..."
+docker exec "$src" sh -ec '
+  exec pg_dump -U "${POSTGRES_USER:-postgres}" -d kb_manager --format=custom
+' &gt; database/kb_manager.dump
+[[ -s database/kb_manager.dump ]]
+
+echo "Starting isolated restore test..."
+test_id=$(docker run -d --network none \
+  -e POSTGRES_HOST_AUTH_METHOD=trust \
+  "$image")
+
+ready=0
+for i in $(seq 1 60); do
+  if docker exec "$test_id" pg_isready -h 127.0.0.1 -U postgres &gt;/dev/null 2&gt;&amp;1; then
+    ready=1
+    break
+  fi
+  sleep 1
+done
+[[ "$ready" == 1 ]] || { echo "Temporary PostgreSQL did not become ready."; exit 1; }
+
+docker exec "$test_id" createdb -U postgres -T template0 kb_manager
+docker exec -i "$test_id" pg_restore -U postgres -d kb_manager \
+  --single-transaction --exit-on-error --no-owner --no-acl \
+  &lt; database/kb_manager.dump
+
+sql="
+  SELECT 'documents', count(*) FROM public.documents
+  UNION ALL SELECT 'chunks', count(*) FROM public.chunks
+  UNION ALL SELECT 'entity_lists', count(*) FROM public.entity_lists
+  ORDER BY 1;"
+
+docker exec "$src" sh -ec '
+  exec psql -XAt -F "|" -v ON_ERROR_STOP=1 \
+    -U "${POSTGRES_USER:-postgres}" -d kb_manager -c "$1"
+' sh "$sql" &gt; database/source-counts.txt
+
+docker exec "$test_id" psql -XAt -F '|' -v ON_ERROR_STOP=1 \
+  -U postgres -d kb_manager -c "$sql" &gt; database/restored-counts.txt
+
+echo "Restored row counts:"
+cat database/restored-counts.txt
+if ! diff -u database/source-counts.txt database/restored-counts.txt; then
+  echo "Counts differ. Source may have changed during export. Files retained in $work"
+  exit 1
+fi
+
+docker exec "$test_id" psql -XAt -F '|' -v ON_ERROR_STOP=1 \
+  -U postgres -d kb_manager \
+  -c 'SELECT extname, extversion FROM pg_extension ORDER BY 1' \
+  &gt; database/restored-extensions.txt
+
+cat &gt; README-DevOps-fa.md &lt;&lt;'DANA_DOC'
+# بازیابی دیتابیس Dana 1.0.0
+
+این بسته شامل dump کامل kb_manager، فایل production مبدأ در config/.env.prod،
+تعداد ردیف‌های بررسی‌شده و نسخه افزونه‌های دیتابیس است.
+
+۱. از داخل پوشه بسته، صحت فایل‌ها را بررسی کنید:
+
+    sha256sum -c SHA256SUMS
+
+۲. آرشیو جداگانه imageها را از محل آن بارگذاری کنید:
+
+    docker load -i dana_images.tar.gz
+
+۳. فایل config/.env.prod را با دسترسی 600 در محل فایل محیطی Compose مقصد قرار دهید.
+آدرس inference، شماره GPU و مسیرهای میزبان را با مقصد تطبیق دهید.
+
+۴. سرویس postgres را با image زیر بالا بیاورید:
+
+    postgres_dana:1.0.0_prod
+
+۵. بازیابی باید روی یک دیتابیس خالی، پیش از شروع KB، انجام شود.
+اگر init_db.sql قبلاً جدول‌ها را ساخته، یک دیتابیس خالی با نام جدید بسازید
+و KB را پس از بازیابی به همان نام متصل کنید. برای نمونه، برای ساخت دیتابیس جدید:
+
+    docker exec dana-prod-postgres-1 sh -ec 'exec createdb -U "${POSTGRES_USER:-postgres}" -T template0 kb_manager_restore'
+
+۶. از داخل پوشه بسته، نام دیتابیس خالی را انتخاب کرده و dump را بازیابی کنید:
+
+    PG_CONTAINER=dana-prod-postgres-1
+    DB_TARGET=kb_manager_restore
+    docker exec -i "$PG_CONTAINER" sh -ec 'exec pg_restore -U "${POSTGRES_USER:-postgres}" -d "$1" --single-transaction --exit-on-error --no-owner --no-acl' sh "$DB_TARGET" &lt; database/kb_manager.dump
+
+اگر دیتابیس خالی مقصد از ابتدا kb_manager نام دارد، DB_TARGET را برابر kb_manager قرار دهید.
+
+۷. برای اتصال KB در شبکه Compose، میزبان postgres، پورت داخلی 5432
+و نام دیتابیس بازیابی‌شده را تنظیم کنید. کاربر و رمز باید با PostgreSQL مقصد هماهنگ باشند.
+اشیا به کاربر بازیابی تعلق می‌گیرند. اگر KB کاربر جداگانه دارد، دسترسی‌های آن را تنظیم کنید.
+
+۸. تعداد اسناد، chunkها و entity listها را با database/restored-counts.txt مقایسه کنید.
+پس از شروع KB، یک جست‌وجوی واقعی اجرا کنید.
+DANA_DOC
+
+sha256sum config/.env.prod database/* README-DevOps-fa.md &gt; SHA256SUMS
+sha256sum -c SHA256SUMS
+
+cd "$base"
+mv -Tn -- "$work" "$out"
+[[ ! -e "$work" ]] || { echo "Destination changed; files retained in $work"; exit 1; }
+
+printf '\nDatabase package: %s\n' "$out"
+du -h "$out/database/kb_manager.dump"
+DANA_BACKUP
+
+clear
+python3 - &lt;&lt;'PY'
+import json
+import subprocess
+from urllib.parse import urlsplit
+
+services = ("guardrails", "kb", "orchestrator", "postgres", "redis", "tracing")
+containers = [f"dana-prod-{service}-1" for service in services]
+items = json.loads(subprocess.check_output(["docker", "inspect", *containers]))
+
+url_keys = (
+    "KB_BASE_URL", "GUARDRAILS_BASE_URL", "UPSTREAM_LLM_BASE_URL", "LLM_BASE_URL",
+)
+model_keys = (
+    "KB_EMBED_MODEL", "KB_RERANKER_MODEL", "KB_EMBED_DEVICE", "KB_RERANKER_DEVICE",
+    "HF_HOME", "HF_HUB_CACHE", "HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE",
+)
+
+for item in items:
+    cfg = item["Config"]
+    labels = cfg.get("Labels") or {}
+    env = dict(s.split("=", 1) for s in cfg.get("Env", []) if "=" in s)
+
+    print("\n===", labels.get("com.docker.compose.service"), "===")
+    print("compose:", labels.get("com.docker.compose.project.config_files", "(unknown)"))
+    print("networks:", ", ".join(item["NetworkSettings"]["Networks"]))
+    for mount in item["Mounts"]:
+        mode = "rw" if mount["RW"] else "ro"
+        print(f"mount: {mount['Type']} {mount['Source']} -&gt; {mount['Destination']} ({mode})")
+
+    for key in url_keys:
+        if env.get(key):
+            url = urlsplit(env[key])
+            if url.hostname:
+                port = f":{url.port}" if url.port else ""
+                print(f"{key} host: {url.hostname}{port}")
+
+    if labels.get("com.docker.compose.service") == "guardrails" and not env.get("KB_BASE_URL"):
+        print("KB_BASE_URL: unset")
+
+    if labels.get("com.docker.compose.service") == "kb":
+        for key in model_keys:
+            print(f"{key}: {env.get(key, '(unset)')}")
+        print("GPU:", item["HostConfig"].get("DeviceRequests"))
+PY
+
+clear
+bash &lt;&lt;'DANA'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+src="$base/Work_Credit-RAG_Phase1/deploy/compose"
+db="$base/dana_database_1.0.0_prod"
+imgs="$base/dana_images_1.0.0_prod"
+work=$(mktemp -d "$base/dana-deploy-prep-1.0.0-XXXXXX")
+echo "Preparation directory: $work"
+
+mkdir -p "$work/config" "$work/overrides"
+install -m 600 "$db/config/.env.prod" "$work/config/.env.prod"
+install -m 644 "$src/overrides/rewrite.py" "$work/overrides/rewrite.py"
+install -m 644 "$imgs/images.tsv" "$work/images.tsv"
+
+# مطمئن شویم فایل تحویل همان فایلی است که کانتینر فعال می‌خواند.
+docker exec dana-prod-orchestrator-1 \
+  cat /app/src/work_rag_orchestrator/rewrite.py |
+  cmp - "$work/overrides/rewrite.py"
+echo 'rewrite.py: matches running container'
+
+if cmp -s "$src/.env.prod" "$work/config/.env.prod"; then
+  echo '.env.prod: matches verified database package'
+else
+  echo 'STOP: production .env.prod changed since database packaging'
+  exit 1
+fi
+
+cd "$src"
+docker compose -p dana-prod --env-file "$work/config/.env.prod" \
+  -f compose.base.yml -f compose.gpu.yml config --format json \
+  &gt; "$work/compose-source-resolved.private.json"
+
+python3 - "$work" &lt;&lt;'PY'
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+work = Path(sys.argv[1])
+cfg = json.loads((work / "compose-source-resolved.private.json").read_text())
+services = ("guardrails", "kb", "orchestrator", "postgres", "redis", "tracing")
+containers = json.loads(subprocess.check_output(
+    ["docker", "inspect", *[f"dana-prod-{s}-1" for s in services]]
+))
+
+def env_map(entries):
+    return dict(x.split("=", 1) for x in entries if "=" in x)
+
+def runtime_mount(m):
+    source = m.get("Name") if m["Type"] == "volume" else m["Source"]
+    return (m["Type"], source, m["Destination"], not m["RW"])
+
+def compose_mount(m):
+    source = m.get("source")
+    if m["type"] == "volume":
+        source = cfg.get("volumes", {}).get(source, {}).get("name", source)
+    return (m["type"], source, m["target"], bool(m.get("read_only", False)))
+
+for service, container in zip(services, containers):
+    spec = cfg["services"][service]
+    live = env_map(container["Config"]["Env"])
+    desired = spec.get("environment") or {}
+    changed = sorted(k for k, v in desired.items() if live.get(k) != v)
+    image_env = env_map(json.loads(subprocess.check_output(
+        ["docker", "image", "inspect", container["Image"]]
+    ))[0]["Config"].get("Env") or [])
+    live_only = sorted(k for k in live.keys() - desired.keys()
+                       if live[k] != image_env.get(k))
+    mounts_match = {runtime_mount(m) for m in container["Mounts"]} == {
+        compose_mount(m) for m in spec.get("volumes", [])
+    }
+    print(f"\n[{service}]")
+    print("image reference matches:", spec.get("image") == container["Config"]["Image"])
+    print("mounts match:", mounts_match)
+    print("changed environment keys:", ", ".join(changed) or "none")
+    print("runtime-only environment overrides:", ", ".join(live_only) or "none")
+
+    if service == "kb":
+        models = []
+        for key in ("KB_EMBED_MODEL", "KB_RERANKER_MODEL"):
+            path = Path(live[key])
+            if path.parent.name != "snapshots":
+                raise SystemExit(f"Unexpected snapshot path for {key}")
+            repo = path.parent.parent.name
+            if not repo.startswith("models--"):
+                raise SystemExit(f"Unexpected cache layout for {key}")
+            models.append({
+                "setting": key,
+                "repository": repo.removeprefix("models--").replace("--", "/"),
+                "revision": path.name,
+                "container_path": str(path),
+            })
+        (work / "kb-models.json").write_text(json.dumps(models, indent=2) + "\n")
+        print("model revisions:", ", ".join(m["revision"] for m in models))
+PY
+
+printf '\nPreparation directory: %s\n' "$work"
+DANA
+
+clear
+ls 
+ls -lah
+bash &lt;&lt;'DANA_COMPOSE'
+set -euo pipefail
+umask 077
+
+prep=/splunk-data/production/dana-deploy-prep-1.0.0-V7vGGT
+src=/splunk-data/production/Work_Credit-RAG_Phase1/deploy/compose
+cd "$prep"
+
+test -s config/.env.prod
+test -s images.tsv
+test -s kb-models.json
+test -s overrides/rewrite.py
+
+delivery="$prep/backend-deploy"
+[[ ! -e "$delivery" ]] || { echo "Destination already exists: $delivery"; exit 1; }
+work=$(mktemp -d "$prep/.compose-build.XXXXXX")
+echo "Working directory: $work"
+
+mkdir -p "$work/config" "$work/overrides" "$work/models"
+install -m 600 config/.env.prod "$work/config/.env.prod"
+install -m 644 overrides/rewrite.py "$work/overrides/rewrite.py"
+install -m 644 kb-models.json "$work/kb-models.json"
+
+# متغیرهای Compose در فایل تحویل به شکل متغیر باقی می‌مانند.
+docker compose -p dana-prod --env-file "$prep/config/.env.prod" \
+  -f "$src/compose.base.yml" -f "$src/compose.gpu.yml" \
+  config --no-interpolate --format json &gt; "$work/source.private.json"
+
+python3 - "$work" "$prep/images.tsv" &lt;&lt;'PY'
+import csv
+import json
+import sys
+from pathlib import Path
+
+work = Path(sys.argv[1])
+source = json.loads((work / "source.private.json").read_text())
+with open(sys.argv[2]) as f:
+    tags = {r["service"]: r["image"] for r in csv.DictReader(f, delimiter="\t")}
+
+services = {k: source["services"][k] for k in tags}
+models = json.loads((work / "kb-models.json").read_text())
+model_targets = {
+    str(Path(m["container_path"]).parent.parent): Path(m["container_path"]).parent.parent.name
+    for m in models
+}
+seen_models = set()
+used_volumes = set()
+used_networks = set()
+bypass = "localhost,127.0.0.1,kb,guardrails,orchestrator,postgres,redis,tracing,${DANA_INFERENCE_HOST:?set DANA_INFERENCE_HOST}"
+upstream = "${DANA_INFERENCE_BASE_URL:?set DANA_INFERENCE_BASE_URL}"
+
+for name, service in services.items():
+    service["image"] = tags[name]
+    service.pop("build", None)
+    service.pop("container_name", None)
+    service["pull_policy"] = "never"
+
+    deps = set(service.get("depends_on", {})) - services.keys()
+    if deps:
+        raise SystemExit(f"Review excluded dependencies for {name}: {sorted(deps)}")
+
+    env = service.setdefault("environment", {})
+    if name in ("guardrails", "orchestrator"):
+        env["UPSTREAM_LLM_BASE_URL"] = upstream
+        env["LLM_BASE_URL"] = upstream
+    if name == "guardrails":
+        env["KB_BASE_URL"] = "http://kb:8000"
+    env["NO_PROXY"] = bypass + ",${DANA_EXTRA_NO_PROXY:-}"
+    env["no_proxy"] = env["NO_PROXY"]
+
+    mounts = []
+    for m in service.get("volumes", []):
+        target = m["target"]
+        if m["type"] == "volume":
+            used_volumes.add(m["source"])
+        elif name == "postgres" and target == "/docker-entrypoint-initdb.d/init_db.sql":
+            continue
+        elif name == "orchestrator" and target == "/app/src/work_rag_orchestrator/rewrite.py":
+            m["source"] = "./overrides/rewrite.py"
+        elif name == "kb" and target in model_targets:
+            m["source"] = "./models/" + model_targets[target]
+            seen_models.add(target)
+        elif m["type"] == "bind":
+            raise SystemExit(f"Review unexpected bind mount: {name} -&gt; {target}")
+        if m["type"] == "bind":
+            m.setdefault("bind", {})["create_host_path"] = False
+        mounts.append(m)
+    if "volumes" in service:
+        service["volumes"] = mounts
+    used_networks.update(service.get("networks", {"default": {}}))
+
+if seen_models != set(model_targets):
+    raise SystemExit("KB model mounts do not match the verified snapshot inventory")
+
+result = {"services": services}
+for kind, names in (("volumes", used_volumes), ("networks", used_networks)):
+    selected = {}
+    for key in sorted(names):
+        spec = dict((source.get(kind) or {}).get(key) or {})
+        if spec.get("external"):
+            raise SystemExit(f"External {kind} dependency requires review: {key}")
+        spec.pop("name", None)
+        selected[key] = spec
+    if selected:
+        result[kind] = selected
+
+for kind in ("configs", "secrets"):
+    names = {
+        ref if isinstance(ref, str) else ref["source"]
+        for svc in services.values() for ref in svc.get(kind, [])
+    }
+    if names:
+        raise SystemExit(f"Review required for {kind}: {sorted(names)}")
+
+# JSON یک قالب معتبر برای فایل Compose است و به نصب PyYAML نیاز ندارد.
+(work / "compose.yaml").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+PY
+
+rm -- "$work/source.private.json"
+
+# این دو مقدار برای اعتبارسنجی با آدرس مبدأ هستند و روی مقصد قابل تغییرند.
+cat &gt; "$work/config/inference.env" &lt;&lt;'ENV'
+DANA_INFERENCE_HOST=172.30.110.1
+DANA_INFERENCE_BASE_URL=http://172.30.110.1:8010/v1
+DANA_EXTRA_NO_PROXY=
+ENV
+
+cd "$work"
+compose=(docker compose -p dana-backend
+  --env-file config/.env.prod
+  --env-file config/inference.env
+  -f compose.yaml)
+
+"${compose[@]}" config -q
+echo '=== Delivery services ==='
+"${compose[@]}" config --services
+echo '=== Delivery images ==='
+"${compose[@]}" config --images
+
+cd "$prep"
+mv -Tn -- "$work" "$delivery"
+[[ ! -e "$work" ]] || { echo "Destination changed. Files retained in $work"; exit 1; }
+echo "Compose validated: $delivery/compose.yaml"
+DANA_COMPOSE
+
+clear
+bash &lt;&lt;'DANA_FIX'
+set -euo pipefail
+umask 077
+
+prep=/splunk-data/production/dana-deploy-prep-1.0.0-V7vGGT
+work="$prep/.compose-build.1lykxA"
+src=/splunk-data/production/Work_Credit-RAG_Phase1/deploy/compose
+dest="$prep/backend-deploy"
+
+test -s "$work/source.private.json" || { echo "Missing: $work/source.private.json"; exit 1; }
+test -s "$work/config/.env.prod"
+test -s "$work/overrides/rewrite.py"
+test -s "$work/kb-models.json"
+test -s "$prep/images.tsv"
+[[ ! -e "$dest" ]] || { echo "Destination already exists: $dest"; exit 1; }
+
+cd "$work"
+docker compose -p dana-prod --env-file "$work/config/.env.prod" \
+  -f "$src/compose.base.yml" -f "$src/compose.gpu.yml" \
+  config --format json &gt; normalized.private.json
+
+python3 - "$prep/images.tsv" &lt;&lt;'PY'
+import csv
+import json
+import sys
+from pathlib import Path
+
+def read(name):
+    return json.loads(Path(name).read_text())
+
+def env_mapping(value):
+    if value is None:
+        return {}
+    if isinstance(value, dict):
+        return dict(value)
+    if isinstance(value, list):
+        result = {}
+        for entry in value:
+            if not isinstance(entry, str):
+                raise SystemExit(f"Unexpected environment entry type: {type(entry).__name__}")
+            key, sep, val = entry.partition("=")
+            result[key] = val if sep else None
+        return result
+    raise SystemExit(f"Unexpected environment type: {type(value).__name__}")
+
+raw = read("source.private.json")
+normalized = read("normalized.private.json")
+models = read("kb-models.json")
+with open(sys.argv[1]) as f:
+    tags = {row["service"]: row["image"] for row in csv.DictReader(f, delimiter="\t")}
+
+expected = {"guardrails", "kb", "orchestrator", "postgres", "redis", "tracing"}
+if set(tags) != expected:
+    raise SystemExit("Unexpected service list in images.tsv")
+
+model_dirs = {}
+for model in models:
+    folder = Path(model["container_path"]).parent.parent
+    model_dirs[str(folder)] = "./models/" + folder.name
+
+seen_models = set()
+rewrite_seen = False
+volumes = set()
+networks = set()
+services = {}
+bypass = (
+    "localhost,127.0.0.1,kb,guardrails,orchestrator,postgres,redis,tracing,"
+    "${DANA_INFERENCE_HOST:?set DANA_INFERENCE_HOST}"
+    "${DANA_EXTRA_NO_PROXY:+,}${DANA_EXTRA_NO_PROXY:-}"
+)
+upstream = "${DANA_INFERENCE_BASE_URL:?set DANA_INFERENCE_BASE_URL}"
+
+for name, tag in tags.items():
+    service = dict(raw["services"][name])
+    norm = normalized["services"][name]
+    print(f"{name}: source environment={type(service.get('environment')).__name__}")
+
+    for key in ("build", "container_name"):
+        service.pop(key, None)
+    service["image"] = tag
+    service["pull_policy"] = "never"
+
+    deps = set(norm.get("depends_on") or {}) - expected
+    if deps:
+        raise SystemExit(f"{name}: excluded dependencies: {sorted(deps)}")
+    if norm.get("configs") or norm.get("secrets") or service.get("env_file"):
+        raise SystemExit(f"{name}: separate config/secret/env file needs review")
+
+    env = env_mapping(service.get("environment"))
+    env["NO_PROXY"] = bypass
+    env["no_proxy"] = bypass
+    if name in ("guardrails", "orchestrator"):
+        env["UPSTREAM_LLM_BASE_URL"] = upstream
+        env["LLM_BASE_URL"] = upstream
+    if name == "guardrails":
+        env["KB_BASE_URL"] = "http://kb:8000"
+    service["environment"] = env
+
+    mounts = []
+    for original in norm.get("volumes", []):
+        m = dict(original)
+        target = m["target"]
+        if m["type"] == "volume":
+            volumes.add(m["source"])
+        elif m["type"] == "bind":
+            if name == "postgres" and target == "/docker-entrypoint-initdb.d/init_db.sql":
+                continue
+            if name == "orchestrator" and target == "/app/src/work_rag_orchestrator/rewrite.py":
+                m["source"] = "./overrides/rewrite.py"
+                rewrite_seen = True
+            elif name == "kb" and target in model_dirs:
+                m["source"] = model_dirs[target]
+                seen_models.add(target)
+            else:
+                raise SystemExit(f"{name}: unexpected bind target {target}")
+            m["bind"] = {**(m.get("bind") or {}), "create_host_path": False}
+        mounts.append(m)
+    if mounts:
+        service["volumes"] = mounts
+    else:
+        service.pop("volumes", None)
+
+    networks.update(norm.get("networks") or {"default": {}})
+    services[name] = service
+
+if seen_models != set(model_dirs) or not rewrite_seen:
+    raise SystemExit("Required KB model mount or rewrite override missing")
+
+result = {"services": services}
+for kind, names in (("networks", networks), ("volumes", volumes)):
+    result[kind] = {}
+    for key in sorted(names):
+        spec = dict((raw.get(kind) or {}).get(key) or {})
+        if spec.get("external"):
+            raise SystemExit(f"External {kind} dependency requires review: {key}")
+        spec.pop("name", None)
+        result[kind][key] = spec
+
+Path("compose.yaml").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+PY
+
+cat &gt; config/inference.env &lt;&lt;'ENV'
+DANA_INFERENCE_HOST=172.30.110.1
+DANA_INFERENCE_BASE_URL=http://172.30.110.1:8010/v1
+DANA_EXTRA_NO_PROXY=
+ENV
+
+compose=(docker compose -p dana-backend
+  --env-file config/.env.prod
+  --env-file config/inference.env
+  -f compose.yaml)
+
+"${compose[@]}" config --format json &gt; delivery-check.private.json
+
+python3 - "$prep/images.tsv" &lt;&lt;'PY'
+import csv
+import json
+import sys
+from pathlib import Path
+
+cfg = json.loads(Path("delivery-check.private.json").read_text())
+services = cfg["services"]
+with open(sys.argv[1]) as f:
+    tags = {row["service"]: row["image"] for row in csv.DictReader(f, delimiter="\t")}
+
+def check(ok, label):
+    if not ok:
+        raise SystemExit("FAILED: " + label)
+    print("OK", label)
+
+check(set(services) == set(tags), "six backend services")
+for name, tag in tags.items():
+    check(services[name]["image"] == tag, tag)
+
+guard = services["guardrails"]["environment"]
+check(guard.get("KB_BASE_URL") == "http://kb:8000", "Guardrails -&gt; KB")
+for name in ("guardrails", "orchestrator"):
+    env = services[name]["environment"]
+    check(env.get("UPSTREAM_LLM_BASE_URL") == "http://172.30.110.1:8010/v1",
+          name + " -&gt; source inference endpoint")
+    check({"kb", "172.30.110.1"} &lt;= set(env["NO_PROXY"].split(",")),
+          name + " proxy bypass")
+
+models = json.loads(Path("kb-models.json").read_text())
+kb = services["kb"]
+for m in models:
+    folder = Path(m["container_path"]).parent.parent
+    check(kb["environment"].get(m["setting"]) == m["container_path"], m["setting"])
+    check(any(v["target"] == str(folder)
+              and Path(v["source"]) == Path.cwd() / "models" / folder.name
+              and v.get("read_only") for v in kb["volumes"]), folder.name)
+
+rewrite = Path.cwd() / "overrides/rewrite.py"
+check(any(Path(v["source"]) == rewrite and v.get("read_only")
+          for v in services["orchestrator"]["volumes"]), "rewrite.py read-only mount")
+check(not any(v["target"] == "/docker-entrypoint-initdb.d/init_db.sql"
+              for v in services["postgres"].get("volumes", [])), "PostgreSQL full-dump restore layout")
+PY
+
+rm -- source.private.json normalized.private.json delivery-check.private.json
+cd "$prep"
+mv -Tn -- "$work" "$dest"
+[[ ! -e "$work" ]] || { echo "Move failed; files retained in $work"; exit 1; }
+echo "Compose validated: $dest/compose.yaml"
+DANA_FIX
+
+ls
+ls -lah
+cd Work_Credit-RAG_Phase1/ls
+cd Work_Credit-RAG_Phase1
+ls
+clear
+ls -lah
+clear
+bash &lt;&lt;'DANA_OFFLINE_KB'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+deploy="$base/dana-deploy-prep-1.0.0-V7vGGT/backend-deploy"
+cache=/root/.cache/huggingface/hub
+out="$base/dana_kb_models_1.0.0_prod"
+image=kb_dana:1.0.0_prod
+
+test -s "$deploy/kb-models.json"
+docker image inspect "$image" &gt;/dev/null
+[[ ! -e "$out" ]] || { echo "Destination already exists: $out"; exit 1; }
+
+work=$(mktemp -d "$base/.dana-kb-models.XXXXXX")
+echo "Working directory: $work"
+cd "$work"
+install -m 644 "$deploy/kb-models.json" kb-models.json
+
+python3 - "$cache" &lt;&lt;'PY'
+import json
+import re
+import sys
+from pathlib import Path
+
+cache = Path(sys.argv[1])
+items = json.loads(Path("kb-models.json").read_text())
+expected = {"KB_EMBED_MODEL", "KB_RERANKER_MODEL"}
+if len(items) != 2 or {x["setting"] for x in items} != expected:
+    raise SystemExit("Unexpected model inventory")
+
+paths = []
+for item in items:
+    repo = item["repository"]
+    rev = item["revision"]
+    if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo) or not re.fullmatch(r"[a-f0-9]{40}", rev):
+        raise SystemExit(f"Unexpected repository or revision: {repo} {rev}")
+    rel = Path("models--" + repo.replace("/", "--")) / "snapshots" / rev
+    if Path(item["container_path"]) != Path("/opt/dana-hf-cache") / rel:
+        raise SystemExit(f"Compose path mismatch: {repo}")
+    snapshot = cache / rel
+    if not (snapshot / "config.json").is_file():
+        raise SystemExit(f"Missing config: {snapshot}")
+    for path in snapshot.rglob("*"):
+        if path.is_symlink() and not path.exists():
+            raise SystemExit(f"Broken source link: {path}")
+    paths.append(str(rel))
+    print("Source OK:", repo, rev)
+
+Path("snapshot-paths.txt").write_text("\n".join(paths) + "\n")
+PY
+
+echo "Disk space:"
+df -h "$work"
+echo "Snapshot sizes including linked files:"
+while IFS= read -r snapshot; do
+  du -shL "$cache/$snapshot"
+done &lt; snapshot-paths.txt
+
+echo "Creating dana_kb_models.tar.gz ..."
+if command -v pv &gt;/dev/null; then
+  tar -C "$cache" --dereference -cf - -T "$work/snapshot-paths.txt" |
+    pv -brt | gzip -1 &gt; dana_kb_models.tar.gz.partial
+else
+  tar -C "$cache" --dereference -cf - -T "$work/snapshot-paths.txt" |
+    gzip -1 &gt; dana_kb_models.tar.gz.partial
+fi
+mv dana_kb_models.tar.gz.partial dana_kb_models.tar.gz
+
+verify=$(mktemp -d "$work/.restore-test.XXXXXX")
+trap 'rm -rf -- "$verify"' EXIT
+echo "Extracting archive for offline test..."
+tar -xzf dana_kb_models.tar.gz -C "$verify"
+
+echo "Testing both restored models on CPU with network disabled..."
+docker run --rm -i --network none --pull never \
+  -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 \
+  -e OMP_NUM_THREADS=2 -e MKL_NUM_THREADS=2 \
+  -v "$verify:/opt/dana-hf-cache:ro" \
+  -v "$work/kb-models.json:/inventory.json:ro" \
+  --entrypoint python "$image" - &lt;&lt;'PY'
+import gc
+import json
+import math
+from pathlib import Path
+
+import torch
+from sentence_transformers import SentenceTransformer
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+items = json.loads(Path("/inventory.json").read_text())
+paths = {item["setting"]: item["container_path"] for item in items}
+query = "اعتبارسنجی چیست؟"
+text = "اعتبارسنجی برای ارزیابی توان بازپرداخت استفاده می‌شود."
+
+embed = SentenceTransformer(paths["KB_EMBED_MODEL"], device="cpu", local_files_only=True)
+vector = embed.encode(query)
+if len(vector) != 384 or not all(math.isfinite(float(x)) for x in vector):
+    raise SystemExit("Embedding validation failed")
+print("OK offline embedding: dimension=384", flush=True)
+del embed, vector
+gc.collect()
+
+path = paths["KB_RERANKER_MODEL"]
+tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
+model = AutoModelForSequenceClassification.from_pretrained(path, local_files_only=True)
+model.eval()
+with torch.inference_mode():
+    batch = tokenizer(query, text, return_tensors="pt", truncation=True, max_length=128)
+    scores = model(**batch).logits
+if scores.numel() != 1 or not torch.isfinite(scores).all().item():
+    raise SystemExit("Reranker validation failed")
+print("OK offline reranker: finite score", flush=True)
+PY
+
+rm -rf -- "$verify"
+trap - EXIT
+
+cat &gt; README-fa.txt &lt;&lt;'DOC'
+بسته آفلاین مدل‌های KB — Dana 1.0.0
+
+این بسته شامل embedding و reranker با revision ثبت‌شده در kb-models.json است.
+برای نصب، سه دستور زیر را از پوشه این بسته اجرا کنید.
+DEPLOY را برابر مسیر واقعی پوشه backend-deploy روی مقصد بگذارید.
+
+    sha256sum -c SHA256SUMS
+    DEPLOY=/path/to/backend-deploy
+    mkdir -p "$DEPLOY/models" &amp;&amp; tar -xzf dana_kb_models.tar.gz -C "$DEPLOY/models"
+
+پیش از استخراج، پوشه models باید برای همین استقرار جدید آماده شده باشد.
+Compose دو پوشه مدل را از همین مسیر با دسترسی فقط‌خواندنی mount می‌کند.
+برای بارگذاری مدل‌های KB اتصال به Hugging Face لازم نیست.
+DOC
+
+sha256sum dana_kb_models.tar.gz kb-models.json snapshot-paths.txt README-fa.txt &gt; SHA256SUMS
+sha256sum -c SHA256SUMS
+cd "$base"
+mv -Tn -- "$work" "$out"
+[[ ! -e "$work" ]] || { echo "Move failed; files retained in $work"; exit 1; }
+
+echo "Verified offline KB package: $out"
+du -h "$out/dana_kb_models.tar.gz"
+DANA_OFFLINE_KB
+
+clear
+cd ..
+clear
+bash &lt;&lt;'DANA_TRT_INVENTORY'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+setup=/splunk-data/v1/Work_RAG-Server-Setup
+out=$(mktemp -d "$base/dana-trt-inventory-XXXXXX")
+echo "Inventory directory: $out"
+
+unit=
+for candidate in dana-prod-inference.service dana-prod-trt.service; do
+  if systemctl is-active --quiet "$candidate"; then
+    if [[ -n "$unit" ]]; then
+      echo "Both inference units are active; review before packaging."
+      exit 1
+    fi
+    unit=$candidate
+  fi
+done
+[[ -n "$unit" ]] || { echo "No active inference unit found."; exit 1; }
+
+systemctl cat "$unit" &gt; "$out/active-unit.private.txt"
+systemctl show "$unit" -p MainPID -p ControlGroup -p FragmentPath \
+  -p WorkingDirectory -p ExecStart &gt; "$out/active-settings.private.txt"
+
+cg=$(systemctl show "$unit" -p ControlGroup --value)
+test -n "$cg"
+test -d "/sys/fs/cgroup$cg"
+
+python3 - "$out" "/sys/fs/cgroup$cg" &lt;&lt;'PY'
+import json
+import sys
+from pathlib import Path
+
+out, group = map(Path, sys.argv[1:])
+pids = set()
+for file in group.rglob("cgroup.procs"):
+    pids.update(file.read_text().split())
+
+models, launchers, configs, libs = set(), set(), set(), set()
+for pid in pids:
+    proc = Path("/proc") / pid
+    try:
+        args = [s.decode(errors="replace") for s in
+                (proc / "cmdline").read_bytes().split(b"\0") if s]
+        cwd = (proc / "cwd").resolve(strict=True)
+    except (OSError, RuntimeError):
+        continue
+
+    for arg in args:
+        candidate = Path(arg)
+        if candidate.name == "trtllm-serve" and candidate.is_absolute() and candidate.is_file():
+            launchers.add(str(candidate))
+    for i, arg in enumerate(args[:-1]):
+        p = Path(args[i + 1])
+        if not p.is_absolute():
+            p = cwd / p
+        if arg == "serve" and (p / "config.json").is_file():
+            models.add(str(p))
+        if arg == "--extra_llm_api_options" and p.is_file():
+            configs.add(str(p))
+
+    try:
+        for line in (proc / "maps").read_text().splitlines():
+            fields = line.split(maxsplit=5)
+            if len(fields) == 6 and fields[5].startswith("/") and ".so" in fields[5]:
+                libs.add(fields[5])
+    except OSError:
+        pass
+
+for name, values in (("models", models), ("launchers", launchers),
+                     ("configs", configs), ("loaded-libraries", libs)):
+    (out / f"{name}.txt").write_text("".join(v + "\n" for v in sorted(values)))
+
+if len(models) != 1 or len(launchers) != 1:
+    sys.exit(f"Review required: detected {len(models)} model paths and {len(launchers)} launchers.")
+
+model = Path(next(iter(models)))
+config = json.loads((model / "config.json").read_text())
+print("Model:", model)
+print("Model type:", config.get("model_type"))
+print("Launcher:", next(iter(launchers)))
+print("Extra config:", ", ".join(sorted(configs)) or "(none detected)")
+print("Loaded shared-library paths:", len(libs))
+PY
+
+model=$(cat "$out/models.txt")
+launcher=$(cat "$out/launchers.txt")
+venv=$(dirname "$(dirname "$launcher")")
+test -x "$venv/bin/python"
+
+echo "Active unit: $unit"
+echo "Python environment: $venv"
+"$venv/bin/python" -VV
+"$venv/bin/python" -m pip list --format=freeze &gt; "$out/python-packages.txt"
+grep -Ei '^(tensorrt[^=]*|torch|transformers|mpi4py|cuda-python|nvidia-nccl[^=]*)==' \
+  "$out/python-packages.txt" || true
+
+echo "Disk usage (including linked files):"
+du -shL "$model" "$venv"
+
+echo "Top-level offline assets under setup:"
+if [[ -d "$setup/offline-prep" ]]; then
+  find "$setup/offline-prep" -mindepth 1 -maxdepth 1 -printf '%f\n' | sort
+fi
+
+echo "Cached installer counts under setup:"
+find "$setup" -type f \( -name '*.whl' -o -name '*.deb' \) \
+  -printf '%f\n' &gt; "$out/cached-installers.txt"
+awk '/\.whl$/ {w++} /\.deb$/ {d++} END {print "wheels:",w+0,"deb:",d+0}' \
+  "$out/cached-installers.txt"
+
+echo "Inventory complete: $out"
+DANA_TRT_INVENTORY
+
+clear
+bash &lt;&lt;'DANA_GEMMA'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+inventory="$base/dana-trt-inventory-JL4Lln"
+out="$base/dana_gemma_1.0.0_prod"
+model=$(cat "$inventory/models.txt")
+
+[[ -d "$model" &amp;&amp; -s "$model/config.json" ]] || { echo "Missing model: $model"; exit 1; }
+[[ ! -e "$out" ]] || { echo "Destination already exists: $out"; exit 1; }
+
+work=$(mktemp -d "$base/.dana-gemma-build.XXXXXX")
+echo "Working directory: $work"
+cd "$work"
+parent=$(dirname "$model")
+name=$(basename "$model")
+
+python3 - "$model" &lt;&lt;'PY'
+import json
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+config = json.loads((root / "config.json").read_text())
+if config.get("model_type") != "gemma4":
+    raise SystemExit("Unexpected model_type")
+indices = sorted(root.glob("*.safetensors.index.json"))
+if not indices:
+    raise SystemExit("No safetensors index found; inspect weight layout before packaging")
+
+shards = set()
+for index in indices:
+    shards.update(json.loads(index.read_text())["weight_map"].values())
+for shard in sorted(shards):
+    p = root / shard
+    if not p.is_file() or p.stat().st_size == 0:
+        raise SystemExit(f"Missing or empty shard: {shard}")
+if not shards:
+    raise SystemExit("Empty weight map")
+print(f"Verified weight index: {len(shards)} shards")
+PY
+
+# فقط پوشهٔ مدل وارد آرشیو می‌شود. پوشه‌های کش و فایل‌های توکن کنار گذاشته می‌شوند.
+opts=(--dereference --exclude=.cache --exclude=.git --exclude=.hf_token)
+needed=$(du -sbL -- "$model" | awk '{print $1}')
+available=$(df -PB1 "$work" | awk 'NR==2 {print $4}')
+(( available &gt; needed + 1073741824 )) || { echo "Insufficient disk space"; exit 1; }
+
+archive=dana_gemma_1.0.0_prod.tar
+if command -v pv &gt;/dev/null; then
+  nice -n 10 tar "${opts[@]}" -C "$parent" -cf - -- "$name" |
+    pv -s "$needed" &gt; "$archive.partial"
+else
+  echo "Writing model archive; this can take several minutes..."
+  nice -n 10 tar "${opts[@]}" -C "$parent" -cf "$archive.partial" -- "$name"
+fi
+
+echo "Comparing archived files with the source model..."
+nice -n 10 tar --dereference -C "$parent" --compare --file="$archive.partial"
+mv -- "$archive.partial" "$archive"
+
+printf '%s\n' "$name" &gt; model-directory.txt
+sha256sum "$archive" model-directory.txt &gt; SHA256SUMS
+
+cd "$base"
+mv -Tn -- "$work" "$out"
+[[ ! -e "$work" ]] || { echo "Files retained in $work"; exit 1; }
+echo "Verified Gemma archive: $out/$archive"
+du -h "$out/$archive"
+DANA_GEMMA
+
+bash &lt;&lt;'DANA_TRT_ASSETS'
+set -euo pipefail
+root=/splunk-data/v1/Work_RAG-Server-Setup/offline-prep
+
+echo '=== Local Docker images relevant to inference ==='
+docker image ls --format '{{.Repository}}:{{.Tag}} | {{.ID}} | {{.Size}}' |
+  awk 'tolower($0) ~ /tensorrt|trtllm|trt-llm|nvidia|gemma|inference|nvcr/'
+
+for dir in docker-images inference-engines wheels python-packages .python-packages pip_cache; do
+  path="$root/$dir"
+  [[ -e "$path" ]] || continue
+  echo
+  echo "=== $dir ==="
+  printf 'Resolved path: '; readlink -f "$path"
+  find -L "$path" -maxdepth 2 -type f -printf '%s\t%P\n' |
+    sort -nr | head -n 12 || true
+done
+
+echo
+echo '=== Native libraries loaded outside the active venv, grouped by directory ==='
+awk '!/\/venv-trtllm\// {
+  x=$0; sub(/\/[^/]*$/, "", x); print x
+}' /splunk-data/production/dana-trt-inventory-JL4Lln/loaded-libraries.txt |
+  sort | uniq -c | sort -nr | head -n 20 || true
+DANA_TRT_ASSETS
+
+clear
+for tag in 3332058 b1d48b6 c5681d2; do   docker image inspect "local-h200:5000/rag-gemma:$tag"     --format '{{index .RepoTags 0}} | entrypoint={{json .Config.Entrypoint}} | cmd={{json .Config.Cmd}}'; done
+clear
+bash &lt;&lt;'DANA_CHECK'
+set -euo pipefail
+
+root=/splunk-data/v1/Work_RAG-Server-Setup/offline-prep
+py="$root/venv-trtllm/bin/python"
+work=$(mktemp -d /splunk-data/production/dana-trt-check-XXXXXX)
+cd "$work"
+echo "Report directory: $work"
+
+"$py" -m pip list --format=freeze &gt; installed-versions.txt
+"$py" - &lt;&lt;'PY' &gt; requirements-trt.txt
+from importlib.metadata import version
+for name in ("tensorrt_llm", "torch", "transformers", "mpi4py", "cuda-python", "nvidia-nccl-cu13"):
+    print(f"{name}=={version(name)}")
+PY
+
+dirs=()
+for name in wheels python-packages python-packages-cu124 .python-packages pip_cache; do
+  [[ ! -d "$root/$name" ]] || dirs+=("$root/$name")
+done
+((${#dirs[@]})) || { echo "No local wheel directories found"; exit 1; }
+
+find -L "${dirs[@]}" -type f -iname '*.whl' -printf '%h\n' | sort -u &gt; wheel-dirs.txt
+args=()
+while IFS= read -r dir; do args+=(--find-links "$dir"); done &lt; wheel-dirs.txt
+((${#args[@]})) || { echo "No local wheels found"; exit 1; }
+
+unshare --net -- true
+if unshare --net -- "$py" -m pip --isolated --disable-pip-version-check install \
+    --dry-run --ignore-installed --no-index --no-cache-dir --only-binary=:all: \
+    "${args[@]}" -r requirements-trt.txt -c installed-versions.txt \
+    --report resolution.json &gt; resolver.log 2&gt;&amp;1; then
+  "$py" -c 'import json; print("Offline resolution OK. Selected wheels:", len(json.load(open("resolution.json"))["install"]))'
+else
+  echo "Offline resolution incomplete:"
+  tail -n 12 resolver.log
+  exit 1
+fi
+DANA_CHECK
+
+clear
+bash &lt;&lt;'DANA_TRT_BACKUP'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+setup=/splunk-data/v1/Work_RAG-Server-Setup
+inv="$base/dana-trt-inventory-JL4Lln"
+out="$base/dana_trt_runtime_1.0.0_prod"
+archive=dana_trt_runtime_1.0.0_prod.tar.gz
+unit=dana-prod-inference.service
+
+[[ ! -e "$out" ]] || { echo "Destination already exists: $out"; exit 1; }
+systemctl is-active --quiet "$unit" || { echo "Expected inference unit is not active"; exit 1; }
+
+launcher=$(cat "$inv/launchers.txt")
+venv=$(dirname "$(dirname "$launcher")")
+[[ "$venv" == "$setup/offline-prep/venv-trtllm" ]] || {
+  echo "Unexpected runtime path: $venv"
+  exit 1
+}
+test -x "$venv/bin/python"
+test -f "$setup/scripts/serve_trtllm.sh"
+test -f "$setup/scripts/trtllm_extra_options.yaml"
+
+work=$(mktemp -d "$base/.dana-trt-runtime.XXXXXX")
+echo "Working directory: $work"
+cd "$work"
+mkdir metadata
+
+# این فایل‌ها متعلق به runtime فعال‌اند. مدل و cache عمومی وارد آرشیو نمی‌شوند.
+root=$(readlink -f "$setup")
+items=(
+  offline-prep/venv-trtllm
+  scripts/serve_trtllm.sh
+  scripts/trtllm_extra_options.yaml
+)
+
+# اگر خود پوشهٔ venv یک symlink باشد، tar معمولی فقط لینک را ذخیره می‌کند.
+# در آن حالت به‌جای تولید یک بک‌آپ ناقص، مسیر واقعی را گزارش می‌کنیم.
+[[ ! -L "$root/offline-prep/venv-trtllm" ]] || {
+  echo "venv directory is a symlink to: $(readlink -f "$venv")"
+  exit 1
+}
+
+"$venv/bin/python" -VV &gt; metadata/python-version.txt
+"$venv/bin/python" -m pip list --format=freeze &gt; metadata/python-packages.txt
+"$venv/bin/python" -c \
+  'import sys; print(sys.executable); print(sys.prefix); print(sys.base_prefix)' \
+  &gt; metadata/python-paths.txt
+systemctl cat "$unit" &gt; metadata/active-unit.private.txt
+cp "$inv/loaded-libraries.txt" metadata/loaded-libraries-source.txt
+cp "$inv/active-settings.private.txt" metadata/active-settings.private.txt
+cp /etc/os-release metadata/os-release.txt
+uname -rm &gt; metadata/kernel-architecture.txt
+printf '%s\n' "$setup" &gt; metadata/original-install-prefix.txt
+printf '%s\n' "$root" &gt; metadata/resolved-source-prefix.txt
+
+# ثبت پکیج‌های سیستمی نصب‌شده برای تطبیق مقصد، بدون کپی کل سیستم‌عامل
+dpkg-query -W -f='${db:Status-Status}\t${binary:Package}\t${Version}\n' |
+  awk -F '\t' '$1=="installed" {print $2 "\t" $3}' \
+  &gt; metadata/host-package-versions.tsv
+
+# ثبت symlinkهایی که برای بازیابی به فایلی بیرون از venv تکیه دارند
+python3 - "$venv" &gt; metadata/external-venv-links.tsv &lt;&lt;'PY'
+import os
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1]).resolve()
+for directory, dirs, files in os.walk(root, followlinks=False):
+    for name in sorted(dirs + files):
+        p = Path(directory) / name
+        if p.is_symlink():
+            target = p.resolve(strict=False)
+            if not target.is_relative_to(root):
+                print(f"{p.relative_to(root)}\t{target}")
+PY
+
+cat &gt; README-fa.txt &lt;&lt;'DOC'
+بک‌آپ runtime فعال TensorRT-LLM برای Dana 1.0.0
+
+محتوای آرشیو:
+  offline-prep/venv-trtllm
+  scripts/serve_trtllm.sh
+  scripts/trtllm_extra_options.yaml
+
+قبل از بازیابی:
+  1. در پوشه بسته، sha256sum -c SHA256SUMS را اجرا کنید.
+  2. نسخه Python، معماری، وابستگی‌های میزبان و external-venv-links.tsv را بررسی کنید.
+  3. فایل‌های active-unit.private.txt و active-settings.private.txt تنظیمات مبدأ هستند.
+     آدرس شبکه، شماره GPU و مسیرهای مقصد را تطبیق دهید.
+  4. آرشیو را ابتدا در یک پوشه خالی استخراج کنید. مسیرهای مطلق در launcherهای venv
+     می‌توانند به پیشوند اصلی ثبت‌شده در original-install-prefix.txt وابسته باشند.
+  5. وزن‌های Gemma در بسته جداگانه dana_gemma_1.0.0_prod قرار دارند.
+  6. موفقیت بازیابی با اجرای TRT و پاسخ واقعی /v1/chat/completions روی مقصد تأیید می‌شود.
+
+این بسته snapshot محیط اجراست. درایور GPU، Python سیستم، پکیج‌های سیستم‌عامل
+و cacheهای کامپایل بیرون venv در فهرست وابستگی‌ها ثبت شده‌اند و ممکن است
+روی مقصد به نصب یا آماده‌سازی جداگانه نیاز داشته باشند.
+DOC
+
+bytes=$(du -sb -- "$root/offline-prep/venv-trtllm" | awk '{print $1}')
+free=$(df -PB1 "$work" | awk 'NR==2 {print $4}')
+(( free &gt; bytes + 1073741824 )) || { echo "Insufficient disk space"; exit 1; }
+
+echo "Archiving live TRT runtime..."
+if command -v pv &gt;/dev/null; then
+  nice -n 10 tar -C "$root" -cf - -- "${items[@]}" |
+    pv -s "$bytes" | nice -n 10 gzip -1 &gt; "$archive.partial"
+else
+  nice -n 10 tar -C "$root" -cf - -- "${items[@]}" |
+    nice -n 10 gzip -1 &gt; "$archive.partial"
+fi
+
+echo "Comparing archived runtime with source..."
+nice -n 10 tar -C "$root" -dzf "$archive.partial"
+mv -- "$archive.partial" "$archive"
+
+sha256sum "$archive" README-fa.txt metadata/* &gt; SHA256SUMS
+sha256sum --check --status SHA256SUMS
+
+cd "$base"
+mv -Tn -- "$work" "$out"
+[[ ! -e "$work" ]] || { echo "Files retained in $work"; exit 1; }
+echo "Verified TRT runtime backup: $out/$archive"
+du -h "$out/$archive"
+printf 'External venv symlinks: '
+wc -l &lt; "$out/metadata/external-venv-links.tsv"
+DANA_TRT_BACKUP
+
+bash &lt;&lt;'DANA_RELEASE'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+release="$base/dana_chatbot_ics24_1.0.0_prod"
+deploy="$base/dana-deploy-prep-1.0.0-V7vGGT/backend-deploy"
+
+[[ ! -e "$release" ]] || { echo "Destination already exists: $release"; exit 1; }
+test -s "$deploy/compose.yaml"
+work=$(mktemp -d "$base/.dana-release.XXXXXX")
+echo "Working directory: $work"
+
+for entry in \
+  'images dana_images_1.0.0_prod' \
+  'database dana_database_1.0.0_prod' \
+  'kb-models dana_kb_models_1.0.0_prod' \
+  'gemma dana_gemma_1.0.0_prod' \
+  'trt-runtime dana_trt_runtime_1.0.0_prod'
+do
+  read -r label source &lt;&lt;&lt; "$entry"
+  test -s "$base/$source/SHA256SUMS"
+  cp -al -- "$base/$source" "$work/$label"
+done
+
+# فایل‌های قابل تنظیم مستقل باشند تا ویرایش آن‌ها بک‌آپ مبدأ را تغییر ندهد.
+cp -a -- "$deploy" "$work/backend-deploy"
+cmp "$work/backend-deploy/config/.env.prod" "$work/database/config/.env.prod"
+
+cd "$work"
+echo "Checking package checksums; reading the Gemma archive may take a few minutes..."
+for dir in images database kb-models gemma trt-runtime; do
+  (cd "$dir" &amp;&amp; sha256sum --check --status SHA256SUMS)
+  echo "OK $dir"
+done
+
+cat &gt; README-fa.txt &lt;&lt;'DOC'
+Dana Chatbot ICS24 | Backend | 1.0.0 production
+
+محتوای تحویل
+  images/           شش image بک‌اند و نگاشت تگ‌ها به image ID
+  backend-deploy/   فایل Compose، تنظیمات production و override فعال rewrite
+  database/         dump کامل KB، راهنمای بازیابی و تعداد ردیف‌های مبدأ
+  kb-models/        دو مدل آفلاین embedding و reranker
+  gemma/            وزن‌های مدل Gemma
+  trt-runtime/      بک‌آپ محیط فعال TensorRT-LLM و مشخصات میزبان مبدأ
+
+راه‌اندازی روی مقصد جدید
+  ۱. از ریشه همین بسته، شش image را وارد کنید:
+       docker load -i images/dana_images.tar.gz
+
+  ۲. مدل‌های KB را در پوشه مورد انتظار Compose استخراج کنید:
+       mkdir -p backend-deploy/models
+       tar -xzf kb-models/dana_kb_models.tar.gz -C backend-deploy/models
+
+  ۳. backend-deploy/config/.env.prod فایل production است و حاوی اطلاعات اتصال است.
+     config/inference.env در همان پوشه deploy، آدرس inference را تعیین می‌کند.
+     آن را برای مقصد تنظیم کنید. شماره GPU رزروشده برای KB در مبدأ 1 بوده است.
+     دسترسی کانتینرها به آدرس inference و شماره GPU را روی مقصد بررسی کنید.
+
+  ۴. اگر endpoint سازگار از قبل آماده است، همان endpoint را تنظیم کنید.
+     برای راه‌اندازی مستقل Gemma، ابتدا trt-runtime/README-fa.txt و metadata را
+     بررسی کنید. وزن‌ها در gemma/ هستند. اجرای TRT روی یک سرور تازه هنوز تست نشده است.
+
+  ۵. در backend-deploy این تابع را در Bash تعریف کنید:
+       dc() { docker compose -p dana-backend --env-file config/.env.prod --env-file config/inference.env -f compose.yaml "$@"; }
+
+  ۶. در همان ترمینال ابتدا PostgreSQL را بالا بیاورید:
+       dc up -d --wait postgres
+
+     نام کانتینر مقصد را با dc ps -q postgres بگیرید. دستور بازیابی در
+     ../database/README-DevOps-fa.md آمده است. DB_TARGET باید دیتابیس خالی
+     مورد استفاده KB باشد. در اولین راه‌اندازی، پیش از شروع KB، dump را
+     بازیابی و تعداد 21 سند، 1319 chunk و 8 entity list را بررسی کنید.
+
+  ۷. پس از آماده‌شدن مدل‌ها، دیتابیس و inference، کل بک‌اند را اجرا کنید:
+       dc up -d --wait
+
+     برای دفعات بعد، با حفظ volumeها و تنظیمات، همین دستور کافی است.
+     تست پذیرش: یک سؤال فارسی به /v1/chat/completions بفرستید و پاسخ واقعی
+     همراه ارجاع KB را بررسی کنید. HTTP 200 به‌تنهایی معیار موفقیت نیست.
+
+محدوده
+  WebUI و Stage خارج از این بسته‌اند. تاریخچه tracing و داده قبلی Redis
+  در این بسته صادر نشده‌اند. فایل‌های .env و metadata خصوصی‌اند.
+DOC
+
+# فایل‌های تنظیمات و راهنمای جدید هم checksum مستقل داشته باشند.
+find backend-deploy -type f -print0 | sort -z |
+  xargs -0 -r sha256sum &gt; DEPLOY-SHA256SUMS
+sha256sum README-fa.txt &gt;&gt; DEPLOY-SHA256SUMS
+sha256sum --check --status DEPLOY-SHA256SUMS
+
+echo '=== External TRT venv links ==='
+cat trt-runtime/metadata/external-venv-links.tsv
+
+cd "$base"
+mv -Tn -- "$work" "$release"
+[[ ! -e "$work" ]] || { echo "Files retained in $work"; exit 1; }
+echo "Release directory: $release"
+du -sh "$release"
+DANA_RELEASE
+
+no zsh history
+
+=== Shutdown/reboot events (last) ===
+e.zare   pts/1        192.168.107.97   Tue Dec  8 08:22 - 10:51  (02:28)
+e.zare   pts/1        192.168.107.97   Tue Dec  8 07:48 - 08:18  (00:30)
+e.zare   pts/1        192.168.107.97   Sun Dec  6 07:24 - 09:49  (02:24)
+e.zare   pts/1        192.168.107.97   Sun Dec  6 04:38 - 05:11  (00:32)
+e.zare   pts/1        192.168.107.97   Sun Dec  6 03:58 - 04:04  (00:05)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 11:47 - 12:17  (00:30)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 11:35 - 11:43  (00:08)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 10:53 - 11:24  (00:30)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 10:44 - 10:49  (00:04)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 10:39 - 10:43  (00:04)
+software pts/1        192.168.107.97   Sat Dec  5 08:22 - 08:31  (00:09)
+software pts/1        192.168.107.97   Sat Dec  5 08:13 - 08:22  (00:09)
+software pts/1        192.168.107.97   Sat Dec  5 08:03 - 08:12  (00:09)
+software pts/1        192.168.107.97   Sat Dec  5 07:42 - 08:02  (00:20)
+software pts/1        192.168.107.97   Sat Dec  5 07:26 - 07:38  (00:11)
+software pts/1        192.168.107.97   Sat Dec  5 06:02 - 06:45  (00:43)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 13:47 - 14:08  (00:21)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 12:34 - 13:39  (01:05)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 11:43 - 12:31  (00:48)
+infra    pts/2        192.168.107.97   Wed Dec  2 07:58 - 08:29  (00:31)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:37 - 11:38  (04:01)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:32 - 07:37  (00:04)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:21 - 07:32  (00:11)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:09 - 07:11  (00:02)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:05 - 07:06  (00:00)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 06:56 - 07:02  (00:06)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 06:29 - 06:56  (00:27)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 06:25 - 06:29  (00:03)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 06:19 - 06:24  (00:05)
+infra    pts/0        192.168.107.97   Tue Dec  1 13:35 - 13:37  (00:01)
+software pts/0        192.168.107.97   Tue Dec  1 13:25 - 13:34  (00:09)
+software pts/1        192.168.107.97   Tue Dec  1 12:39 - 13:45  (01:06)
+software pts/0        192.168.107.97   Tue Dec  1 12:02 - 12:55  (00:53)
+infra    pts/2        192.168.107.97   Tue Dec  1 11:59 - 12:04  (00:04)
+software pts/1        192.168.107.97   Tue Dec  1 11:59 - 12:26  (00:26)
+infra    pts/1        192.168.107.97   Tue Dec  1 11:52 - 11:55  (00:02)
+software pts/0        192.168.107.97   Tue Dec  1 11:51 - 11:59  (00:08)
+software pts/1        192.168.107.97   Tue Dec  1 10:14 - 11:17  (01:02)
+software pts/0        192.168.107.97   Tue Dec  1 09:45 - 10:21  (00:36)
+infra    pts/0        192.168.107.97   Tue Dec  1 09:40 - 09:43  (00:02)
+infra    pts/0        192.168.107.97   Tue Dec  1 08:02 - 08:33  (00:30)
+runlevel (to lvl 5)   6.8.0-149-generi Tue Dec  1 08:02   still running
+reboot   system boot  6.8.0-149-generi Tue Dec  1 08:02   still running
+infra    pts/0        192.168.107.97   Tue Dec  1 07:38 - crash  (00:23)
+dadbeh   pts/0        192.168.107.97   Mon Nov 30 11:17 - 12:04  (00:47)
+dadbeh   pts/2        192.168.107.97   Mon Nov 30 10:37 - 11:07  (00:30)
+infra    pts/0        192.168.107.97   Mon Nov 30 10:17 - 11:04  (00:46)
+dadbeh   pts/0        192.168.107.97   Mon Nov 30 08:28 - 09:03  (00:34)
+dadbeh   pts/0        192.168.107.97   Mon Nov 30 06:54 - 08:10  (01:15)
+yadegari pts/1        192.168.107.97   Mon Nov 30 05:56 - 06:28  (00:31)
+last: write error
+last unavailable
+
+=== User metadata ===
+Current user: root
+UID: 0
+Groups: root
+Home: /root
+Shell: /usr/bin/bash
+
+=== Systemd services status ===
+  UNIT                           LOAD   ACTIVE SUB     DESCRIPTION
+  containerd.service             loaded active running containerd container runtime
+  cron.service                   loaded active running Regular background program processing daemon
+  dana-prod-inference.service    loaded active running /bin/bash /splunk-data/v1/Work_RAG-Server-Setup/scripts/serve_trtllm.sh
+  dbus.service                   loaded active running D-Bus System Message Bus
+  docker.service                 loaded active running Docker Application Container Engine
+  fwupd.service                  loaded active running Firmware update daemon
+  getty@tty1.service             loaded active running Getty on tty1
+  kesl.service                   loaded active running kesl
+  klnagent64.service             loaded active running Kaspersky Network Agent.
+  ModemManager.service           loaded active running Modem Manager
+  multipathd.service             loaded active running Device-Mapper Multipath Device Controller
+  nginx.service                  loaded active running A high performance web server and a reverse proxy server
+● nvidia-cdi-refresh.service     loaded failed failed  Refresh NVIDIA CDI specification file
+  open-vm-tools.service          loaded active running Service for virtual machines hosted on VMware
+  polkit.service                 loaded active running Authorization Manager
+  rsyslog.service                loaded active running System Logging Service
+  snap.cups.cups-browsed.service loaded active running Service for snap application cups.cups-browsed
+  snap.cups.cupsd.service        loaded active running Service for snap application cups.cupsd
+  snapd.service                  loaded active running Snap Daemon
+  SplunkForwarder.service        loaded active running Systemd service file for Splunk, generated by 'splunk enable boot-start'
+  ssh.service                    loaded active running OpenBSD Secure Shell server
+  systemd-journald.service       loaded active running Journal Service
+  systemd-logind.service         loaded active running User Login Management
+  systemd-networkd.service       loaded active running Network Configuration
+  systemd-resolved.service       loaded active running Network Name Resolution
+  systemd-timesyncd.service      loaded active running Network Time Synchronization
+  systemd-udevd.service          loaded active running Rule-based Manager for Device Events and Files
+  udisks2.service                loaded active running Disk Manager
+  unattended-upgrades.service    loaded active running Unattended Upgrades Shutdown
+  upower.service                 loaded active running Daemon for power management
+  vgauth.service                 loaded active running Authentication service for virtual machines hosted on VMware
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+31 loaded units listed.
+
+=== Cron jobs ===
+no crontab
+
+=== Systemd timers ===
+NEXT                            LEFT LAST                               PASSED UNIT                           ACTIVATES
+Tue 2026-12-08 19:40:00 UTC 3min 55s Tue 2026-12-08 19:30:00 UTC      6min ago sysstat-collect.timer          sysstat-collect.service
+Tue 2026-12-08 19:54:39 UTC    18min Tue 2026-12-08 18:54:39 UTC     41min ago gpu-health-report-retry.timer  gpu-health-report-retry.service
+Tue 2026-12-08 20:01:02 UTC    24min Tue 2026-12-08 19:01:44 UTC     34min ago dana-gpu-reconcile.timer       dana-gpu-reconcile.service
+Tue 2026-12-08 20:09:39 UTC    33min Tue 2026-12-08 19:09:39 UTC     26min ago gpu-webui-watch.timer          gpu-webui-watch.service
+Tue 2026-12-08 20:51:18 UTC 1h 15min Tue 2026-12-08 19:30:43 UTC      5min ago fwupd-refresh.timer            fwupd-refresh.service
+Tue 2026-12-08 23:53:59 UTC 4h 17min Tue 2026-12-08 16:02:41 UTC  3h 33min ago apt-daily.timer                apt-daily.service
+Wed 2026-12-09 00:00:00 UTC 4h 23min Tue 2026-12-08 00:00:00 UTC       19h ago dpkg-db-backup.timer           dpkg-db-backup.service
+Wed 2026-12-09 00:00:00 UTC 4h 23min Tue 2026-12-08 00:00:00 UTC       19h ago logrotate.timer                logrotate.service
+Wed 2026-12-09 00:07:00 UTC 4h 30min Tue 2026-12-08 00:07:00 UTC       19h ago sysstat-summary.timer          sysstat-summary.service
+Wed 2026-12-09 00:53:41 UTC 5h 17min Tue 2026-12-08 04:18:42 UTC       15h ago man-db.timer                   man-db.service
+Wed 2026-12-09 06:34:33 UTC      10h Tue 2026-12-08 06:48:52 UTC       12h ago apt-daily-upgrade.timer        apt-daily-upgrade.service
+Wed 2026-12-09 08:07:17 UTC      12h Tue 2026-12-08 08:07:17 UTC       11h ago update-notifier-download.timer update-notifier-download.service
+Wed 2026-12-09 08:16:50 UTC      12h Tue 2026-12-08 08:16:50 UTC       11h ago systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Wed 2026-12-09 11:26:45 UTC      15h Tue 2026-12-08 18:43:35 UTC     52min ago motd-news.timer                motd-news.service
+Sun 2026-12-13 03:10:43 UTC   4 days Sun 2026-12-06 03:10:54 UTC    2 days ago e2scrub_all.timer              e2scrub_all.service
+Sun 2026-12-13 15:45:12 UTC   4 days Sun 2026-12-06 17:47:23 UTC    2 days ago update-notifier-motd.timer     update-notifier-motd.service
+Mon 2026-12-14 00:15:42 UTC   5 days Mon 2026-12-07 00:55:01 UTC 1 day 18h ago fstrim.timer                   fstrim.service
+-                                  - -                                       - apport-autoreport.timer        apport-autoreport.service
+-                                  - Tue 2026-12-08 19:16:23 UTC     19min ago gpu-health-report.timer        gpu-health-report.service
+-                                  - -                                       - snapd.snap-repair.timer        snapd.snap-repair.service
+-                                  - -                                       - ua-timer.timer                 ua-timer.service
+
+21 timers listed.</pre>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">📄 database_and_dvc.log <span class="arrow"></span></div>
+      <div class="collapsible-content" id="log-database_and_dvc_log">
+        <pre>=== PostgreSQL logs ===
+no postgresql log files found in standard locations
+
+=== Docker postgres container logs ===
+=== container: dana-prod-postgres-1 ===
+2026-12-01T13:22:28.617449340Z 
+2026-12-01T13:22:28.617494492Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-01T13:22:28.617500247Z 
+2026-12-01T13:22:28.644976769Z 2026-12-01 13:22:28.644 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-01T13:22:28.645534189Z 2026-12-01 13:22:28.645 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-01T13:22:28.645552546Z 2026-12-01 13:22:28.645 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-01T13:22:28.647710988Z 2026-12-01 13:22:28.647 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-01T13:22:28.651435132Z 2026-12-01 13:22:28.651 UTC [28] LOG:  database system was shut down at 2026-12-01 13:22:27 UTC
+2026-12-01T13:22:28.657160293Z 2026-12-01 13:22:28.657 UTC [1] LOG:  database system is ready to accept connections
+2026-12-01T13:27:28.751034105Z 2026-12-01 13:27:28.750 UTC [26] LOG:  checkpoint starting: time
+2026-12-01T13:27:28.758868946Z 2026-12-01 13:27:28.758 UTC [26] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.009 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1A342D8, redo lsn=0/1A342A0
+2026-12-02T07:44:51.166768776Z 2026-12-02 07:44:51.166 UTC [105643] ERROR:  insert or update on table "chunks" violates foreign key constraint "chunks_document_id_fkey"
+2026-12-02T07:44:51.166857102Z 2026-12-02 07:44:51.166 UTC [105643] DETAIL:  Key (document_id)=(b90de378-2210-412c-a83c-5a47764ec47e) is not present in table "documents".
+2026-12-02T07:44:51.166871477Z 2026-12-02 07:44:51.166 UTC [105643] STATEMENT:  COPY public.chunks (id, document_id, parent_id, ordinal, chunk_type, content, heading_path, keywords, token_count, embedding_model, embedding, quality_score, is_verified, metadata, created_at) FROM stdin;
+2026-12-02T07:44:51.166887277Z 	
+2026-12-02T07:47:45.086934682Z 2026-12-02 07:47:45.086 UTC [26] LOG:  checkpoint starting: time
+2026-12-02T07:47:52.050991398Z 2026-12-02 07:47:52.050 UTC [26] LOG:  checkpoint complete: wrote 70 buffers (0.4%); 1 WAL file(s) added, 0 removed, 0 recycled; write=6.928 s, sync=0.003 s, total=6.965 s; sync files=20, longest=0.003 s, average=0.001 s; distance=5851 kB, estimate=5851 kB; lsn=0/1FEB1D8, redo lsn=0/1FEB1A0
+2026-12-02T08:17:45.346341866Z 2026-12-02 08:17:45.345 UTC [26] LOG:  checkpoint starting: time
+2026-12-02T08:19:03.745803459Z 2026-12-02 08:19:03.745 UTC [26] LOG:  checkpoint complete: wrote 784 buffers (4.8%); 0 WAL file(s) added, 0 removed, 1 recycled; write=78.386 s, sync=0.001 s, total=78.400 s; sync files=39, longest=0.001 s, average=0.001 s; distance=6031 kB, estimate=6031 kB; lsn=0/25CF080, redo lsn=0/25CF048
+=== container: dana-stage-postgres-1 ===
+2026-11-15T13:03:31.478170413Z 
+2026-11-15T13:03:31.478213685Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-11-15T13:03:31.478218876Z 
+2026-11-15T13:03:31.519072379Z 2026-11-15 13:03:31.518 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-11-15T13:03:31.519145369Z 2026-11-15 13:03:31.518 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-15T13:03:31.519185146Z 2026-11-15 13:03:31.518 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-15T13:03:31.522302709Z 2026-11-15 13:03:31.522 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-15T13:03:31.526240519Z 2026-11-15 13:03:31.526 UTC [30] LOG:  database system was shut down at 2026-11-15 13:03:02 UTC
+2026-11-15T13:03:31.532688334Z 2026-11-15 13:03:31.532 UTC [1] LOG:  database system is ready to accept connections
+2026-11-15T13:08:31.626186625Z 2026-11-15 13:08:31.625 UTC [28] LOG:  checkpoint starting: time
+2026-11-15T13:08:32.044225744Z 2026-11-15 13:08:32.043 UTC [28] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.404 s, sync=0.005 s, total=0.418 s; sync files=5, longest=0.004 s, average=0.001 s; distance=7 kB, estimate=7 kB; lsn=0/1A24FB0, redo lsn=0/1A24F78
+2026-11-25T11:28:04.147096899Z 2026-11-25 11:28:04.146 UTC [1] LOG:  received fast shutdown request
+2026-11-25T11:28:04.148211317Z 2026-11-25 11:28:04.148 UTC [1] LOG:  aborting any active transactions
+2026-11-25T11:28:04.150076256Z 2026-11-25 11:28:04.148 UTC [173197] FATAL:  terminating connection due to administrator command
+2026-11-25T11:28:04.150098258Z 2026-11-25 11:28:04.148 UTC [50] FATAL:  terminating connection due to administrator command
+2026-11-25T11:28:04.151626750Z 2026-11-25 11:28:04.151 UTC [1] LOG:  background worker "logical replication launcher" (PID 33) exited with exit code 1
+2026-11-25T11:28:04.155602358Z 2026-11-25 11:28:04.155 UTC [28] LOG:  shutting down
+2026-11-25T11:28:04.156699015Z 2026-11-25 11:28:04.156 UTC [28] LOG:  checkpoint starting: shutdown immediate
+2026-11-25T11:28:04.161651664Z 2026-11-25 11:28:04.161 UTC [28] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.007 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=7 kB; lsn=0/1A25060, redo lsn=0/1A25060
+2026-11-25T11:28:04.166084730Z 2026-11-25 11:28:04.165 UTC [1] LOG:  database system is shut down
+2026-11-25T15:07:25.569323578Z 
+2026-11-25T15:07:25.569358554Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-11-25T15:07:25.569365101Z 
+2026-11-25T15:07:25.594735037Z 2026-11-25 15:07:25.594 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-11-25T15:07:25.594868062Z 2026-11-25 15:07:25.594 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-25T15:07:25.594896220Z 2026-11-25 15:07:25.594 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-25T15:07:25.598089732Z 2026-11-25 15:07:25.598 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-25T15:07:25.602008680Z 2026-11-25 15:07:25.601 UTC [29] LOG:  database system was shut down at 2026-11-25 11:28:04 UTC
+2026-11-25T15:07:25.608863653Z 2026-11-25 15:07:25.608 UTC [1] LOG:  database system is ready to accept connections
+2026-11-25T15:12:25.701130579Z 2026-11-25 15:12:25.700 UTC [27] LOG:  checkpoint starting: time
+2026-11-25T15:12:25.713596311Z 2026-11-25 15:12:25.713 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.001 s, total=0.013 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1A25148, redo lsn=0/1A25110
+2026-12-01T07:59:56.258144071Z 2026-12-01 07:59:56.257 UTC [1] LOG:  received fast shutdown request
+2026-12-01T07:59:56.259561004Z 2026-12-01 07:59:56.259 UTC [1] LOG:  aborting any active transactions
+2026-12-01T07:59:56.261422099Z 2026-12-01 07:59:56.261 UTC [756117] FATAL:  terminating connection due to administrator command
+2026-12-01T07:59:56.262655116Z 2026-12-01 07:59:56.261 UTC [33] FATAL:  terminating connection due to administrator command
+2026-12-01T07:59:56.265662345Z 2026-12-01 07:59:56.265 UTC [1] LOG:  background worker "logical replication launcher" (PID 32) exited with exit code 1
+2026-12-01T07:59:56.268344786Z 2026-12-01 07:59:56.268 UTC [27] LOG:  shutting down
+2026-12-01T07:59:56.269821266Z 2026-12-01 07:59:56.269 UTC [27] LOG:  checkpoint starting: shutdown immediate
+2026-12-01T07:59:56.274718907Z 2026-12-01 07:59:56.274 UTC [27] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.007 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=0 kB; lsn=0/1A251F8, redo lsn=0/1A251F8
+2026-12-01T07:59:56.280323178Z 2026-12-01 07:59:56.280 UTC [1] LOG:  database system is shut down
+2026-12-01T08:02:46.654348797Z 
+2026-12-01T08:02:46.654373727Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-01T08:02:46.654377265Z 
+2026-12-01T08:02:46.673354524Z 2026-12-01 08:02:46.673 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-01T08:02:46.673361018Z 2026-12-01 08:02:46.673 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-01T08:02:46.673363327Z 2026-12-01 08:02:46.673 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-01T08:02:46.675071834Z 2026-12-01 08:02:46.675 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-01T08:02:46.678373468Z 2026-12-01 08:02:46.678 UTC [29] LOG:  database system was shut down at 2026-12-01 07:59:56 UTC
+2026-12-01T08:02:46.684304422Z 2026-12-01 08:02:46.684 UTC [1] LOG:  database system is ready to accept connections
+2026-12-01T08:07:46.778155687Z 2026-12-01 08:07:46.777 UTC [27] LOG:  checkpoint starting: time
+2026-12-01T08:07:46.787179107Z 2026-12-01 08:07:46.786 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.009 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1A252E0, redo lsn=0/1A252A8
+=== container: pgvector-kb-prod ===
+2026-11-12T11:00:43.302358936Z 
+2026-11-12T11:00:43.302413371Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-11-12T11:00:43.302419394Z 
+2026-11-12T11:00:43.562560397Z 2026-11-12 11:00:43.562 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-11-12T11:00:43.562600421Z 2026-11-12 11:00:43.562 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-12T11:00:43.562605604Z 2026-11-12 11:00:43.562 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-12T11:00:43.566677239Z 2026-11-12 11:00:43.566 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-12T11:00:43.572204687Z 2026-11-12 11:00:43.571 UTC [35] LOG:  database system was shut down at 2026-11-12 10:42:44 UTC
+2026-11-12T11:00:43.581719067Z 2026-11-12 11:00:43.581 UTC [1] LOG:  database system is ready to accept connections
+2026-11-12T11:05:43.573650673Z 2026-11-12 11:05:43.572 UTC [33] LOG:  checkpoint starting: time
+2026-11-12T11:05:43.853128971Z 2026-11-12 11:05:43.852 UTC [33] LOG:  checkpoint complete: wrote 5 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.266 s, sync=0.005 s, total=0.281 s; sync files=3, longest=0.003 s, average=0.002 s; distance=4 kB, estimate=4 kB; lsn=0/73E27C28, redo lsn=0/73E27BF0
+2026-11-25T11:28:04.147059177Z 2026-11-25 11:28:04.146 UTC [1] LOG:  received fast shutdown request
+2026-11-25T11:28:04.148277801Z 2026-11-25 11:28:04.148 UTC [1] LOG:  aborting any active transactions
+2026-11-25T11:28:04.151244341Z 2026-11-25 11:28:04.151 UTC [1] LOG:  background worker "logical replication launcher" (PID 38) exited with exit code 1
+2026-11-25T11:28:04.151357872Z 2026-11-25 11:28:04.151 UTC [33] LOG:  shutting down
+2026-11-25T11:28:04.152508844Z 2026-11-25 11:28:04.152 UTC [33] LOG:  checkpoint starting: shutdown immediate
+2026-11-25T11:28:04.195735295Z 2026-11-25 11:28:04.195 UTC [33] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.036 s, sync=0.002 s, total=0.045 s; sync files=3, longest=0.002 s, average=0.001 s; distance=0 kB, estimate=3 kB; lsn=0/73E27CD8, redo lsn=0/73E27CD8
+2026-11-25T11:28:04.254340434Z 2026-11-25 11:28:04.254 UTC [1] LOG:  database system is shut down
+2026-11-25T15:07:25.207515248Z 
+2026-11-25T15:07:25.207540246Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-11-25T15:07:25.207543068Z 
+2026-11-25T15:07:25.436943271Z 2026-11-25 15:07:25.436 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-11-25T15:07:25.437278988Z 2026-11-25 15:07:25.437 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-25T15:07:25.437302562Z 2026-11-25 15:07:25.437 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-25T15:07:25.439726386Z 2026-11-25 15:07:25.439 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-25T15:07:25.444924510Z 2026-11-25 15:07:25.444 UTC [29] LOG:  database system was shut down at 2026-11-25 11:28:04 UTC
+2026-11-25T15:07:25.456340858Z 2026-11-25 15:07:25.456 UTC [1] LOG:  database system is ready to accept connections
+2026-11-25T15:12:25.447204604Z 2026-11-25 15:12:25.446 UTC [27] LOG:  checkpoint starting: time
+2026-11-25T15:12:25.523747365Z 2026-11-25 15:12:25.523 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.066 s, sync=0.002 s, total=0.077 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/73E27DC0, redo lsn=0/73E27D88
+2026-12-01T07:59:56.250710419Z 2026-12-01 07:59:56.250 UTC [1] LOG:  received fast shutdown request
+2026-12-01T07:59:56.256381043Z 2026-12-01 07:59:56.252 UTC [1] LOG:  aborting any active transactions
+2026-12-01T07:59:56.262650097Z 2026-12-01 07:59:56.262 UTC [1] LOG:  background worker "logical replication launcher" (PID 32) exited with exit code 1
+2026-12-01T07:59:56.262757047Z 2026-12-01 07:59:56.262 UTC [27] LOG:  shutting down
+2026-12-01T07:59:56.263984854Z 2026-12-01 07:59:56.263 UTC [27] LOG:  checkpoint starting: shutdown immediate
+2026-12-01T07:59:56.313381470Z 2026-12-01 07:59:56.313 UTC [27] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.041 s, sync=0.001 s, total=0.051 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=0 kB; lsn=0/73E27E70, redo lsn=0/73E27E70
+2026-12-01T07:59:56.369315593Z 2026-12-01 07:59:56.368 UTC [1] LOG:  database system is shut down
+2026-12-01T08:02:45.681000027Z 
+2026-12-01T08:02:45.681028755Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-01T08:02:45.681031906Z 
+2026-12-01T08:02:46.035545033Z 2026-12-01 08:02:46.035 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-01T08:02:46.035925494Z 2026-12-01 08:02:46.035 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-01T08:02:46.035943284Z 2026-12-01 08:02:46.035 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-01T08:02:46.037833912Z 2026-12-01 08:02:46.037 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-01T08:02:46.042037338Z 2026-12-01 08:02:46.041 UTC [29] LOG:  database system was shut down at 2026-12-01 07:59:56 UTC
+2026-12-01T08:02:46.051982887Z 2026-12-01 08:02:46.051 UTC [1] LOG:  database system is ready to accept connections
+2026-12-01T08:07:46.126048497Z 2026-12-01 08:07:46.125 UTC [27] LOG:  checkpoint starting: time
+2026-12-01T08:07:46.194638995Z 2026-12-01 08:07:46.194 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.060 s, sync=0.002 s, total=0.070 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/73E27F58, redo lsn=0/73E27F20
+
+=== DVC logs (knowledgebase versioning) ===
+--- DVC dir: /splunk-data/production/Work_Credit-RAG_Phase1/components/knowledgebase ---
+total 232
+drwxr-xr-x  9 root root  4096 Nov 12 09:36 .
+drwxr-xr-x 10 root root  4096 Nov 12 04:36 ..
+drwxr-xr-x  3 root root  4096 Nov 11 05:38 .agent
+-rw-r--r--  1 root root   661 Nov 11 05:38 apply_conservative.py
+drwxr-xr-x  6 root root  4096 Nov 11 05:38 archive
+-rw-r--r--  1 root root   563 Nov 11 05:38 debug_tsv.py
+drwxr-xr-x  4 root root  4096 Nov 11 05:38 docs
+-rw-r--r--  1 root root    52 Nov 11 05:32 .git
+drwxr-xr-x  3 root root  4096 Nov 11 05:38 .github
+-rw-r--r--  1 root root   835 Nov 11 05:38 .gitignore
+-rw-r--r--  1 root root   111 Nov 11 05:38 .gitmodules
+-rw-r--r--  1 root root 70427 Nov 11 05:38 KB_ARCHITECTURE.md
+drwxr-xr-x 14 root root  4096 Nov 12 09:36 kb-manager
+drwxr-xr-x  5 root root  4096 Nov 12 09:36 kb-source
+-rw-r--r--  1 root root   536 Nov 11 05:38 .mcp.json
+-rw-r--r--  1 root root    74 Nov 11 05:38 opencode.json
+-rw-r--r--  1 root root 26152 Nov 11 05:38 prismal_architecture.svg
+-rw-r--r--  1 root root 33451 Nov 12 11:13 README.md
+-rw-r--r--  1 root root 18515 Nov 11 05:38 retrieval-evaluation-research.md
+drwxr-xr-x  2 root root  4096 Nov 11 05:38 scripts
+-rw-r--r--  1 root root  6528 Nov 11 05:38 SKILL.md
+-rw-r--r--  1 root root   232 Nov 11 05:38 start_guardrails.py</pre>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">📄 matrix.tsv <span class="arrow"></span></div>
+      <div class="collapsible-content" id="log-matrix_tsv">
+        <pre>port	service	http_code	body_preview
+9000	manager	000	
+8000	kb	200	
+8200	guardrails	200	
+8100	orchestrator	200	
+3000	trace-collector	000	
+3001	langfuse	000	
+13000	webui	200	
+8085	jenkins	200	
+8088	service:8088	200	
+8010	service:8010	000	
+8001	service:8001	200	
+8002	service:8002	200	
+8003	service:8003	200	
+18000	gemma	200	
+18100	service:18100	200	
+18200	service:18200	200	
+13100	service:13100	200	</pre>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">📄 restart.log <span class="arrow"></span></div>
+      <div class="collapsible-content" id="log-restart_log">
+        <pre>Restart attempt at 2026-12-08T19:16:38Z
+Machine type: production_gpu
+Detected stack mode: compose
+
+--- Production GPU mode: compose stack restart ---
+Bringing up compose stack dana-prod with /splunk-data/production/Work_Credit-RAG_Phase1/deploy/compose/.env.prod
+ Container dana-prod-postgres-1 Running 
+ Container dana-prod-redis-1 Running 
+ Container dana-prod-kb-1 Running 
+ Container dana-prod-guardrails-1 Running 
+ Container dana-prod-orchestrator-1 Running 
+ Container dana-prod-tracing-1 Running 
+ Container dana-prod-webui-1 Running 
+ Container dana-prod-redis-1 Waiting 
+ Container dana-prod-postgres-1 Waiting 
+ Container dana-prod-redis-1 Healthy 
+ Container dana-prod-postgres-1 Healthy 
+ Container dana-prod-guardrails-1 Waiting 
+ Container dana-prod-kb-1 Waiting 
+ Container dana-prod-kb-1 Healthy 
+ Container dana-prod-guardrails-1 Healthy 
+ Container dana-prod-orchestrator-1 Waiting 
+ Container dana-prod-orchestrator-1 Healthy 
+[0;32m[OK][0m   compose up succeeded
+ Container dana-jenkins-prod Running 
+[0;32m[OK][0m   jenkins compose up succeeded
+ana-prod-kb-1 Healthy 
+ Container dana-prod-guardrails-1 Healthy 
+ Container dana-prod-orchestrator-1 Waiting 
+ Container dana-prod-orchestrator-1 Healthy 
+ Container dana-jenkins-prod Running </pre>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">📄 run.log <span class="arrow"></span></div>
+      <div class="collapsible-content" id="log-run_log">
+        <pre>
+[0;36m======================================================================[0m
+[0;36m  GPU Full Recovery Report — 20261208T191626Z-ai-gpu1[0m
+[0;36m======================================================================[0m
+  Host:        ai-gpu1
+  Repo:        /splunk-data/production/Work_Credit-RAG_Phase1
+  Server-setup: /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup
+  Output:      /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1
+  Root:        no
+  Push:        enabled
+  Restart:     enabled
+  Screenshot:  enabled
+[0;36m======================================================================[0m
+
+[0;32m[OK][0m   Running as root — full access to docker, journalctl, bash history
+[0;32m[OK][0m   Running as root — full access to docker, journalctl, bash history
+[0;32m[OK][0m   machine type from GPU_MACHINE_TYPE: production_gpu
+[0;32m[OK][0m   machine type from GPU_MACHINE_TYPE: production_gpu
+
+[0;36m[██████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  15%  Collecting host metadata
+[0;34m[INFO][0m Step 3/20: Collecting host metadata
+[0;34m[INFO][0m Step 3/20: Collecting host metadata
+[0;32m[OK][0m   host metadata -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/meta/host_metadata.txt
+[0;32m[OK][0m   host metadata -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/meta/host_metadata.txt
+
+[0;36m[████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  20%  Collecting all git commits (last 3 days)
+[0;34m[INFO][0m Step 4/20: Collecting all git commits (last 3 days)
+[0;34m[INFO][0m Step 4/20: Collecting all git commits (last 3 days)
+[0;32m[OK][0m   umbrella commits -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/commits/umbrella_commits.txt
+[0;32m[OK][0m   umbrella commits -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/commits/umbrella_commits.txt
+
+[0;36m[██████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  25%  Collecting shell command history (last 3 days)
+[0;34m[INFO][0m Step 5/20: Collecting shell command history (last 3 days)
+[0;34m[INFO][0m Step 5/20: Collecting shell command history (last 3 days)
+[0;32m[OK][0m   shell history -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/commands/shell_history.txt
+[0;32m[OK][0m   shell history -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/commands/shell_history.txt
+
+[0;36m[████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  30%  Collecting all container logs
+[0;34m[INFO][0m Step 6/20: Collecting all container logs
+[0;34m[INFO][0m Step 6/20: Collecting all container logs
+[0;32m[OK][0m   collected logs from 39 containers
+[0;32m[OK][0m   collected logs from 39 containers
+
+[0;36m[██████████████░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  35%  Collecting database and DVC logs
+[0;34m[INFO][0m Step 7/20: Collecting database and DVC logs
+[0;34m[INFO][0m Step 7/20: Collecting database and DVC logs
+[0;32m[OK][0m   database and dvc logs -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/logs/database_and_dvc.log
+[0;32m[OK][0m   database and dvc logs -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/logs/database_and_dvc.log
+
+[0;36m[████████████████░░░░░░░░░░░░░░░░░░░░░░░░][0m  40%  Collecting host /tmp logs
+[0;34m[INFO][0m Step 8/20: Collecting host /tmp logs
+[0;34m[INFO][0m Step 8/20: Collecting host /tmp logs
+[0;32m[OK][0m   collected 0 host log files
+[0;32m[OK][0m   collected 0 host log files
+
+[0;36m[██████████████████░░░░░░░░░░░░░░░░░░░░░░][0m  45%  Collecting builds and runs
+[0;34m[INFO][0m Step 9/20: Collecting builds and runs
+[0;34m[INFO][0m Step 9/20: Collecting builds and runs
+[0;32m[OK][0m   builds/runs -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/builds/builds_and_runs.txt
+[0;32m[OK][0m   builds/runs -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/builds/builds_and_runs.txt
+
+[0;36m[████████████████████░░░░░░░░░░░░░░░░░░░░][0m  50%  Collecting knowledgebase details
+[0;34m[INFO][0m Step 10/20: Collecting knowledgebase details
+[0;34m[INFO][0m Step 10/20: Collecting knowledgebase details
+[0;32m[OK][0m   kb version probe -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/kb/kb_version.json (verdict: match)
+[0;32m[OK][0m   kb version probe -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/kb/kb_version.json (verdict: match)
+[0;32m[OK][0m   knowledgebase details -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/kb/kb_details.txt
+[0;32m[OK][0m   knowledgebase details -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/kb/kb_details.txt
+
+[0;36m[██████████████████████░░░░░░░░░░░░░░░░░░][0m  55%  Attempting service restart
+[0;34m[INFO][0m Step 11/20: Attempting service restart
+[0;34m[INFO][0m Step 11/20: Attempting service restart
+[0;32m[OK][0m   compose up succeeded
+[0;32m[OK][0m   jenkins compose up succeeded
+[0;32m[OK][0m   restart log -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/restart/restart.log
+[0;32m[OK][0m   restart log -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/restart/restart.log
+--- Post-restart processes ---
+root        4034  0.2  0.0  58284 56464 ?        Ss   Dec01  28:44 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999         4620  0.0  0.0 17247808 409496 ?     Ss   Dec01   0:42 postgres
+999         4970  0.0  0.0 220368 71932 ?        Ss   Dec01   4:03 postgres
+root        4982  0.0  0.0   2564  2268 ?        Ss   Dec01   0:38 /usr/bin/tini -- /usr/local/bin/jenkins.sh
+root        5041  0.8  0.0 5495708 414784 ?      Ssl  Dec01  93:05 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root        5974  0.3  0.1 42800340 1651732 ?    Sl   Dec01  35:27 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
+999         5999  0.0  0.0 17247940 192628 ?     Ss   Dec01   0:00 postgres: checkpointer 
+999         6000  0.0  0.0 17247964 192304 ?     Ss   Dec01   0:08 postgres: background writer 
+999         6002  0.0  0.0 17247808 77460 ?      Ss   Dec01   0:09 postgres: walwriter 
+999         6003  0.0  0.0 17249404 62084 ?      Ss   Dec01   0:09 postgres: autovacuum launcher 
+999         6004  0.0  0.0 17249392 61636 ?      Ss   Dec01   0:00 postgres: logical replication launcher 
+999         6326  0.0  0.0 220500 62560 ?        Ss   Dec01   0:00 postgres: checkpointer 
+999         6327  0.0  0.0 220524 62256 ?        Ss   Dec01   0:08 postgres: background writer 
+999         6329  0.0  0.0 220368 65160 ?        Ss   Dec01   0:08 postgres: walwriter 
+999         6330  0.0  0.0 221964 62016 ?        Ss   Dec01   0:14 postgres: autovacuum launcher 
+999         6331  0.0  0.0 221952 61636 ?        Ss   Dec01   0:00 postgres: logical replication launcher 
+999         6534  0.0  0.0 225728 68964 ?        Ss   Dec01   0:30 postgres: postgres kb_manager 172.30.101.5(52014) idle
+root      714577  0.2  0.0  59288 57712 ?        Ss   Dec01  29:14 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999       714580  0.0  0.0 220368 71912 ?        Ss   Dec01   4:03 postgres
+999       714917  0.0  0.0 220500 70256 ?        Ss   Dec01   0:00 postgres: checkpointer 
+999       714920  0.0  0.0 220524 62408 ?        Ss   Dec01   0:08 postgres: background writer 
+999       714926  0.0  0.0 220368 65192 ?        Ss   Dec01   0:08 postgres: walwriter 
+999       714928  0.0  0.0 221964 61996 ?        Ss   Dec01   0:14 postgres: autovacuum launcher 
+999       714929  0.0  0.0 221952 61696 ?        Ss   Dec01   0:00 postgres: logical replication launcher 
+root     3239316  0.9  0.0 5524480 436028 ?      Ssl  Dec02  90:50 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+999      3504080  0.0  0.0 225920 76384 ?        Ss   Dec02   3:51 postgres: postgres kb_manager 172.30.110.6(43500) idle
+999      3522152  0.0  0.0 228556 78904 ?        Ss   Dec02   3:38 postgres: postgres kb_manager 172.30.110.6(35846) idle
+999      3956597  0.0  0.0 222592 16512 ?        Ss   Dec03   0:15 postgres: postgres kb_manager 172.30.101.5(37300) idle
+[0;32m[OK][0m   post-restart process check
+[0;32m[OK][0m   post-restart process check
+
+[0;36m[████████████████████████░░░░░░░░░░░░░░░░][0m  60%  Testing all service endpoints (curl health matrix)
+[0;34m[INFO][0m Step 12/20: Testing all service endpoints (curl health matrix)
+[0;34m[INFO][0m Step 12/20: Testing all service endpoints (curl health matrix)
+[0;32m[OK][0m   WebUI publishes :13000 (port overlay applied correctly)
+[0;32m[OK][0m   WebUI publishes :13000 (port overlay applied correctly)
+
+[0;36m[██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m   5%  probing port 90009000	manager	000	
+
+[0;36m[████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  11%  probing port 80008000	kb	200	
+[0;32m[OK][0m   :8000 (kb) up
+[0;32m[OK][0m   :8000 (kb) up
+
+[0;36m[███████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  17%  probing port 82008200	guardrails	200	
+[0;32m[OK][0m   :8200 (guardrails) up
+[0;32m[OK][0m   :8200 (guardrails) up
+
+[0;36m[█████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  23%  probing port 81008100	orchestrator	200	
+[0;32m[OK][0m   :8100 (orchestrator) up
+[0;32m[OK][0m   :8100 (orchestrator) up
+
+[0;36m[███████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  29%  probing port 30003000	trace-collector	000	
+
+[0;36m[██████████████░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  35%  probing port 30013001	langfuse	000	
+
+[0;36m[████████████████░░░░░░░░░░░░░░░░░░░░░░░░][0m  41%  probing port 1300013000	webui	200	
+tr: write error: Broken pipe
+[0;32m[OK][0m   webui :13000 up
+[0;32m[OK][0m   webui :13000 up
+
+[0;36m[██████████████████░░░░░░░░░░░░░░░░░░░░░░][0m  47%  probing port 80858085	jenkins	200	
+[0;32m[OK][0m   jenkins :8085 up
+[0;32m[OK][0m   jenkins :8085 up
+
+[0;36m[█████████████████████░░░░░░░░░░░░░░░░░░░][0m  52%  probing port 80888088	service:8088	200	
+
+[0;36m[███████████████████████░░░░░░░░░░░░░░░░░][0m  58%  probing port 80108010	service:8010	000	
+
+[0;36m[█████████████████████████░░░░░░░░░░░░░░░][0m  64%  probing port 80018001	service:8001	200	
+
+[0;36m[████████████████████████████░░░░░░░░░░░░][0m  70%  probing port 80028002	service:8002	200	
+
+[0;36m[██████████████████████████████░░░░░░░░░░][0m  76%  probing port 80038003	service:8003	200	
+
+[0;36m[████████████████████████████████░░░░░░░░][0m  82%  probing port 1800018000	gemma	200	
+
+[0;36m[███████████████████████████████████░░░░░][0m  88%  probing port 1810018100	service:18100	200	
+
+[0;36m[█████████████████████████████████████░░░][0m  94%  probing port 1820018200	service:18200	200	
+
+[0;36m[████████████████████████████████████████][0m 100%  probing port 1310013100	service:13100	200	
+
+{"status":"ready","dependencies":[{"name":"knowledgebase","status":"ready","url":"http://kb:8000","error":null},{"name":"guardrails","status":"ready","url":"http://guardrails:8200","error":null}]}
+{"status":"ready","nemo_config_loaded":true,"upstream_reachable":true,"policy_version":"mvp-1"}
+
+[0;36m[██████████████████████████░░░░░░░░░░░░░░][0m  65%  Running E2E random KB FAQ QA (10) + latency metrics
+[0;34m[INFO][0m Step 13/20: Running E2E random KB FAQ QA (10) + latency metrics
+[0;34m[INFO][0m Step 13/20: Running E2E random KB FAQ QA (10) + latency metrics
+[qa] 1/10: خطوط قرمز امتیاز اعتباری چیست؟
+[qa] 2/10: خطوط قرمز امتیاز اعتباری برای افراد چیست؟
+[qa] 3/10: اگر فکر می کنم اطلاعات گزارش اعتباری من اشتباه است، چه کاری باید انجام بدهم؟
+[qa] 4/10: کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟
+[qa] 5/10: اطلاعات موجود در گزارش اعتباری هر چند وقت یک‌بار به روزرسانی می‌شوند؟
+[qa] 6/10: سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟
+[qa] 7/10: مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟
+[qa] 8/10: به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟
+[qa] 9/10: هدف از اعتبارسنجی چیست؟
+[qa] 10/10: چه عواملی امتیاز اعتباری من را کاهش می‌دهد؟
+[qa] done passed=10/10 seed=1796757433 e2e_p50=9591.6ms
+[0;32m[OK][0m   random KB QA batch passed
+[0;32m[OK][0m   random KB QA batch passed
+
+[0;36m[████████████████████████████░░░░░░░░░░░░][0m  70%  Capturing headless screenshots
+[0;34m[INFO][0m Step 14/20: Capturing headless screenshots
+[0;34m[INFO][0m Step 14/20: Capturing headless screenshots
+[0;32m[OK][0m   browser for screenshots: chromium
+[0;32m[OK][0m   browser for screenshots: chromium
+[0;32m[OK][0m   shot kb-manager-docs (playwright)
+[0;32m[OK][0m   shot kb-manager-docs (playwright)
+[0;32m[OK][0m   shot orch-docs (playwright)
+[0;32m[OK][0m   shot orch-docs (playwright)
+[0;32m[OK][0m   shot guard-docs (playwright)
+[0;32m[OK][0m   shot guard-docs (playwright)
+[1;33m[WARN][0m no browser for webui-home — wrote URL stub
+[1;33m[WARN][0m no browser for webui-home — wrote URL stub
+[0;32m[OK][0m   shot webui-alt (playwright)
+[0;32m[OK][0m   shot webui-alt (playwright)
+[0;32m[OK][0m   shot jenkins-login (playwright)
+[0;32m[OK][0m   shot jenkins-login (playwright)
+[1;33m[WARN][0m no browser for manager-ui — wrote URL stub
+[1;33m[WARN][0m no browser for manager-ui — wrote URL stub
+[1;33m[WARN][0m no browser for manager-docs — wrote URL stub
+[1;33m[WARN][0m no browser for manager-docs — wrote URL stub
+[0;32m[OK][0m   shot gemma-docs (playwright)
+[0;32m[OK][0m   shot gemma-docs (playwright)
+
+[0;36m[██████████████████████████████░░░░░░░░░░][0m  75%  Screenshot gallery (Jenkins login + UIs, 10s delay)
+[0;34m[INFO][0m Step 15/20: Screenshot gallery (Jenkins login + UIs, 10s delay)
+[0;34m[INFO][0m Step 15/20: Screenshot gallery (Jenkins login + UIs, 10s delay)
+[shot] jenkins-status: OK via playwright (http://127.0.0.1:8085/login)
+[shot] kb-manager-docs: OK via chrome (http://127.0.0.1:8000/docs)
+[shot] kb-manager-redoc: OK via chrome (http://127.0.0.1:8000/redoc)
+[shot] webui-main: OK via playwright (http://127.0.0.1:13000/)
+[shot] webui-alt: OK via playwright (http://127.0.0.1:8088/)
+[shot] webui-stage: OK via playwright (http://127.0.0.1:13100/)
+[shot] manager-ui: FAIL via stub (http://127.0.0.1:9000/)
+[shot] manager-docs: FAIL via stub (http://127.0.0.1:9000/docs)
+[shot] orch-docs: OK via chrome (http://127.0.0.1:8100/docs)
+[shot] guard-docs: OK via chrome (http://127.0.0.1:8200/docs)
+[shot] gemma-docs: OK via chrome (http://127.0.0.1:18000/docs)
+[shot] done 9/11
+total 1004
+drwxr-xr-x 12 root root   4096 Dec  8 19:35 .
+drwxr-xr-x 15 root root   4096 Dec  8 19:16 ..
+drwxr-xr-x  2 root root   4096 Dec  8 19:21 .chrome-profile-gemma-docs
+drwxr-xr-x  2 root root   4096 Dec  8 19:19 .chrome-profile-guard-docs
+drwxr-xr-x  2 root root   4096 Dec  8 19:21 .chrome-profile-jenkins-login
+drwxr-xr-x  2 root root   4096 Dec  8 19:18 .chrome-profile-kb-manager-docs
+drwxr-xr-x  2 root root   4096 Dec  8 19:27 .chrome-profile-kb-manager-redoc
+drwxr-xr-x  2 root root   4096 Dec  8 19:21 .chrome-profile-manager-docs
+drwxr-xr-x  2 root root   4096 Dec  8 19:21 .chrome-profile-manager-ui
+drwxr-xr-x  2 root root   4096 Dec  8 19:19 .chrome-profile-orch-docs
+drwxr-xr-x  2 root root   4096 Dec  8 19:21 .chrome-profile-webui-alt
+drwxr-xr-x  2 root root   4096 Dec  8 19:20 .chrome-profile-webui-home
+-rw-r--r--  1 root root   1724 Dec  8 19:35 gallery.json
+-rw-r--r--  1 root root    731 Dec  8 19:21 gemma-docs.chrome.log
+-rw-r--r--  1 root root   5738 Dec  8 19:35 gemma-docs.png
+-rw-r--r--  1 root root     22 Dec  8 19:35 gemma-docs.py.log
+-rw-r--r--  1 root root    731 Dec  8 19:19 guard-docs.chrome.log
+-rw-r--r--  1 root root   5738 Dec  8 19:33 guard-docs.png
+-rw-r--r--  1 root root     22 Dec  8 19:33 guard-docs.py.log
+-rw-r--r--  1 root root    731 Dec  8 19:21 jenkins-login.chrome.log
+-rw-r--r--  1 root root 492327 Dec  8 19:21 jenkins-login.png
+-rw-r--r--  1 root root      0 Dec  8 19:21 jenkins-login.py.log
+-rw-r--r--  1 root root  51252 Dec  8 19:22 jenkins-status.png
+-rw-r--r--  1 root root    731 Dec  8 19:18 kb-manager-docs.chrome.log
+-rw-r--r--  1 root root   5738 Dec  8 19:24 kb-manager-docs.png
+-rw-r--r--  1 root root     22 Dec  8 19:24 kb-manager-docs.py.log
+-rw-r--r--  1 root root   5738 Dec  8 19:27 kb-manager-redoc.png
+-rw-r--r--  1 root root     22 Dec  8 19:27 kb-manager-redoc.py.log
+-rw-r--r--  1 root root      0 Dec  8 19:35 listing.txt
+-rw-r--r--  1 root root    731 Dec  8 19:21 manager-docs.chrome.log
+-rw-r--r--  1 root root   1577 Dec  8 19:28 manager-docs.py.log
+-rw-r--r--  1 root root     27 Dec  8 19:28 manager-docs.url.txt
+-rw-r--r--  1 root root    731 Dec  8 19:21 manager-ui.chrome.log
+-rw-r--r--  1 root root   1569 Dec  8 19:28 manager-ui.py.log
+-rw-r--r--  1 root root     23 Dec  8 19:28 manager-ui.url.txt
+-rw-r--r--  1 root root    731 Dec  8 19:19 orch-docs.chrome.log
+-rw-r--r--  1 root root   5738 Dec  8 19:31 orch-docs.png
+-rw-r--r--  1 root root     22 Dec  8 19:31 orch-docs.py.log
+-rw-r--r--  1 root root    731 Dec  8 19:21 webui-alt.chrome.log
+-rw-r--r--  1 root root 132987 Dec  8 19:28 webui-alt.png
+-rw-r--r--  1 root root      0 Dec  8 19:21 webui-alt.py.log
+-rw-r--r--  1 root root    731 Dec  8 19:20 webui-home.chrome.log
+-rw-r--r--  1 root root    165 Dec  8 19:21 webui-home.py.log
+-rw-r--r--  1 root root     24 Dec  8 19:21 webui-home.url.txt
+-rw-r--r--  1 root root 100881 Dec  8 19:27 webui-main.png
+-rw-r--r--  1 root root  62961 Dec  8 19:28 webui-stage.png
+
+[0;36m[████████████████████████████████░░░░░░░░][0m  80%  Host inventory + Jenkins status
+[0;34m[INFO][0m Step 16/20: Host inventory + Jenkins status
+[0;34m[INFO][0m Step 16/20: Host inventory + Jenkins status
+[host] ports_open=14/18 gpus=1
+[jenkins] status=DEGRADED healthy=False reasons=['stale_images:rag-tracing:local,dana-jenkins:lts', 'last_build_FAILURE', 'docker_compose_build_failed', 'jenkins_result_failure'] forensics=['docker_compose_build_failed', 'jenkins_result_failure']
+[1;33m[WARN][0m jenkins_status reported degraded (recorded anyway)
+[1;33m[WARN][0m jenkins_status reported degraded (recorded anyway)
+[webui-watch] pinned=2b4674ecb414 tip=ad2544eb7add ahead=1
+[webui-watch] jenkins multibranch_scan=302 ahead=1
+
+[0;36m[██████████████████████████████████░░░░░░][0m  85%  Collecting command/shutdown/reboot/user metadata
+[0;34m[INFO][0m Step 17/20: Collecting command/shutdown/reboot/user metadata
+[0;34m[INFO][0m Step 17/20: Collecting command/shutdown/reboot/user metadata
+[0;32m[OK][0m   command/shutdown/reboot/user metadata -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/logs/command_shutdown_reboot_user.log
+[0;32m[OK][0m   command/shutdown/reboot/user metadata -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/logs/command_shutdown_reboot_user.log
+
+[0;36m[████████████████████████████████████░░░░][0m  90%  Writing REPORT.md
+[0;34m[INFO][0m Step 18/20: Writing REPORT.md
+[0;34m[INFO][0m Step 18/20: Writing REPORT.md
+[0;32m[OK][0m   wrote /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/REPORT.md
+[0;32m[OK][0m   wrote /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261208T191626Z-ai-gpu1/REPORT.md
+
+[0;36m[██████████████████████████████████████░░][0m  95%  Generating HTML dashboard
+[0;34m[INFO][0m Step 19/20: Generating HTML dashboard
+[0;34m[INFO][0m Step 19/20: Generating HTML dashboard</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Screenshots Section -->
+<div class="section">
+  <div class="card">
+    <h2>📸 Screenshots</h2>
+    <div class="screenshot-grid">
+      <div class="screenshot-item"><img src="screenshots/gemma-docs.png" alt="gemma-docs.png"><div class="caption">gemma-docs.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/guard-docs.png" alt="guard-docs.png"><div class="caption">guard-docs.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/jenkins-login.png" alt="jenkins-login.png"><div class="caption">jenkins-login.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/jenkins-status.png" alt="jenkins-status.png"><div class="caption">jenkins-status.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/kb-manager-docs.png" alt="kb-manager-docs.png"><div class="caption">kb-manager-docs.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/kb-manager-redoc.png" alt="kb-manager-redoc.png"><div class="caption">kb-manager-redoc.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/orch-docs.png" alt="orch-docs.png"><div class="caption">orch-docs.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/webui-alt.png" alt="webui-alt.png"><div class="caption">webui-alt.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/webui-main.png" alt="webui-main.png"><div class="caption">webui-main.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/webui-stage.png" alt="webui-stage.png"><div class="caption">webui-stage.png</div></div>
+    </div>
+    <p style="font-size: 12px; color: #666;">Screenshots captured for all service endpoints (WebUI, health pages, Jenkins login).</p>
+  </div>
+</div>
+
+<!-- Artifacts Section -->
+<div class="section">
+  <div class="card">
+    <h2>📁 All Artifacts</h2>
+    <ul class="artifact-list">
+      <li><a href="REPORT.md">REPORT.md</a> — Full text report</li>
+      <li><a href="run.log">run.log</a> — Complete execution log</li>
+      <li><a href="meta/host_metadata.txt">Host Metadata</a> — System info, uptime, docker state</li>
+      <li><a href="commits/umbrella_commits.txt">Git Commits</a> — All commits (last 3 days)</li>
+      <li><a href="commands/shell_history.txt">Command History</a> — Shell commands, shutdown/reboot events</li>
+      <li><a href="logs/database_and_dvc.log">Database + DVC Logs</a> — PostgreSQL and KB versioning</li>
+      <li><a href="curl/matrix.tsv">Health Matrix (TSV)</a> — Raw health check data</li>
+      <li><a href="e2e/summary.txt">E2E Summary</a> — Chat QA test results</li>
+      <li><a href="kb/kb_details.txt">KB Details</a> — Knowledgebase version, chunks, entity lists</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+</body>
+<script>
+function toggleCollapsible(header) {
+  const content = header.nextElementSibling;
+  const arrow = header.querySelector('.arrow');
+  const isExpanded = header.classList.contains('expanded');
+  if (isExpanded) {
+    header.classList.remove('expanded');
+    content.classList.remove('expanded');
+    arrow.style.transform = 'rotate(0deg)';
+  } else {
+    header.classList.add('expanded');
+    content.classList.add('expanded');
+    arrow.style.transform = 'rotate(-90deg)';
+  }
+}
+</script>
+</html>
