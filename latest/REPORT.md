@@ -1,15 +1,15 @@
-# GPU Full Recovery Report — `20261209T093327Z-ai-gpu1`
+# GPU Full Recovery Report — `20261209T101818Z-ai-gpu1`
 
 | Field | Value |
 |------|------|
-| UTC | 2026-12-09T09:53:06Z |
+| UTC | 2026-12-09T10:31:42Z |
 | Host | ai-gpu1 |
-| Status | **HEALTHY** |
+| Status | **DEGRADED** |
 | Mode | `compose` |
 | Umbrella HEAD | 6334e4b |
 | last_good | 2578997c77df60f14efb81e6160b095c67afd1c4 |
 | deployed | none |
-| QA | 10 / 10 chat passes |
+| QA | 0 / 10 chat passes |
 | Health failures | 0 |
 
 ## What this run did
@@ -52,102 +52,63 @@ port   service          http_code  body_preview
 
 ## E2E summary
 ```
-random_qa_1 http=200
-random_qa_2 http=200
-random_qa_3 http=200
-random_qa_4 http=200
-random_qa_5 http=200
-random_qa_6 http=200
-random_qa_7 http=200
-random_qa_8 http=200
-random_qa_9 http=200
-random_qa_10 http=200
-random_qa_batch passed=10/10 seed=1796808853
-qa_pass=10/10
+random_qa_1 http=000
+random_qa_2 http=000
+random_qa_3 http=000
+random_qa_4 http=000
+random_qa_5 http=000
+random_qa_6 http=000
+random_qa_7 http=000
+random_qa_8 http=000
+random_qa_9 http=000
+random_qa_10 http=000
+random_qa_batch passed=0/10 seed=1796811547
+qa_pass=0/10
 ```
 
 ## Knowledgebase details
 ```
 === Knowledgebase container ===
-KB container: dana-prod-kb-1
+KB container: dana-stage-kb-1
 --- KB container env ---
-KB_OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
-KB_EMBED_MODEL=/opt/dana-hf-cache/models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/e8f8c211226b894fcb81acc59f3b34ba3efd5f42
-KB_RERANKER_DEVICE=cuda:0
-KB_DB_MODE=pgvector
-KB_REDIS_URL=redis://REDACTED
-KB_USE_TANTIVY=true
-KB_RERANKER_BACKEND=local
-KB_OPENROUTER_API_KEY=
-KB_WEB_PORT=8000
-KB_DB_URL=postgresql://REDACTED
 KB_EMBED_BACKEND=local
-KB_EMBED_DIM=384
-KB_EMBED_DEVICE=cuda:0
-KB_RERANKER_MODEL=/opt/dana-hf-cache/models--BAAI--bge-reranker-v2-m3/snapshots/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+KB_EMBED_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+KB_RERANKER_BACKEND=openrouter
+HF_HUB_CACHE=/models
+KB_DB_MODE=pgvector
+KB_USE_TANTIVY=false
 KB_WEB_HOST=0.0.0.0
+KB_EMBED_DIM=384
+HF_HOME=/models
+KB_OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+KB_REDIS_URL=redis://REDACTED
+KB_RERANKER_DEVICE=cpu
+KB_OPENROUTER_API_KEY=
+KB_DB_URL=postgresql://REDACTED
+KB_WEB_PORT=8000
+KB_EMBED_DEVICE=cpu
+KB_RERANKER_MODEL=cohere/rerank-v3.5
 
 --- KB container processes ---
 OCI runtime exec failed: exec failed: unable to start container process: exec: "ps": executable file not found in $PATH
 
 === KB search API health ===
-{
-    "status": "ok",
-    "db_mode": "pgvector",
-    "db_driver": "asyncpg",
-    "db_url": "postgres:5432/kb_manager",
-    "db_ok": true,
-    "doc_count": 21,
-    "chunk_count": 1319,
-    "reranker_ok": true,
-    "embed_backend": "local",
-    "reranker_backend": "local",
-    "reranker_model": "/opt/dana-hf-cache/models--BAAI--bge-reranker-v2-m3/snapshots/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
-    "reranker_error": null,
-    "dense_ok": true,
-    "llm_upstream_mode": "self_hosted",
-    "error": null
-}
+{}
 
 === KB search test (sample query) ===
-{
-    "query": "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc",
-    "normalized_query": "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc",
-    "tokens": [
-        "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc",
-        "\u0627\u0639\u062a",
-        "\u0639\u062a\u0628",
-        "\u062a\u0628\u0627",
-        "\u0628\u0627\u0631",
-        "\u0627\u0631\u0633",
-        "\u0631\u0633\u0646",
-        "\u0633\u0646\u062c",
-        "\u0646\u062c\u06cc"
-    ],
-    "total_chunks_indexed": 1298,
-    "bm25_results": [
-        {
-            "chunk_id": "cb143421-5868-4723-bb14-a92671cb3deb",
-            "doc_id": "7468c636-f116-4967-be6e-41671e960eb7",
-            "doc_title": "\u0628\u0627\u0646\u06a9 \u0633\u0648\u0627\u0644\u0627\u062a \u0627\u0641\u0631\u0627\u062f \u062f\u0631 \u0632\u0645\u06cc\u0646\u0647 \u06af\u0632\u0627\u0631\u0634 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a-\u0627\u0635\u0644\u06cc",
-            "heading_path": "Sheet: Sheet1",
-            "folder_hierarchy": [
-                "\u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u0646\u0634",
-                "\u0627\u0634\u062e\u0627\u0635 \u062d\u0642\u06cc\u0642\u06cc",
-                "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a",
-                "\u0628\u0627\u0646\u06a9 \u0633\u0648\u0627\u0644\u0627\u062a"
-            ],
-            "content_preview": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0633\u0627\u0628\u0642\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0633\u0627\u0645\u0627\u0646\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0645\u0646 \u0627\u062b\u0631 \u0645\u06cc\u200c\u06af\u0630\u0627\u0631\u062f\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f. \u0633\u0627\u0628\u0642\u0647 \u062a\u0633\u0647\u06cc\u0644\u0627\u062a (\u0686\u0647 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0648 \u0686\u0647 \u062f\u0631 \u0646\u0642\u0634 \u0636\u0627\u0645\u0646) \u060c \u0686\u06a9\u200c\u0647\u0627\u06cc \u0628\u0631\u06af\u0634\u062a\u06cc\u060c \u0628\u062f\u0647\u06cc\u200c\u0647\u0627\u06cc \u0645\u0627\u0644\u06cc\u0627\u062a\u06cc\u060c \u0645\u062d\u06a9\u0648\u0645\u06cc\u062a \u0645\u0627\u0644\u06cc \u0648 \u0642\u0636\u0627\u06cc\u06cc \u0648 \u0635\u062f\u06a9 \u062f\u0631\u0622\u0645\u062f\u06cc \u062f\u0631 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0627\u0639\u062a\u0628\u0627\u0631\u06cc \u0627\u0641\u0631\u0627\u062f \u062a\u0627\u062b\u06cc\u0631\u06af\u0630\u0627\u0631 \u0627\u0633\u062a.\n\u062f\u0633\u062a\u0647\u200c\u0628\u0646\u062f\u06cc: \u0633\u0648\u0627\u0628\u0642 \u0645\u0646\u0641\u06cc \u0648 \u0628\u062f\u0647\u06cc\u200c\u0647\u0627",
-            "content": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0633\u0627\u0628\u0642\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0633\u0627\u0645\u0627\u0646\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0645\u0646 \u0627\u062b\u0631 \u0645\u06cc\u200c\u06af\u0630\u0627\u0631\u062f\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f. \u0633\u0627\u0628\u0642\u0647 \u062a\u0633\u0647\u06cc\u0644\u0627\u062a (\u0686\u0647 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0648 \u0686\u0647 \u062f\u0631 \u0646\u0642\u0634 \u0636\u0627\u0645\u0646) \u060c \u0686\u06a9\u200c\u0647\u0627\u06cc \u0628\u0631\u06af\u0634\u062a\u06cc\u060c \u0628\u062f\u0647\u06cc\u200c\u0647\u0627\u06cc \u0645\u0627\u0644\u06cc\u0627\u062a\u06cc\u060c \u0645\u062d\u06a9\u0648\u0645\u06cc\u062a \u0645\u0627\u0644\u06cc \u0648 \u0642\u0636\u0627\u06cc\u06cc \u0648 \u0635\u062f\u06a9 \u062f\u0631\u0622\u0645\u062f\u06cc \u062f\u0631 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0627\u0639\u062a\u0628\u0627\u0631\u06cc \u0627\u0641\u0631\u0627\u062f \u062a\u0627\u062b\u06cc\u0631\u06af\u0630\u0627\u0631 \u0627\u0633\u062a.\n\u062f\u0633\u062a\u0647\u200c\u0628\u0646\u062f\u06cc: \u0633\u0648\u0627\u0628\u0642 \u0645\u0646\u0641\u06cc \u0648 \u0628\u062f\u0647\u06cc\u200c\u0647\u0627",
-            "bm25_score": 76.9812,
-            "semantic_score": 0.0,
-            "dense_score": 0.0,
-            "hybrid_score": 0.0,
-            "rerank_score": 0.0,
-            "ordinal": 230
-        },
-        {
-            "chunk_id": "74b21260-ee67-4006-aef3-a9b07cf38e08",
+{}
+
+=== KB document count / chunks ===
+stats endpoint unavailable
+
+documents endpoint unavailable
+
+=== KB version from git ===
+KB is not a git checkout
+
+=== KB entity lists ===
+no entity_lists dir
+no data dir
 ```
 
 ## Screenshots
@@ -156,42 +117,35 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
 - ![](jenkins-login.png)
 - ![](jenkins-status.png)
 - ![](kb-manager-docs.png)
-- ![](kb-manager-redoc.png)
 - ![](orch-docs.png)
 - ![](webui-alt.png)
-- ![](webui-main.png)
-- ![](webui-stage.png)
 
 ## Post-restart processes
 ```
-root        4034  0.2  0.0  58284 56464 ?        Ss   Dec01  31:04 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-999         4620  0.0  0.0 17247808 409496 ?     Ss   Dec01   0:45 postgres
-999         4970  0.0  0.0 220368 71932 ?        Ss   Dec01   4:23 postgres
-root        4982  0.0  0.0   2564  2268 ?        Ss   Dec01   0:41 /usr/bin/tini -- /usr/local/bin/jenkins.sh
-root        5041  0.8  0.0 5497552 416808 ?      Ssl  Dec01 100:33 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-root        5974  0.3  0.1 42800476 1140632 ?    Sl   Dec01  37:56 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
-999         5999  0.0  0.0 17247940 192628 ?     Ss   Dec01   0:00 postgres: checkpointer 
-999         6000  0.0  0.0 17247964 192304 ?     Ss   Dec01   0:09 postgres: background writer 
-999         6002  0.0  0.0 17247808 77460 ?      Ss   Dec01   0:09 postgres: walwriter 
-999         6003  0.0  0.0 17249404 62084 ?      Ss   Dec01   0:10 postgres: autovacuum launcher 
-999         6004  0.0  0.0 17249392 61636 ?      Ss   Dec01   0:00 postgres: logical replication launcher 
-999         6326  0.0  0.0 220500 62560 ?        Ss   Dec01   0:00 postgres: checkpointer 
-999         6327  0.0  0.0 220524 62256 ?        Ss   Dec01   0:08 postgres: background writer 
-999         6329  0.0  0.0 220368 65160 ?        Ss   Dec01   0:09 postgres: walwriter 
-999         6330  0.0  0.0 221964 62016 ?        Ss   Dec01   0:15 postgres: autovacuum launcher 
-999         6331  0.0  0.0 221952 61636 ?        Ss   Dec01   0:00 postgres: logical replication launcher 
-999         6534  0.0  0.0 225728 68964 ?        Ss   Dec01   0:32 postgres: postgres kb_manager 172.30.101.5(52014) idle
-root      714577  0.2  0.0  59288 57720 ?        Ss   Dec01  31:40 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-999       714580  0.0  0.0 220368 71912 ?        Ss   Dec01   4:24 postgres
-999       714917  0.0  0.0 220500 70256 ?        Ss   Dec01   0:00 postgres: checkpointer 
-999       714920  0.0  0.0 220524 62408 ?        Ss   Dec01   0:08 postgres: background writer 
-999       714926  0.0  0.0 220368 65192 ?        Ss   Dec01   0:09 postgres: walwriter 
-999       714928  0.0  0.0 221964 61996 ?        Ss   Dec01   0:15 postgres: autovacuum launcher 
-999       714929  0.0  0.0 221952 61696 ?        Ss   Dec01   0:00 postgres: logical replication launcher 
-root     3239316  0.9  0.0 5524480 436796 ?      Ssl  Dec02  99:19 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-999      3504080  0.0  0.0 225920 76384 ?        Ss   Dec02   4:08 postgres: postgres kb_manager 172.30.110.6(43500) idle
-999      3522152  0.0  0.0 228556 78904 ?        Ss   Dec02   3:54 postgres: postgres kb_manager 172.30.110.6(35846) idle
-999      3956597  0.0  0.0 222592 16512 ?        Ss   Dec03   0:16 postgres: postgres kb_manager 172.30.101.5(37300) idle
+root        6428  0.6  0.0  58280 49048 ?        Ss   10:16   0:00 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+root        6447  9.4  0.0 2242136 330952 ?      Ssl  10:16   0:13 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root        6602  0.5  0.0  58300 49256 ?        Ss   10:16   0:00 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999         6674  0.0  0.0 220368 29368 ?        Ss   10:16   0:00 postgres
+999         6681  0.2  0.0 17247808 366892 ?     Ss   10:16   0:00 postgres
+999         6714  0.0  0.0 220368 29328 ?        Ss   10:16   0:00 postgres
+root        6750  0.0  0.0   2564  1420 ?        Ss   10:16   0:00 /usr/bin/tini -- /usr/local/bin/jenkins.sh
+999         7525  0.0  0.0 17247940 6184 ?       Ss   10:16   0:00 postgres: checkpointer 
+999         7526  0.1  0.0 17247964 137460 ?     Ss   10:16   0:00 postgres: background writer 
+999         7528  0.0  0.0 17247808 22692 ?      Ss   10:16   0:00 postgres: walwriter 
+999         7529  0.0  0.0 17249404 9384 ?       Ss   10:16   0:00 postgres: autovacuum launcher 
+999         7530  0.0  0.0 17249392 8504 ?       Ss   10:16   0:00 postgres: logical replication launcher 
+root        7709 17.9  0.0 42853848 597012 ?     Sl   10:16   0:25 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
+999         7937  0.0  0.0 220500  6196 ?        Ss   10:16   0:00 postgres: checkpointer 
+999         7938  0.0  0.0 220524  7352 ?        Ss   10:16   0:00 postgres: background writer 
+999         7942  0.0  0.0 220368 10288 ?        Ss   10:16   0:00 postgres: walwriter 
+999         7943  0.0  0.0 221964  9244 ?        Ss   10:16   0:00 postgres: autovacuum launcher 
+999         7945  0.0  0.0 221952  8332 ?        Ss   10:16   0:00 postgres: logical replication launcher 
+999         8128  0.0  0.0 220500  6116 ?        Ss   10:16   0:00 postgres: checkpointer 
+999         8129  0.0  0.0 220524  7248 ?        Ss   10:16   0:00 postgres: background writer 
+999         8131  0.0  0.0 220368 10256 ?        Ss   10:16   0:00 postgres: walwriter 
+999         8132  0.0  0.0 221964  9040 ?        Ss   10:16   0:00 postgres: autovacuum launcher 
+999         8133  0.0  0.0 221952  8564 ?        Ss   10:16   0:00 postgres: logical replication launcher 
+999         8397  0.0  0.0 225728 19972 ?        Ss   10:16   0:00 postgres: postgres kb_manager 172.30.101.7(60606) idle
 ```
 
 ## How to re-run
@@ -199,4 +153,4 @@ root     3239316  0.9  0.0 5524480 436796 ?      Ssl  Dec02  99:19 /usr/local/bi
 DANA_HOST_REPO=/splunk-data/production/Work_Credit-RAG_Phase1 bash /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/scripts/gpu_full_recover_report.sh
 ```
 
-Artifacts live under `docs/ops/gpu-recover-reports/20261209T093327Z-ai-gpu1/` in Work_RAG-Server-Setup.
+Artifacts live under `docs/ops/gpu-recover-reports/20261209T101818Z-ai-gpu1/` in Work_RAG-Server-Setup.
