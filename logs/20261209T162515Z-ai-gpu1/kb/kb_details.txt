@@ -1,21 +1,23 @@
 === Knowledgebase container ===
-KB container: dana-prod-kb-1
+KB container: dana-backend-kb-1
 --- KB container env ---
-KB_OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
-KB_EMBED_MODEL=/opt/dana-hf-cache/models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/e8f8c211226b894fcb81acc59f3b34ba3efd5f42
-KB_RERANKER_DEVICE=cuda:0
-KB_DB_MODE=pgvector
-KB_REDIS_URL=redis://REDACTED
-KB_USE_TANTIVY=true
 KB_RERANKER_BACKEND=local
-KB_OPENROUTER_API_KEY=
+NO_PROXY=localhost,127.0.0.1,kb,guardrails,orchestrator,postgres,redis,tracing,172.30.110.1
+no_proxy=localhost,127.0.0.1,kb,guardrails,orchestrator,postgres,redis,tracing,172.30.110.1
+KB_DB_MODE=pgvector
+KB_EMBED_DEVICE=cuda:0
+KB_WEB_HOST=0.0.0.0
+KB_OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+KB_EMBED_DIM=384
 KB_WEB_PORT=8000
+KB_OPENROUTER_API_KEY=
 KB_DB_URL=postgresql://REDACTED
 KB_EMBED_BACKEND=local
-KB_EMBED_DIM=384
-KB_EMBED_DEVICE=cuda:0
+KB_REDIS_URL=redis://REDACTED
 KB_RERANKER_MODEL=/opt/dana-hf-cache/models--BAAI--bge-reranker-v2-m3/snapshots/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
-KB_WEB_HOST=0.0.0.0
+KB_RERANKER_DEVICE=cuda:0
+KB_EMBED_MODEL=/opt/dana-hf-cache/models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+KB_USE_TANTIVY=true
 
 --- KB container processes ---
 OCI runtime exec failed: exec failed: unable to start container process: exec: "ps": executable file not found in $PATH
@@ -659,16 +661,16 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
         }
     ],
     "injected_entities": [],
-    "elapsed_ms": 63.9,
-    "rerank_ms": 26.9,
+    "elapsed_ms": 70.1,
+    "rerank_ms": 28.7,
     "stage_ms": {
-        "bm25": 7.3,
-        "dense": 28.8,
+        "bm25": 8.0,
+        "dense": 32.6,
         "hyde": 0.0,
         "rrf": 0.3,
-        "rerank": 26.9,
+        "rerank": 28.7,
         "build_context": 0.0,
-        "total": 63.9
+        "total": 70.1
     },
     "config": {
         "keyword_boost": 3.0,
@@ -752,9 +754,9 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
             
             <option value="اشخاص حقوقی" >اشخاص حقوقی</option>
             
-            <option value="اشخاص حقیقی" >اشخاص حقیقی</option>
-            
             <option value="پایگاه دانش عمومی" >پایگاه دانش عمومی</option>
+            
+            <option value="اشخاص حقیقی" >اشخاص حقیقی</option>
             
         </select>
         <select name="status" class="filter-select">
