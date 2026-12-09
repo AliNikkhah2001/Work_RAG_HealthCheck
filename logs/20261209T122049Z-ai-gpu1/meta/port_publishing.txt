@@ -1,0 +1,28 @@
+=== RESTART/REACHABILITY DIAGNOSIS (2026-12-09T12:21:48Z) ===
+containers_with_published_ports=19
+webui_publishes_13000=0
+dana-prod-postgres-1	Up 47 seconds (healthy)	
+dana-prod-redis-1	Up 47 seconds (healthy)	
+dana-prod-tracing-1	Up 47 seconds (healthy)	
+dana-prod-guardrails-1	Up 47 seconds (healthy)	
+dana-trt-network-anchor	Up 2 hours	6379/tcp
+dana-backend-orchestrator-1	Up 2 hours (healthy)	0.0.0.0:8100->8100/tcp
+dana-backend-kb-1	Up 2 hours (healthy)	0.0.0.0:8000->8000/tcp
+dana-backend-redis-1	Up 2 hours (healthy)	0.0.0.0:16379->6379/tcp
+dana-backend-guardrails-1	Up 2 hours (healthy)	0.0.0.0:8200->8200/tcp
+dana-backend-tracing-1	Up 2 hours (healthy)	0.0.0.0:13002->3000/tcp
+dana-backend-postgres-1	Up 2 hours (healthy)	0.0.0.0:15432->5432/tcp
+dana-prod-kb-1	Restarting (3) 7 seconds ago	
+dana-jenkins-prod	Up 2 hours	127.0.0.1:50000->50000/tcp, 127.0.0.1:8085->8080/tcp
+dana-stage-webui-1	Up 2 hours (healthy)	127.0.0.1:13100->8080/tcp
+dana-stage-orchestrator-1	Up 2 hours (healthy)	127.0.0.1:18100->8100/tcp
+dana-stage-guardrails-1	Up 2 hours (healthy)	127.0.0.1:18200->8200/tcp
+dana-stage-kb-1	Up 2 hours (healthy)	127.0.0.1:18000->8000/tcp
+dana-stage-litellm-1	Up 2 hours (healthy)	127.0.0.1:14000->4000/tcp
+dana-stage-redis-1	Up 2 hours (healthy)	127.0.0.1:26379->6379/tcp
+dana-stage-postgres-1	Up 2 hours (healthy)	127.0.0.1:25432->5432/tcp
+dana-stage-tracing-1	Up 2 hours (healthy)	127.0.0.1:13001->3000/tcp
+
+NOTE: compose.base.yml declares no ports. A stack started with base-only
+      runs healthy but publishes nothing -> WebUI :13000 unreachable.
+      Correct: base + compose.local.yml (dev) or base + compose.gpu.yml (prod).
