@@ -1,6 +1,6 @@
 {
   "schema_version": "jenkins-status/v2",
-  "ts": "2026-12-07T06:57:39Z",
+  "ts": "2026-12-09T06:49:13Z",
   "healthy": false,
   "images_ok": false,
   "build_ok": false,
@@ -84,9 +84,9 @@
       "id": "sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f",
       "id_short": "sha256:e85e42371adc",
       "created": "2026-12-02T08:23:17.492715335Z",
-      "age_hours": 118.6,
-      "tags": "[\"rag-kb:local\",\"rag-kb:tantivy-e85e42371adc\"]",
-      "digests": "[\"rag-kb@sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f\"]"
+      "age_hours": 166.4,
+      "tags": "[\"dana-backend/kb:e85e42371adce64f\",\"kb_dana:1.0.0_prod\",\"rag-kb:local\",\"rag-kb:tantivy-e85e42371adc\"]",
+      "digests": "[\"dana-backend/kb@sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f\",\"kb_dana@sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f\",\"rag-kb@sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f\"]"
     },
     {
       "ref": "rag-orchestrator:local",
@@ -94,9 +94,9 @@
       "id": "sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855",
       "id_short": "sha256:60069e8ec138",
       "created": "2026-12-02T08:23:34.428367401Z",
-      "age_hours": 118.6,
-      "tags": "[\"rag-orchestrator:6334e4b\",\"rag-orchestrator:local\"]",
-      "digests": "[\"rag-orchestrator@sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855\"]"
+      "age_hours": 166.4,
+      "tags": "[\"dana-backend/orchestrator:60069e8ec1389083\",\"orchestrator_dana:1.0.0_prod\",\"rag-orchestrator:6334e4b\",\"rag-orchestrator:local\"]",
+      "digests": "[\"dana-backend/orchestrator@sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855\",\"orchestrator_dana@sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855\",\"rag-orchestrator@sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855\"]"
     },
     {
       "ref": "rag-guardrails:local",
@@ -104,9 +104,9 @@
       "id": "sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175",
       "id_short": "sha256:c39415764b01",
       "created": "2026-12-02T08:22:05.750886166Z",
-      "age_hours": 118.6,
-      "tags": "[\"rag-guardrails:6334e4b\",\"rag-guardrails:local\"]",
-      "digests": "[\"rag-guardrails@sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175\"]"
+      "age_hours": 166.5,
+      "tags": "[\"dana-backend/guardrails:c39415764b01f08a\",\"guardrails_dana:1.0.0_prod\",\"rag-guardrails:6334e4b\",\"rag-guardrails:local\"]",
+      "digests": "[\"dana-backend/guardrails@sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175\",\"guardrails_dana@sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175\",\"rag-guardrails@sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175\"]"
     },
     {
       "ref": "rag-webui:dana",
@@ -114,7 +114,7 @@
       "id": "sha256:24eb9ebdf199707debe13678961b9c116f8d9ae04329a0d0dc14aaf6132f1aff",
       "id_short": "sha256:24eb9ebdf199",
       "created": "2026-12-02T08:19:04.844374286Z",
-      "age_hours": 118.6,
+      "age_hours": 166.5,
       "tags": "[\"rag-webui:6334e4b\",\"rag-webui:dana\",\"rag-webui:local\"]",
       "digests": "[\"rag-webui@sha256:24eb9ebdf199707debe13678961b9c116f8d9ae04329a0d0dc14aaf6132f1aff\"]"
     },
@@ -124,7 +124,7 @@
       "id": "sha256:3ddefb909a9a3e394d082b3df25446c89187d1f58ea73c2a04f02ec8388e4514",
       "id_short": "sha256:3ddefb909a9a",
       "created": "2026-11-16T09:11:56.582922014Z",
-      "age_hours": 501.8,
+      "age_hours": 549.6,
       "tags": "[\"rag-tracing:6334e4b\",\"rag-tracing:local\"]",
       "digests": "[\"rag-tracing@sha256:3ddefb909a9a3e394d082b3df25446c89187d1f58ea73c2a04f02ec8388e4514\"]"
     },
@@ -134,7 +134,7 @@
       "id": "sha256:34834aeb907ca4aa485239dd011a2d6d8fedf2d8071c3fd6b5907267de71e73a",
       "id_short": "sha256:34834aeb907c",
       "created": "2026-11-16T08:36:08.515560602Z",
-      "age_hours": 502.4,
+      "age_hours": 550.2,
       "tags": "[\"dana-jenkins:lts\",\"dana-jenkins:production\"]",
       "digests": "[\"dana-jenkins@sha256:34834aeb907ca4aa485239dd011a2d6d8fedf2d8071c3fd6b5907267de71e73a\"]"
     }
@@ -144,7 +144,7 @@
     "rag-tracing:local",
     "dana-jenkins:lts"
   ],
-  "max_image_age_hours": 502.4,
+  "max_image_age_hours": 550.2,
   "stale_hours_threshold": 168.0,
   "snapshots": [
     "20261115T124350Z"
