@@ -3,25 +3,94 @@ no postgresql log files found in standard locations
 
 === Docker postgres container logs ===
 === container: dana-prod-postgres-1 ===
-2026-12-01T13:22:28.617449340Z 
-2026-12-01T13:22:28.617494492Z PostgreSQL Database directory appears to contain a database; Skipping initialization
-2026-12-01T13:22:28.617500247Z 
-2026-12-01T13:22:28.644976769Z 2026-12-01 13:22:28.644 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
-2026-12-01T13:22:28.645534189Z 2026-12-01 13:22:28.645 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
-2026-12-01T13:22:28.645552546Z 2026-12-01 13:22:28.645 UTC [1] LOG:  listening on IPv6 address "::", port 5432
-2026-12-01T13:22:28.647710988Z 2026-12-01 13:22:28.647 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
-2026-12-01T13:22:28.651435132Z 2026-12-01 13:22:28.651 UTC [28] LOG:  database system was shut down at 2026-12-01 13:22:27 UTC
-2026-12-01T13:22:28.657160293Z 2026-12-01 13:22:28.657 UTC [1] LOG:  database system is ready to accept connections
-2026-12-01T13:27:28.751034105Z 2026-12-01 13:27:28.750 UTC [26] LOG:  checkpoint starting: time
-2026-12-01T13:27:28.758868946Z 2026-12-01 13:27:28.758 UTC [26] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.009 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1A342D8, redo lsn=0/1A342A0
-2026-12-02T07:44:51.166768776Z 2026-12-02 07:44:51.166 UTC [105643] ERROR:  insert or update on table "chunks" violates foreign key constraint "chunks_document_id_fkey"
-2026-12-02T07:44:51.166857102Z 2026-12-02 07:44:51.166 UTC [105643] DETAIL:  Key (document_id)=(b90de378-2210-412c-a83c-5a47764ec47e) is not present in table "documents".
-2026-12-02T07:44:51.166871477Z 2026-12-02 07:44:51.166 UTC [105643] STATEMENT:  COPY public.chunks (id, document_id, parent_id, ordinal, chunk_type, content, heading_path, keywords, token_count, embedding_model, embedding, quality_score, is_verified, metadata, created_at) FROM stdin;
-2026-12-02T07:44:51.166887277Z 	
-2026-12-02T07:47:45.086934682Z 2026-12-02 07:47:45.086 UTC [26] LOG:  checkpoint starting: time
-2026-12-02T07:47:52.050991398Z 2026-12-02 07:47:52.050 UTC [26] LOG:  checkpoint complete: wrote 70 buffers (0.4%); 1 WAL file(s) added, 0 removed, 0 recycled; write=6.928 s, sync=0.003 s, total=6.965 s; sync files=20, longest=0.003 s, average=0.001 s; distance=5851 kB, estimate=5851 kB; lsn=0/1FEB1D8, redo lsn=0/1FEB1A0
-2026-12-02T08:17:45.346341866Z 2026-12-02 08:17:45.345 UTC [26] LOG:  checkpoint starting: time
-2026-12-02T08:19:03.745803459Z 2026-12-02 08:19:03.745 UTC [26] LOG:  checkpoint complete: wrote 784 buffers (4.8%); 0 WAL file(s) added, 0 removed, 1 recycled; write=78.386 s, sync=0.001 s, total=78.400 s; sync files=39, longest=0.001 s, average=0.001 s; distance=6031 kB, estimate=6031 kB; lsn=0/25CF080, redo lsn=0/25CF048
+2026-12-09T12:21:00.523936840Z 
+2026-12-09T12:21:00.523984764Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-09T12:21:00.523990702Z 
+2026-12-09T12:21:00.550880909Z 2026-12-09 12:21:00.550 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-09T12:21:00.550912259Z 2026-12-09 12:21:00.550 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-09T12:21:00.550917634Z 2026-12-09 12:21:00.550 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-09T12:21:00.553488099Z 2026-12-09 12:21:00.553 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-09T12:21:00.558000059Z 2026-12-09 12:21:00.557 UTC [29] LOG:  database system was shut down at 2026-12-09 11:26:46 UTC
+2026-12-09T12:21:00.563810823Z 2026-12-09 12:21:00.563 UTC [1] LOG:  database system is ready to accept connections
+2026-12-09T12:26:00.620393940Z 2026-12-09 12:26:00.619 UTC [27] LOG:  checkpoint starting: time
+2026-12-09T12:26:00.633580496Z 2026-12-09 12:26:00.632 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.002 s, total=0.014 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/25CF3B0, redo lsn=0/25CF378
+=== container: dana-backend-postgres-1 ===
+2026-12-09T10:03:21.721937582Z The files belonging to this database system will be owned by user "postgres".
+2026-12-09T10:03:21.722031231Z This user must also own the server process.
+2026-12-09T10:03:21.722044206Z 
+2026-12-09T10:03:21.722051217Z The database cluster will be initialized with locale "en_US.utf8".
+2026-12-09T10:03:21.722058087Z The default database encoding has accordingly been set to "UTF8".
+2026-12-09T10:03:21.722064812Z The default text search configuration will be set to "english".
+2026-12-09T10:03:21.722071077Z 
+2026-12-09T10:03:21.722077661Z Data page checksums are disabled.
+2026-12-09T10:03:21.722083651Z 
+2026-12-09T10:03:21.722089462Z fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-12-09T10:03:21.722098836Z creating subdirectories ... ok
+2026-12-09T10:03:21.722466170Z selecting dynamic shared memory implementation ... posix
+2026-12-09T10:03:21.748216544Z selecting default max_connections ... 100
+2026-12-09T10:03:21.772381821Z selecting default shared_buffers ... 128MB
+2026-12-09T10:03:21.781020105Z selecting default time zone ... Etc/UTC
+2026-12-09T10:03:21.781719401Z creating configuration files ... ok
+2026-12-09T10:03:21.930465847Z running bootstrap script ... ok
+2026-12-09T10:03:22.333354936Z performing post-bootstrap initialization ... ok
+2026-12-09T10:03:22.372334483Z syncing data to disk ... ok
+2026-12-09T10:03:22.372397596Z 
+2026-12-09T10:03:22.372409327Z 
+2026-12-09T10:03:22.372415442Z Success. You can now start the database server using:
+2026-12-09T10:03:22.372421671Z 
+2026-12-09T10:03:22.372427261Z     pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-12-09T10:03:22.372433167Z 
+2026-12-09T10:03:22.372458991Z initdb: warning: enabling "trust" authentication for local connections
+2026-12-09T10:03:22.372466837Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-09T10:03:22.453217646Z waiting for server to start....2026-12-09 10:03:22.452 UTC [48] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-09T10:03:22.454283521Z 2026-12-09 10:03:22.454 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-09T10:03:22.458630032Z 2026-12-09 10:03:22.458 UTC [51] LOG:  database system was shut down at 2026-12-09 10:03:22 UTC
+2026-12-09T10:03:22.466004402Z 2026-12-09 10:03:22.465 UTC [48] LOG:  database system is ready to accept connections
+2026-12-09T10:03:22.516644905Z  done
+2026-12-09T10:03:22.516710460Z server started
+2026-12-09T10:03:22.678985977Z CREATE DATABASE
+2026-12-09T10:03:22.680591883Z 
+2026-12-09T10:03:22.680678853Z 
+2026-12-09T10:03:22.680691089Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-09T10:03:22.680698813Z 
+2026-12-09T10:03:22.684614248Z waiting for server to shut down....2026-12-09 10:03:22.684 UTC [48] LOG:  received fast shutdown request
+2026-12-09T10:03:22.686570512Z 2026-12-09 10:03:22.686 UTC [48] LOG:  aborting any active transactions
+2026-12-09T10:03:22.691645750Z 2026-12-09 10:03:22.691 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-09T10:03:22.692010506Z 2026-12-09 10:03:22.691 UTC [49] LOG:  shutting down
+2026-12-09T10:03:22.693104654Z 2026-12-09 10:03:22.692 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-09T10:03:22.718490755Z 2026-12-09 10:03:22.718 UTC [49] LOG:  checkpoint complete: wrote 922 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.019 s, sync=0.005 s, total=0.027 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4255 kB, estimate=4255 kB; lsn=0/1912118, redo lsn=0/1912118
+2026-12-09T10:03:22.728840944Z 2026-12-09 10:03:22.728 UTC [48] LOG:  database system is shut down
+2026-12-09T10:03:22.785035227Z  done
+2026-12-09T10:03:22.785052285Z server stopped
+2026-12-09T10:03:22.791240612Z 
+2026-12-09T10:03:22.791296717Z PostgreSQL init process complete; ready for start up.
+2026-12-09T10:03:22.791308562Z 
+2026-12-09T10:03:22.829193723Z 2026-12-09 10:03:22.829 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-09T10:03:22.829585206Z 2026-12-09 10:03:22.829 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-09T10:03:22.829602266Z 2026-12-09 10:03:22.829 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-09T10:03:22.831801394Z 2026-12-09 10:03:22.831 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-09T10:03:22.835773577Z 2026-12-09 10:03:22.835 UTC [64] LOG:  database system was shut down at 2026-12-09 10:03:22 UTC
+2026-12-09T10:03:22.841471801Z 2026-12-09 10:03:22.841 UTC [1] LOG:  database system is ready to accept connections
+2026-12-09T10:08:22.886859838Z 2026-12-09 10:08:22.886 UTC [62] LOG:  checkpoint starting: time
+2026-12-09T10:09:59.469321122Z 2026-12-09 10:09:59.468 UTC [1] LOG:  received fast shutdown request
+2026-12-09T10:09:59.473613161Z 2026-12-09 10:09:59.470 UTC [1] LOG:  aborting any active transactions
+2026-12-09T10:09:59.477270671Z 2026-12-09 10:09:59.477 UTC [1] LOG:  background worker "logical replication launcher" (PID 67) exited with exit code 1
+2026-12-09T10:09:59.486647114Z 2026-12-09 10:09:59.486 UTC [62] LOG:  checkpoint complete: wrote 978 buffers (6.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=96.589 s, sync=0.002 s, total=96.601 s; sync files=143, longest=0.001 s, average=0.001 s; distance=7131 kB, estimate=7131 kB; lsn=0/2008E38, redo lsn=0/2008E00
+2026-12-09T10:09:59.486849284Z 2026-12-09 10:09:59.486 UTC [62] LOG:  shutting down
+2026-12-09T10:09:59.488156064Z 2026-12-09 10:09:59.488 UTC [62] LOG:  checkpoint starting: shutdown immediate
+2026-12-09T10:09:59.493933677Z 2026-12-09 10:09:59.492 UTC [62] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.006 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=6418 kB; lsn=0/2008EB0, redo lsn=0/2008EB0
+2026-12-09T10:09:59.499945877Z 2026-12-09 10:09:59.498 UTC [1] LOG:  database system is shut down
+2026-12-09T10:16:40.500761061Z 
+2026-12-09T10:16:40.500805541Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-09T10:16:40.500811329Z 
+2026-12-09T10:16:40.540835400Z 2026-12-09 10:16:40.540 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-09T10:16:40.540956350Z 2026-12-09 10:16:40.540 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-09T10:16:40.540983102Z 2026-12-09 10:16:40.540 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-09T10:16:40.542740978Z 2026-12-09 10:16:40.542 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-09T10:16:40.546943932Z 2026-12-09 10:16:40.546 UTC [29] LOG:  database system was shut down at 2026-12-09 10:09:59 UTC
+2026-12-09T10:16:40.552312919Z 2026-12-09 10:16:40.552 UTC [1] LOG:  database system is ready to accept connections
+2026-12-09T10:21:40.647086029Z 2026-12-09 10:21:40.646 UTC [27] LOG:  checkpoint starting: time
+2026-12-09T10:21:42.365783954Z 2026-12-09 10:21:42.365 UTC [27] LOG:  checkpoint complete: wrote 20 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.707 s, sync=0.006 s, total=1.719 s; sync files=10, longest=0.003 s, average=0.001 s; distance=14 kB, estimate=14 kB; lsn=0/200C9A0, redo lsn=0/200C968
 === container: dana-stage-postgres-1 ===
 2026-11-15T13:03:31.478170413Z 
 2026-11-15T13:03:31.478213685Z PostgreSQL Database directory appears to contain a database; Skipping initialization
@@ -74,6 +143,26 @@ no postgresql log files found in standard locations
 2026-12-01T08:02:46.684304422Z 2026-12-01 08:02:46.684 UTC [1] LOG:  database system is ready to accept connections
 2026-12-01T08:07:46.778155687Z 2026-12-01 08:07:46.777 UTC [27] LOG:  checkpoint starting: time
 2026-12-01T08:07:46.787179107Z 2026-12-01 08:07:46.786 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.009 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1A252E0, redo lsn=0/1A252A8
+2026-12-09T10:09:59.478257526Z 2026-12-09 10:09:59.477 UTC [1] LOG:  received fast shutdown request
+2026-12-09T10:09:59.480801418Z 2026-12-09 10:09:59.479 UTC [1] LOG:  aborting any active transactions
+2026-12-09T10:09:59.480835255Z 2026-12-09 10:09:59.479 UTC [363076] FATAL:  terminating connection due to administrator command
+2026-12-09T10:09:59.480840941Z 2026-12-09 10:09:59.479 UTC [33] FATAL:  terminating connection due to administrator command
+2026-12-09T10:09:59.484673771Z 2026-12-09 10:09:59.483 UTC [1] LOG:  background worker "logical replication launcher" (PID 32) exited with exit code 1
+2026-12-09T10:09:59.484700525Z 2026-12-09 10:09:59.483 UTC [27] LOG:  shutting down
+2026-12-09T10:09:59.484847760Z 2026-12-09 10:09:59.484 UTC [27] LOG:  checkpoint starting: shutdown immediate
+2026-12-09T10:09:59.492838667Z 2026-12-09 10:09:59.492 UTC [27] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.009 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=0 kB; lsn=0/1A25390, redo lsn=0/1A25390
+2026-12-09T10:09:59.497997696Z 2026-12-09 10:09:59.497 UTC [1] LOG:  database system is shut down
+2026-12-09T10:16:40.896745726Z 
+2026-12-09T10:16:40.896791777Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-09T10:16:40.896797132Z 
+2026-12-09T10:16:40.937079288Z 2026-12-09 10:16:40.936 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-09T10:16:40.937124668Z 2026-12-09 10:16:40.936 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-09T10:16:40.937130882Z 2026-12-09 10:16:40.936 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-09T10:16:40.939599872Z 2026-12-09 10:16:40.939 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-09T10:16:40.943812167Z 2026-12-09 10:16:40.943 UTC [29] LOG:  database system was shut down at 2026-12-09 10:09:59 UTC
+2026-12-09T10:16:40.949934437Z 2026-12-09 10:16:40.949 UTC [1] LOG:  database system is ready to accept connections
+2026-12-09T10:21:41.043813237Z 2026-12-09 10:21:41.043 UTC [27] LOG:  checkpoint starting: time
+2026-12-09T10:21:41.054489984Z 2026-12-09 10:21:41.054 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.011 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1A25478, redo lsn=0/1A25440
 === container: pgvector-kb-prod ===
 2026-11-12T11:00:43.302358936Z 
 2026-11-12T11:00:43.302413371Z PostgreSQL Database directory appears to contain a database; Skipping initialization
@@ -122,6 +211,24 @@ no postgresql log files found in standard locations
 2026-12-01T08:02:46.051982887Z 2026-12-01 08:02:46.051 UTC [1] LOG:  database system is ready to accept connections
 2026-12-01T08:07:46.126048497Z 2026-12-01 08:07:46.125 UTC [27] LOG:  checkpoint starting: time
 2026-12-01T08:07:46.194638995Z 2026-12-01 08:07:46.194 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.060 s, sync=0.002 s, total=0.070 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/73E27F58, redo lsn=0/73E27F20
+2026-12-09T10:09:59.473654294Z 2026-12-09 10:09:59.470 UTC [1] LOG:  received fast shutdown request
+2026-12-09T10:09:59.473668944Z 2026-12-09 10:09:59.471 UTC [1] LOG:  aborting any active transactions
+2026-12-09T10:09:59.475918456Z 2026-12-09 10:09:59.475 UTC [1] LOG:  background worker "logical replication launcher" (PID 32) exited with exit code 1
+2026-12-09T10:09:59.481631809Z 2026-12-09 10:09:59.481 UTC [27] LOG:  shutting down
+2026-12-09T10:09:59.484679910Z 2026-12-09 10:09:59.482 UTC [27] LOG:  checkpoint starting: shutdown immediate
+2026-12-09T10:09:59.527825263Z 2026-12-09 10:09:59.527 UTC [27] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.039 s, sync=0.001 s, total=0.047 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=0 kB; lsn=0/73E28020, redo lsn=0/73E28020
+2026-12-09T10:09:59.585382149Z 2026-12-09 10:09:59.585 UTC [1] LOG:  database system is shut down
+2026-12-09T10:16:39.570797089Z 
+2026-12-09T10:16:39.570819920Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-09T10:16:39.570823122Z 
+2026-12-09T10:16:39.875952549Z 2026-12-09 10:16:39.875 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-09T10:16:39.876159371Z 2026-12-09 10:16:39.875 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-09T10:16:39.876189205Z 2026-12-09 10:16:39.875 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-09T10:16:39.877728679Z 2026-12-09 10:16:39.877 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-09T10:16:39.881816066Z 2026-12-09 10:16:39.881 UTC [29] LOG:  database system was shut down at 2026-12-09 10:09:59 UTC
+2026-12-09T10:16:39.892192330Z 2026-12-09 10:16:39.891 UTC [1] LOG:  database system is ready to accept connections
+2026-12-09T10:21:39.978467809Z 2026-12-09 10:21:39.977 UTC [27] LOG:  checkpoint starting: time
+2026-12-09T10:21:40.060558459Z 2026-12-09 10:21:40.060 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.070 s, sync=0.002 s, total=0.083 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/73E28108, redo lsn=0/73E280D0
 
 === DVC logs (knowledgebase versioning) ===
 --- DVC dir: /splunk-data/production/Work_Credit-RAG_Phase1/components/knowledgebase ---
