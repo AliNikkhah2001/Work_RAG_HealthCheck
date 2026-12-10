@@ -1,0 +1,3250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPU Recovery Dashboard — 20261210T033942Z-ai-gpu1</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 20px; background: #f5f5f7; color: #1d1d1f; line-height: 1.5; }
+  .container { max-width: 1400px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #1d1d1f 0%, #0a84ff 100%); color: #fff; padding: 32px; border-radius: 16px; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  header h1 { margin: 0 0 12px 0; font-size: 28px; font-weight: 600; }
+  header .meta { font-size: 14px; opacity: 0.9; line-height: 1.6; }
+  header .meta strong { color: #ffffff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e5e5ea; }
+  .card h2 { margin-top: 0; font-size: 16px; color: #0a84ff; border-bottom: 2px solid #0a84ff; padding-bottom: 8px; margin-bottom: 12px; }
+  .status-healthy { color: #34c759; font-weight: 700; }
+  .status-degraded { color: #ff9500; font-weight: 700; }
+  .status-down { color: #ff3b30; font-weight: 700; }
+  .status-passed { color: #34c759; font-weight: 700; }
+  .status-failed { color: #ff3b30; font-weight: 700; }
+  .status-skipped { color: #ff9500; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e5e5ea; }
+  th { background: #f2f2f7; font-weight: 600; color: #1d1d1f; }
+  tr:hover { background: #fafafa; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .badge-pass { background: #e6f7e6; color: #2e7d32; }
+  .badge-fail { background: #fdecea; color: #c62828; }
+  .badge-skip { background: #fff4e6; color: #e6a200; }
+  .screenshot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .screenshot-item { border: 1px solid #e5e5ea; border-radius: 8px; overflow: hidden; background: #fff; }
+  .screenshot-item img { width: 100%; height: auto; display: block; }
+  .screenshot-item .caption { padding: 8px; font-size: 12px; background: #f2f2f7; color: #666; }
+  pre { background: #1e1e1e; color: #d4d4d4; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 12px; margin: 12px 0; }
+  .section { margin-bottom: 24px; }
+  .section h3 { color: #1d1d1f; margin-bottom: 12px; font-size: 18px; border-left: 4px solid #0a84ff; padding-left: 12px; }
+  .collapsible { background: #fff; border: 1px solid #e5e5ea; border-radius: 8px; margin: 12px 0; overflow: hidden; }
+  .collapsible-header { background: #f2f2f7; padding: 14px 18px; font-weight: 600; color: #1d1d1f; cursor: pointer; border-bottom: 1px solid #e5e5ea; user-select: none; display: flex; justify-content: space-between; align-items: center; }
+  .collapsible-header:hover { background: #e8e8ed; }
+  .collapsible-header .arrow { display: inline-block; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 5px solid #666; transition: transform 0.2s; }
+  .collapsible-header.expanded .arrow { transform: rotate(-90deg); }
+  .collapsible-content { padding: 0; max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: #fff; }
+  .collapsible-content.expanded { max-height: 2000px; padding: 18px; }
+  .qa-item { background: #fff; border: 1px solid #e5e5ea; border-radius: 8px; margin: 12px 0; padding: 16px; }
+  .qa-item h4 { margin: 0 0 8px 0; color: #0a84ff; font-size: 15px; }
+  .qa-question { font-weight: 600; color: #1d1d1f; margin-bottom: 6px; }
+  .qa-answer { background: #f2f2f7; padding: 12px; border-radius: 6px; color: #333; white-space: pre-wrap; font-size: 13px; }
+  .qa-status { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; }
+  .artifact-list { list-style: none; padding: 0; }
+  .artifact-list li { padding: 8px 0; border-bottom: 1px solid #f2f2f7; }
+  .artifact-list li a { color: #0a84ff; text-decoration: none; }
+  .artifact-list li a:hover { text-decoration: underline; }
+  .artifact-list li:last-child { border-bottom: none; }
+  .auto-open { position: fixed; top: 20px; right: 20px; background: #0a84ff; color: #fff; padding: 12px 20px; border-radius: 8px; font-weight: 600; z-index: 1000; box-shadow: 0 4px 12px rgba(10,132,255,0.3); }
+  .auto-open.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <h1>🖥️ GPU Full Recovery Dashboard</h1>
+  <div class="meta">
+    <strong>Run ID:</strong> 20261210T033942Z-ai-gpu1<br>
+    <strong>Host:</strong> ai-gpu1<br>
+    <strong>Machine:</strong> production_gpu<br>
+    <strong>UTC:</strong> 2026-12-10T03:55:17Z<br>
+    <strong>Mode:</strong> compose<br>
+    <strong>Umbrella HEAD:</strong> 6334e4b<br>
+    <strong>Overall Status:</strong> <span class="status-HEALTHY">HEALTHY</span>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>Overall Status</h2>
+    <div class="badge status-HEALTHY">HEALTHY</div>
+  </div>
+  <div class="card">
+    <h2>QA Results</h2>
+    <div class="badge badge-pass">E2E: 10 / 10</div>
+    <div class="badge badge-pass">Smoke: PASSED</div>
+  </div>
+  <div class="card">
+    <h2>Restart</h2>
+    <div class="badge badge-skip">FAILED</div>
+  </div>
+  <div class="card">
+    <h2>GitHub Push</h2>
+    <div class="badge badge-skip">NOT_ATTEMPTED</div>
+  </div>
+</div>
+
+<!-- QA Test Results Section -->
+<div class="section">
+  <div class="card">
+    <h2>💬 End-to-End QA Test Results</h2>
+    <div class="qa-results">
+<div class="qa-item"><h4>random_qa_1</h4><div class="qa-question">❓ مدیرعامل شرکت اعتبارسنجی ایران کیست؟</div><div class="qa-answer">🤖 با سلام، من دستیار هوشمند شرکت اعتبارسنجی ایران هستم و در زمینه‌هایی نظیر گزارش اعتباری، امتیاز و رتبه، روش‌های بهبود امتیاز، سوابق منفی و چک‌ها به شما کمک می‌کنم.
+
+بر اساس اطلاعات موجود در پایگاه دانش، پاسخی برای این سوال یافت نشد.</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=5 chunks_used=0 wall_ms=7883.8</div></div><div class="qa-item"><h4>random_qa_2</h4><div class="qa-question">❓ آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟</div><div class="qa-answer">🤖 با سلام، من دستیار هوشمند شرکت اعتبارسنجی ایران هستم و در زمینه‌هایی نظیر گزارش اعتباری، امتیاز و رتبه، روش‌های بهبود امتیاز، سوابق منفی و چک‌ها به شما کمک می‌کنم.
+
+خیر، داشتن رتبه اعتباری بالا مانند A1 به معنای تضمین قطعی دریافت وام نیست. رتبه اعتبارسنجی تنها به عنوان یک تسهیل‌گر در فرآیند دریافت تسهیلات بانکی عمل می‌کند و تصمیم نهایی در مورد اعطا یا عدم اعطای وام بر عهده اعتباردهنده است.
+
+حتی در</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=10 chunks_used=5 wall_ms=8091.9</div></div><div class="qa-item"><h4>random_qa_3</h4><div class="qa-question">❓ شرکت اعتبارسنجی ایران را معرفی کن.</div><div class="qa-answer">🤖 با سلام، من دستیار هوشمند شرکت اعتبارسنجی ایران هستم و در زمینه‌هایی نظیر گزارش اعتباری، امتیاز و رتبه، روش‌های بهبود امتیاز، سوابق منفی و بررسی چک‌ها به شما کمک می‌کنم.
+
+شرکت اعتبارسنجی ایران (ICS) یک شرکت سهامی خاص است که در آبان‌ماه سال ۱۳۸۵ بر اساس قانون تسهیل اعطای تسهیلات بانکی تأسیس شد. این شرکت تنها مرجع رسمی و ملی مورد تایید بانک مرکزی جمهوری اسلامی ایران برای جمع‌آوری و پردازش اطلاعات اع</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=10 chunks_used=5 wall_ms=16199.1</div></div><div class="qa-item"><h4>random_qa_4</h4><div class="qa-question">❓ چگونه با شرکت اعتبارسنجی ایران تماس بگیرم؟</div><div class="qa-answer">🤖 با سلام، من دستیار هوشمند شرکت اعتبارسنجی ایران هستم و در زمینه‌هایی نظیر گزارش اعتباری، امتیاز و رتبه، بهبود امتیاز، سوابق منفی و چک‌ها به شما کمک می‌کنم.
+
+برای برقراری ارتباط با واحد ارتباط با مشتریان شرکت اعتبارسنجی ایران، می‌توانید با شماره تلفن ۰۲۱۴۱۵۲۲۲۲۲ تماس بگیرید.
+
+همچنین در صورت نیاز به ثبت درخواست یا گزارش موارد خاص، امکان استفاده از سامانه پشتیبانی در وب‌سایت رسمی شرکت به نشانی ics24.</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=10 chunks_used=5 wall_ms=8940.3</div></div><div class="qa-item"><h4>random_qa_5</h4><div class="qa-question">❓ چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟</div><div class="qa-answer">🤖 با سلام، من دستیار هوشمند شرکت اعتبارسنجی ایران هستم و در زمینه‌های گزارش اعتباری، امتیاز و رتبه، روش‌های بهبود امتیاز، سوابق منفی و چک‌ها به شما کمک می‌کنم.
+
+امتیاز اعتباری یک شرکت در صورتی به حداقل مقدار ممکن یعنی ۲۵۰ می‌رسد که مشمول شرایطی به نام خطوط قرمز شود. این شرایط فارغ از هرگونه سوابق مثبت مالی، باعث سقوط مستقیم امتیاز به ۲۵۰ و دریافت رتبه E3 می‌گردد.
+
+یکی از موارد کلیدی که منجر به این ا</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=10 chunks_used=5 wall_ms=10980.0</div></div><div class="qa-item"><h4>random_qa_6</h4><div class="qa-question">❓ مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟</div><div class="qa-answer">🤖 سهامداران «سهامداران» در گروه‌های بانک‌ها (17)، شرکت‌های لیزینگ و مالی (4)، بانک مرکزی (3)، شرکت‌های بیمه (3) قرار دارند.</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=6 chunks_used=5 wall_ms=11775.5</div></div><div class="qa-item"><h4>random_qa_7</h4><div class="qa-question">❓ اطلاعات موجود در گزارش اعتباری هر چند وقت یک‌بار به روزرسانی می‌شوند؟</div><div class="qa-answer">🤖 با سلام، من دستیار هوشمند شرکت اعتبارسنجی ایران هستم و در زمینه‌های گزارش اعتباری، امتیاز و رتبه، بهبود امتیاز، سوابق منفی و چک‌ها به شما کمک می‌کنم.
+
+زمان به‌روزرسانی اطلاعات در گزارش اعتباری بسته به نوع داده‌ها متفاوت است. به طور کلی، این فرآیند از بازه ۲۴ ساعته تا یک ماه متغیر است.
+
+اطلاعات مربوط به چک‌ها در کوتاه‌ترین زمان، یعنی حداقل ظرف ۲۴ ساعت به‌روزرسانی می‌شوند. در مقابل، اطلاعات مربوط به</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=10 chunks_used=5 wall_ms=10318.4</div></div><div class="qa-item"><h4>random_qa_8</h4><div class="qa-question">❓ اقساط یکی از وام های من در گزارش اعتباری یافت نمی شود. چه اقدامی انجام دهم؟</div><div class="qa-answer">🤖 با سلام، من دستیار هوشمند شرکت اعتبارسنجی ایران هستم و در زمینه‌های گزارش اعتباری، امتیاز و رتبه، بهبود امتیاز، سوابق منفی و چک‌ها به شما کمک می‌کنم.
+
+شرکت اعتبارسنجی صرفاً دریافت‌کننده و نمایش‌دهنده اطلاعاتی است که از بانک‌ها و سایر تامین‌کنندگان دریافت می‌کند و هیچ‌گونه تغییری در این داده‌ها ایجاد نمی‌کند. اگر اطلاعات بازپرداخت اقساط یا خودِ تسهیلات در گزارش شما درج نشده است، باید این موضوع را ب</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=10 chunks_used=5 wall_ms=11229.6</div></div><div class="qa-item"><h4>random_qa_9</h4><div class="qa-question">❓ جدیدا وام گرفته ام. امتیازم چطور می شود؟</div><div class="qa-answer">🤖 با سلام، من دستیار هوشمند شرکت اعتبارسنجی ایران هستم و در زمینه‌های گزارش اعتباری، امتیاز و رتبه، روش‌های بهبود امتیاز، سوابق منفی و چک‌ها به شما کمک می‌کنم.
+
+در مورد دریافت وام جدید، باید بدانید که صرفِ تعداد وام‌های دریافتی باعث بهبود رتبه اعتباری نمی‌شود. آنچه در مدل اعتبارسنجی اثر مثبت دارد، بازپرداخت منظم و به‌موقع اقساط در سررسیدهای مقرر است.
+
+از سوی دیگر، داشتن حجم زیاد یا تعداد بالای تسهیل</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=10 chunks_used=5 wall_ms=7910.1</div></div><div class="qa-item"><h4>random_qa_10</h4><div class="qa-question">❓ آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟</div><div class="qa-answer">🤖 با سلام، من دستیار هوشمند شرکت اعتبارسنجی ایران هستم و در زمینه‌های گزارش اعتباری، امتیاز و رتبه، روش‌های بهبود امتیاز، سوابق منفی و چک‌ها به شما کمک می‌کنم.
+
+در پاسخ به سوال شما، داشتن امتیاز و رتبه اعتباری پایین لزوماً به معنای عدم امکان دریافت وام نیست، اما فرآیند دریافت تسهیلات را دشوارتر می‌کند. امتیاز پایین نشان‌دهنده ریسک اعتباری بالاتر است و به همین دلیل، وام‌دهندگان برای مدیریت این ریسک، </div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div><div class="qa-status">retrieval_http=200 hits=10 chunks_used=5 wall_ms=7440.8</div></div><div class="qa-item"><h4>random_qa_batch</h4><div class="qa-question">❓ batch seed=1796874030 n=10</div><div class="qa-answer">🤖 See random_qa.json for full payloads (10 samples).</div><div class="qa-status">HTTP: 200 — <span class="status-passed">PASS</span></div></div>
+    </div>
+    <div style="margin-top:16px; font-family:monospace; font-size:13px; white-space:pre-wrap; background:#f2f2f7; padding:12px; border-radius:8px;">qa_pass=10/10</div>
+  </div>
+</div>
+
+<!-- Health Matrix Section -->
+<div class="section">
+  <div class="card">
+    <h2>🌐 Health Matrix (All Endpoints)</h2>
+    <table>
+      <thead><tr><th>Port</th><th>Service</th><th>Code</th><th>Preview</th></tr></thead>
+      <tbody>
+      <tr><td>9000</td><td>manager</td><td><span class="badge badge-fail">000</span></td><td></td></tr>
+      <tr><td>8000</td><td>kb</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>8200</td><td>guardrails</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>8100</td><td>orchestrator</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>3000</td><td>trace-collector</td><td><span class="badge badge-fail">000</span></td><td></td></tr>
+      <tr><td>3001</td><td>langfuse</td><td><span class="badge badge-fail">000</span></td><td></td></tr>
+      <tr><td>13000</td><td>webui</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>8085</td><td>jenkins</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>8088</td><td>service:8088</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>8010</td><td>service:8010</td><td><span class="badge badge-fail">000</span></td><td></td></tr>
+      <tr><td>8001</td><td>service:8001</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>8002</td><td>service:8002</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>8003</td><td>service:8003</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>18000</td><td>gemma</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>18100</td><td>service:18100</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>18200</td><td>service:18200</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      <tr><td>13100</td><td>service:13100</td><td><span class="badge badge-pass">200</span></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Knowledgebase Section -->
+<div class="section">
+  <div class="card">
+    <h2>📚 Knowledgebase Details</h2>
+    <pre>=== Knowledgebase container ===
+KB container: dana-prod-kb-1
+--- KB container env ---
+
+--- KB container processes ---
+
+=== KB search API health ===
+{
+    "status": "ok",
+    "db_mode": "pgvector",
+    "db_driver": "asyncpg",
+    "db_url": "postgres:5432/kb_manager",
+    "db_ok": true,
+    "doc_count": 21,
+    "chunk_count": 1319,
+    "reranker_ok": true,
+    "embed_backend": "local",
+    "reranker_backend": "local",
+    "reranker_model": "/opt/dana-hf-cache/models--BAAI--bge-reranker-v2-m3/snapshots/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "reranker_error": null,
+    "dense_ok": true,
+    "llm_upstream_mode": "self_hosted",
+    "error": null
+}
+
+=== KB search test (sample query) ===
+{
+    "query": "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc",
+    "normalized_query": "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc",
+    "tokens": [
+        "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc",
+        "\u0627\u0639\u062a",
+        "\u0639\u062a\u0628",
+        "\u062a\u0628\u0627",
+        "\u0628\u0627\u0631",
+        "\u0627\u0631\u0633",
+        "\u0631\u0633\u0646",
+        "\u0633\u0646\u062c",
+        "\u0646\u062c\u06cc"
+    ],
+    "total_chunks_indexed": 1298,
+    "bm25_results": [
+        {
+            "chunk_id": "cb143421-5868-4723-bb14-a92671cb3deb",
+            "doc_id": "7468c636-f116-4967-be6e-41671e960eb7",
+            "doc_title": "\u0628\u0627\u0646\u06a9 \u0633\u0648\u0627\u0644\u0627\u062a \u0627\u0641\u0631\u0627\u062f \u062f\u0631 \u0632\u0645\u06cc\u0646\u0647 \u06af\u0632\u0627\u0631\u0634 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a-\u0627\u0635\u0644\u06cc",
+            "heading_path": "Sheet: Sheet1",
+            "folder_hierarchy": [
+                "\u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u0646\u0634",
+                "\u0627\u0634\u062e\u0627\u0635 \u062d\u0642\u06cc\u0642\u06cc",
+                "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a",
+                "\u0628\u0627\u0646\u06a9 \u0633\u0648\u0627\u0644\u0627\u062a"
+            ],
+            "content_preview": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0633\u0627\u0628\u0642\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0633\u0627\u0645\u0627\u0646\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0645\u0646 \u0627\u062b\u0631 \u0645\u06cc\u200c\u06af\u0630\u0627\u0631\u062f\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f. \u0633\u0627\u0628\u0642\u0647 \u062a\u0633\u0647\u06cc\u0644\u0627\u062a (\u0686\u0647 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0648 \u0686\u0647 \u062f\u0631 \u0646\u0642\u0634 \u0636\u0627\u0645\u0646) \u060c \u0686\u06a9\u200c\u0647\u0627\u06cc \u0628\u0631\u06af\u0634\u062a\u06cc\u060c \u0628\u062f\u0647\u06cc\u200c\u0647\u0627\u06cc \u0645\u0627\u0644\u06cc\u0627\u062a\u06cc\u060c \u0645\u062d\u06a9\u0648\u0645\u06cc\u062a \u0645\u0627\u0644\u06cc \u0648 \u0642\u0636\u0627\u06cc\u06cc \u0648 \u0635\u062f\u06a9 \u062f\u0631\u0622\u0645\u062f\u06cc \u062f\u0631 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0627\u0639\u062a\u0628\u0627\u0631\u06cc \u0627\u0641\u0631\u0627\u062f \u062a\u0627\u062b\u06cc\u0631\u06af\u0630\u0627\u0631 \u0627\u0633\u062a.\n\u062f\u0633\u062a\u0647\u200c\u0628\u0646\u062f\u06cc: \u0633\u0648\u0627\u0628\u0642 \u0645\u0646\u0641\u06cc \u0648 \u0628\u062f\u0647\u06cc\u200c\u0647\u0627",
+            "content": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0633\u0627\u0628\u0642\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0633\u0627\u0645\u0627\u0646\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0645\u0646 \u0627\u062b\u0631 \u0645\u06cc\u200c\u06af\u0630\u0627\u0631\u062f\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f. \u0633\u0627\u0628\u0642\u0647 \u062a\u0633\u0647\u06cc\u0644\u0627\u062a (\u0686\u0647 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0648 \u0686\u0647 \u062f\u0631 \u0646\u0642\u0634 \u0636\u0627\u0645\u0646) \u060c \u0686\u06a9\u200c\u0647\u0627\u06cc \u0628\u0631\u06af\u0634\u062a\u06cc\u060c \u0628\u062f\u0647\u06cc\u200c\u0647\u0627\u06cc \u0645\u0627\u0644\u06cc\u0627\u062a\u06cc\u060c \u0645\u062d\u06a9\u0648\u0645\u06cc\u062a \u0645\u0627\u0644\u06cc \u0648 \u0642\u0636\u0627\u06cc\u06cc \u0648 \u0635\u062f\u06a9 \u062f\u0631\u0622\u0645\u062f\u06cc \u062f\u0631 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0627\u0639\u062a\u0628\u0627\u0631\u06cc \u0627\u0641\u0631\u0627\u062f \u062a\u0627\u062b\u06cc\u0631\u06af\u0630\u0627\u0631 \u0627\u0633\u062a.\n\u062f\u0633\u062a\u0647\u200c\u0628\u0646\u062f\u06cc: \u0633\u0648\u0627\u0628\u0642 \u0645\u0646\u0641\u06cc \u0648 \u0628\u062f\u0647\u06cc\u200c\u0647\u0627",
+            "bm25_score": 76.9812,
+            "semantic_score": 0.0,
+            "dense_score": 0.0,
+            "hybrid_score": 0.0,
+            "rerank_score": 0.0,
+            "ordinal": 230
+        },
+        {
+            "chunk_id": "74b21260-ee67-4006-aef3-a9b07cf38e08",
+            "doc_id": "706eff4e-e9ba-4f4a-8fda-f1f358a8e3de",
+            "doc_title": "\u0628\u0627\u0646\u06a9 \u0633\u0648\u0627\u0644\u0627\u062a \u0627\u0641\u0631\u0627\u062f \u062f\u0631 \u0632\u0645\u06cc\u0646\u0647 \u06af\u0632\u0627\u0631\u0634 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a",
+            "heading_path": "Sheet: \u0633\u0648\u0627\u0644\u0627\u062a \u062d\u0642\u0648\u0642\u06cc",
+            "folder_hierarchy": [
+                "\u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u0646\u0634",
+                "\u0627\u0634\u062e\u0627\u0635 \u062d\u0642\u0648\u0642\u06cc",
+                "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a",
+                "\u0628\u0627\u0646\u06a9 \u0633\u0648\u0627\u0644\u0627\u062a \u0627\u0641\u0631\u0627\u062f \u062f\u0631 \u0632\u0645\u06cc\u0646\u0647 \u06af\u0632\u0627\u0631\u0634 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a"
+            ],
+            "content_preview": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0633\u0627\u0628\u0642\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0633\u0627\u0645\u0627\u0646\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0645\u0646 \u0627\u062b\u0631 \u0645\u06cc\u200c\u06af\u0630\u0627\u0631\u062f\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f. \u0633\u0627\u0628\u0642\u0647 \u062a\u0633\u0647\u06cc\u0644\u0627\u062a (\u0686\u0647 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0648 \u0686\u0647 \u062f\u0631 \u0646\u0642\u0634 \u0636\u0627\u0645\u0646)\u060c \u0686\u06a9\u200c\u0647\u0627\u06cc \u0628\u0631\u06af\u0634\u062a\u06cc\u060c \u0628\u062f\u0647\u06cc\u200c\u0647\u0627\u06cc \u0645\u0627\u0644\u06cc\u0627\u062a\u06cc\u060c \u0645\u062d\u06a9\u0648\u0645\u06cc\u062a \u0645\u0627\u0644\u06cc \u0648 \u0642\u0636\u0627\u06cc\u06cc \u0648 \u0635\u062f\u06a9 \u062f\u0631\u0622\u0645\u062f\u06cc \u062f\u0631 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0627\u0639\u062a\u0628\u0627\u0631\u06cc \u0627\u0641\u0631\u0627\u062f \u062a\u0627\u062b\u06cc\u0631\u06af\u0630\u0627\u0631 \u0627\u0633\u062a.\n\u062f\u0633\u062a\u0647\u200c\u0628\u0646\u062f\u06cc: \u0639\u0648\u0627\u0645\u0644 \u0645\u0648\u062b\u0631 \u0628\u0631 \u0627\u0645\u062a\u06cc\u0627\u0632",
+            "content": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0633\u0627\u0628\u0642\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0633\u0627\u0645\u0627\u0646\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0645\u0646 \u0627\u062b\u0631 \u0645\u06cc\u200c\u06af\u0630\u0627\u0631\u062f\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f. \u0633\u0627\u0628\u0642\u0647 \u062a\u0633\u0647\u06cc\u0644\u0627\u062a (\u0686\u0647 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0648 \u0686\u0647 \u062f\u0631 \u0646\u0642\u0634 \u0636\u0627\u0645\u0646)\u060c \u0686\u06a9\u200c\u0647\u0627\u06cc \u0628\u0631\u06af\u0634\u062a\u06cc\u060c \u0628\u062f\u0647\u06cc\u200c\u0647\u0627\u06cc \u0645\u0627\u0644\u06cc\u0627\u062a\u06cc\u060c \u0645\u062d\u06a9\u0648\u0645\u06cc\u062a \u0645\u0627\u0644\u06cc \u0648 \u0642\u0636\u0627\u06cc\u06cc \u0648 \u0635\u062f\u06a9 \u062f\u0631\u0622\u0645\u062f\u06cc \u062f\u0631 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0627\u0639\u062a\u0628\u0627\u0631\u06cc \u0627\u0641\u0631\u0627\u062f \u062a\u0627\u062b\u06cc\u0631\u06af\u0630\u0627\u0631 \u0627\u0633\u062a.\n\u062f\u0633\u062a\u0647\u200c\u0628\u0646\u062f\u06cc: \u0639\u0648\u0627\u0645\u0644 \u0645\u0648\u062b\u0631 \u0628\u0631 \u0627\u0645\u062a\u06cc\u0627\u0632",
+            "bm25_score": 76.9812,
+            "semantic_score": 0.0,
+            "dense_score": 0.0,
+            "hybrid_score": 0.0,
+            "rerank_score": 0.0,
+            "ordinal": 263
+        },
+        {
+            "chunk_id": "0e6263fd-640f-464e-a184-ac7a6da30f42",
+            "doc_id": "b90de378-2210-412c-a83c-5a47764ec47e",
+            "doc_title": "\u0633\u0648\u0627\u0644\u0627\u062a \u0639\u0645\u0648\u0645\u06cc",
+            "heading_path": "Sheet: Sheet1",
+            "folder_hierarchy": [
+                "\u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u0646\u0634",
+                "\u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u0646\u0634 \u0639\u0645\u0648\u0645\u06cc",
+                "\u0633\u0648\u0627\u0644\u0627\u062a \u0639\u0645\u0648\u0645\u06cc"
+            ],
+            "content_preview": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0628\u0631\u0627\u06cc \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0622\u06cc\u06cc\u0646 \u0646\u0627\u0645\u0647 \u062f\u0627\u0631\u06cc\u0645\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u0628\u0644\u0647\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u0645\u0627\u062f\u0647 2 \u0642\u0627\u0646\u0648\u0646 \u062a\u0623\u0645\u064a\u0646 \u0645\u0627\u0644\u064a \u062a\u0648\u0644\u064a\u062f \u0648 \u0632\u064a\u0631\u0633\u0627\u062e\u062a\u0647\u0627 \u0645\u0635\u0648\u0628 1402/12/22 \u0645\u062c\u0644\u0633 \u0634\u0648\u0631\u0627\u064a \u0627\u0633\u0644\u0627\u0645\u064a",
+            "content": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0628\u0631\u0627\u06cc \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0622\u06cc\u06cc\u0646 \u0646\u0627\u0645\u0647 \u062f\u0627\u0631\u06cc\u0645\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u0628\u0644\u0647\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u0645\u0627\u062f\u0647 2 \u0642\u0627\u0646\u0648\u0646 \u062a\u0623\u0645\u064a\u0646 \u0645\u0627\u0644\u064a \u062a\u0648\u0644\u064a\u062f \u0648 \u0632\u064a\u0631\u0633\u0627\u062e\u062a\u0647\u0627 \u0645\u0635\u0648\u0628 1402/12/22 \u0645\u062c\u0644\u0633 \u0634\u0648\u0631\u0627\u064a \u0627\u0633\u0644\u0627\u0645\u064a",
+            "bm25_score": 72.3093,
+            "semantic_score": 0.0,
+            "dense_score": 0.0,
+            "hybrid_score": 0.0,
+            "rerank_score": 0.0,
+            "ordinal": 41
+no kb data</pre>
+  </div>
+</div>
+
+<!-- Collapsible Logs Section -->
+<div class="section">
+  <div class="card">
+    <h2>📋 All Logs &amp; Artifacts (Expand/Collapse)</h2>
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">📄 host_metadata.txt <span class="arrow"></span></div>
+      <div class="collapsible-content" id="log-host_metadata_txt">
+        <pre>utc=2026-12-10T03:39:42Z
+hostname=ai-gpu1
+user=root
+uid=0
+Linux ai-gpu1 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+ 03:39:42 up 17:28,  0 user,  load average: 1.29, 1.47, 1.44
+--- nvidia-smi ---
+Thu Dec 10 03:39:42 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H200 NVL                Off |   00000000:03:00.0 Off |                    0 |
+| N/A   27C    P0             92W /  600W |    4684MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA H200 NVL                Off |   00000000:03:01.0 Off |                    0 |
+| N/A   25C    P0             92W /  600W |  136857MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            7666      C   python                                  980MiB |
+|    0   N/A  N/A            7864      C   python                                 2704MiB |
+|    0   N/A  N/A            7932      C   python                                  980MiB |
+|    1   N/A  N/A           10119      C   python3                               13302... |
+|    1   N/A  N/A           10120      C   ...ep/venv-trtllm/bin/python3.12        588MiB |
+|    1   N/A  N/A           17927      C   python                                 3220MiB |
++-----------------------------------------------------------------------------------------+
+--- docker ps -a (all containers, up and down) ---
+NAMES                         STATUS                          IMAGE                                          PORTS
+dana-prod-postgres-1          Up About an hour (healthy)      pgvector/pgvector:pg16                         
+dana-prod-redis-1             Up About an hour (healthy)      redis:7-alpine                                 
+dana-prod-tracing-1           Up About an hour (healthy)      rag-tracing:local                              
+dana-prod-guardrails-1        Up About an hour (healthy)      rag-guardrails:local                           
+dana-prod-kb-1                Restarting (3) 32 seconds ago   rag-kb:tantivy-e85e42371adc                    
+dana-trt-network-anchor       Up 17 hours                     redis_dana:1.0.0_prod                          6379/tcp
+dana-backend-orchestrator-1   Up 17 hours (healthy)           orchestrator_dana:1.0.0_prod                   0.0.0.0:8100-&gt;8100/tcp
+dana-backend-kb-1             Up 17 hours (healthy)           kb_dana:1.0.0_prod                             0.0.0.0:8000-&gt;8000/tcp
+dana-backend-redis-1          Up 17 hours (healthy)           redis_dana:1.0.0_prod                          0.0.0.0:16379-&gt;6379/tcp
+dana-backend-guardrails-1     Up 17 hours (healthy)           guardrails_dana:1.0.0_prod                     0.0.0.0:8200-&gt;8200/tcp
+dana-backend-tracing-1        Up 17 hours (healthy)           tracing_dana:1.0.0_prod                        0.0.0.0:13002-&gt;3000/tcp
+dana-backend-postgres-1       Up 17 hours (healthy)           postgres_dana:1.0.0_prod                       0.0.0.0:15432-&gt;5432/tcp
+dana-prod-orchestrator-1      Exited (0) 18 hours ago         rag-orchestrator:local                         
+dana-prod-webui-1             Exited (0) 18 hours ago         rag-webui:local                                
+dana-webui-prod               Created                         rag-webui:dana                                 
+rag-embed-prod-8003           Up 17 hours (healthy)           rag-embed:production                           0.0.0.0:8003-&gt;8001/tcp, [::]:8003-&gt;8001/tcp
+rag-embed-prod-8002           Up 17 hours (healthy)           rag-embed:production                           0.0.0.0:8002-&gt;8001/tcp, [::]:8002-&gt;8001/tcp
+rag-embed-prod-8001           Up 17 hours (healthy)           rag-embed:production                           0.0.0.0:8001-&gt;8001/tcp, [::]:8001-&gt;8001/tcp
+rag-embed-test-8001           Exited (137) 8 days ago         local-h200:5000/rag-embed:b1d48b6              
+dana-jenkins-prod             Up 17 hours                     dana-jenkins:production                        127.0.0.1:50000-&gt;50000/tcp, 127.0.0.1:8085-&gt;8080/tcp
+dana-stage-webui-1            Up 17 hours (healthy)           4e76b1243fab                                   127.0.0.1:13100-&gt;8080/tcp
+dana-stage-orchestrator-1     Up 17 hours (healthy)           a865567e3a18                                   127.0.0.1:18100-&gt;8100/tcp
+dana-stage-guardrails-1       Up 17 hours (healthy)           0f3a49c6bfe2                                   127.0.0.1:18200-&gt;8200/tcp
+dana-stage-kb-1               Up 17 hours (healthy)           e3e94a77cac2                                   127.0.0.1:18000-&gt;8000/tcp
+dana-stage-litellm-1          Up 17 hours (healthy)           ghcr.io/berriai/litellm:main-latest            127.0.0.1:14000-&gt;4000/tcp
+dana-stage-redis-1            Up 17 hours (healthy)           redis:7-alpine                                 127.0.0.1:26379-&gt;6379/tcp
+dana-stage-postgres-1         Up 17 hours (healthy)           pgvector/pgvector:pg16                         127.0.0.1:25432-&gt;5432/tcp
+dana-stage-tracing-1          Up 17 hours (healthy)           129c506c7412                                   127.0.0.1:13001-&gt;3000/tcp
+pgvector-kb-prod              Up 17 hours                     pgvector/pgvector:pg16                         127.0.0.1:5432-&gt;5432/tcp
+redis-kb-prod                 Exited (0) 8 days ago           redis:7-alpine                                 
+rag-embed-prod-8003-old       Exited (137) 11 days ago        b8a783f99485                                   
+rag-embed-prod-8002-old       Exited (137) 11 days ago        b8a783f99485                                   
+rag-embed-prod-8001-backup    Exited (137) 11 days ago        b8a783f99485                                   
+rag-guardrails-test           Exited (0) 4 weeks ago          b085264f0ac7                                   
+rag-embed-test-8004           Exited (137) 4 weeks ago        b8a783f99485                                   
+rag-embed-test-8005           Exited (137) 4 weeks ago        b8a783f99485                                   
+rag-embed-test-8006           Exited (137) 4 weeks ago        b8a783f99485                                   
+rag-tracing-test              Exited (0) 4 weeks ago          edffec18b032                                   
+rag-manager-test              Exited (0) 4 weeks ago          f3811bed0f03                                   
+prometheus-test               Exited (0) 4 weeks ago          prom/prometheus:v2.52.0                        
+litellm-proxy                 Exited (0) 4 weeks ago          ghcr.io/berriai/litellm:main-latest            
+otel-test                     Exited (0) 4 weeks ago          otel/opentelemetry-collector-contrib:0.105.0   
+jaeger-test                   Exited (0) 4 weeks ago          jaegertracing/all-in-one:latest                
+grafana-test                  Exited (0) 4 weeks ago          grafana/grafana:11.2.0                         
+node-exporter-test            Exited (143) 4 weeks ago        prom/node-exporter:v1.8.1                      
+milvus-test                   Exited (134) 4 weeks ago        milvusdb/milvus:latest                         
+--- df -h ---
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              101G  3.7M  101G   1% /run
+efivarfs                           256K   63K  189K  25% /sys/firmware/efi/efivars
+/dev/mapper/ubuntu--vg-ubuntu--lv   96G   38G   53G  42% /
+tmpfs                              504G  4.0K  504G   1% /dev/shm
+tmpfs                              5.0M     0  5.0M   0% /run/lock
+/dev/sda2                          2.0G  202M  1.6G  12% /boot
+/dev/sda1                          1.1G  6.2M  1.1G   1% /boot/efi
+/dev/sdb1                          6.0T  2.3T  3.4T  41% /splunk-data
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/d4c486684ce56f20b5e5934b2f8454b3076d19f236d97d8ced13275d75389397
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/865a09d526b1b2e6db828fef28b549d8f930f37cffea85f3e5f4b4408322de29
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/2f90e5eff1e2b3887838fd9d875068116110d68e188358e72479a2a6d0a99f01
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/f310a9ceb2b6d5a0cb0e411dfb3156223ce8111f8633ae0ca795aed4626091f6
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/6e5e4b13006bfacade9c2f8e828a616d6c53e683eee2228612d81c2da60c72be
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/6082ad5e50205be7a4354b76f2b41169a19c54fdee3e9dc1dec10860a7da3a4f
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/a996437ff572357655a1e355bb46b6ecf89467dd136277a3e6f7e09dee60a399
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/507d7b5e80dddfd5a76fee257873355e989381eadcb962659c57564c30f08cd8
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/83c268ecbc989e704658c649f7d4660bb29b0760bf35fb2bbaa953e41498463d
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/44147e2be732d57e53abaa887192ca9dcae187399ce69518b84c8d375d9bcd0a
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/43849738f3ae2ecc07f8a02f3ed90847c52c1eb559ff7d9c9c4b98b72ee47c1f
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/5d27d8e78b7f6a5aa9adb2e94e7aa2fd21c812d1b1ebcefdde6522e5fe0f9912
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/7ac8e5347529de03da5cb73b4f5e27c21fee0e6dbade88aa299dab4f975e7797
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/a83a323a13167ab0a48001a455cba7754e498ec6301aca10461de12e3a83a8d0
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/5bd003e0042543ef98c3aefd9934c7e6d30f84d07ce10f16af1221608b4b35be
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/a1defda1f8cd37cc69f58f88fb1b01cab7b3ec7073a2548c9f68ec6629b43203
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/19c642bd0344599417057ca47b4ed0d97b3eb13623bc93d8aca65b15df9ea6c5
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/03d0104b683990bd0a24844427e180bd3dc3b64446ea198cf3a8b478965eb1cb
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/9df45830ab53d8485e64b9da30c657d53c522e52c9f1e37dacd99fb2207dea63
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/633be9cce34de685355bd1b3941908d98cc44ac15c5e6d67187bd72d5d1aa8e5
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/8ff4822a9c64a427cbc8579f07492da6166700f3327370eb9ed09fa6299cf4e6
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/97b3d0b8d8eaf4fade51eadd6fa9b86dacba5400c39e96a2d1d0da31ddb57e89
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/1f1fb29cc89105cc8d6ae3f1020e196f3de19cb53f8d095d4d81e22d05a78e5e
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/dcd296f5e164e828e12b27aa4e65ed4d6ceff06d0bc7b12a685c922a4ea8f25f
+--- free -h ---
+               total        used        free      shared  buff/cache   available
+Mem:           1.0Ti        29Gi       838Gi       1.4Gi       148Gi       978Gi
+Swap:          8.0Gi          0B       8.0Gi
+--- git state ---
+git_umbrella=6334e4b
+git_ss=005dbda
+last_good=2578997c77df60f14efb81e6160b095c67afd1c4
+deployed=none
+--- release / deploy identity ---
+--- last reboots/shutdowns ---
+software pts/0        192.168.107.97   Wed Dec  9 12:12 - 12:51  (00:38)
+e.zare   pts/0        192.168.107.97   Wed Dec  9 11:34 - 12:04  (00:29)
+runlevel (to lvl 5)   6.8.0-151-generi Wed Dec  9 10:12   still running
+e.zare   pts/0        192.168.107.97   Wed Dec  9 10:11 - 11:32  (01:20)
+reboot   system boot  6.8.0-151-generi Wed Dec  9 10:11   still running
+shutdown system down  6.8.0-149-generi Wed Dec  9 10:11 - 10:11  (00:00)
+e.zare   pts/1        192.168.107.97   Wed Dec  9 09:53 - 10:09  (00:16)
+e.zare   pts/1        192.168.107.97   Wed Dec  9 07:53 - 09:03  (01:10)
+e.zare   pts/1        192.168.107.97   Wed Dec  9 07:01 - 07:33  (00:31)
+e.zare   pts/1        192.168.107.97   Wed Dec  9 06:05 - 07:00  (00:55)
+e.zare   pts/1        192.168.107.97   Wed Dec  9 04:59 - 06:05  (01:05)
+e.zare   pts/1        192.168.107.97   Tue Dec  8 08:22 - 10:51  (02:28)
+e.zare   pts/1        192.168.107.97   Tue Dec  8 07:48 - 08:18  (00:30)
+e.zare   pts/1        192.168.107.97   Sun Dec  6 07:24 - 09:49  (02:24)
+e.zare   pts/1        192.168.107.97   Sun Dec  6 04:38 - 05:11  (00:32)
+e.zare   pts/1        192.168.107.97   Sun Dec  6 03:58 - 04:04  (00:05)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 11:47 - 12:17  (00:30)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 11:35 - 11:43  (00:08)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 10:53 - 11:24  (00:30)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 10:44 - 10:49  (00:04)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 10:39 - 10:43  (00:04)
+software pts/1        192.168.107.97   Sat Dec  5 08:22 - 08:31  (00:09)
+software pts/1        192.168.107.97   Sat Dec  5 08:13 - 08:22  (00:09)
+software pts/1        192.168.107.97   Sat Dec  5 08:03 - 08:12  (00:09)
+software pts/1        192.168.107.97   Sat Dec  5 07:42 - 08:02  (00:20)
+software pts/1        192.168.107.97   Sat Dec  5 07:26 - 07:38  (00:11)
+software pts/1        192.168.107.97   Sat Dec  5 06:02 - 06:45  (00:43)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 13:47 - 14:08  (00:21)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 12:34 - 13:39  (01:05)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 11:43 - 12:31  (00:48)
+last: write error
+last unavailable
+--- detected stack mode ---
+detected_mode=compose</pre>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">📄 command_shutdown_reboot_user.log <span class="arrow"></span></div>
+      <div class="collapsible-content" id="log-command_shutdown_reboot_user_log">
+        <pre>=== All commands run (from shell history) ===
+bash &lt;&lt;'DANA_CLEANUP'
+set -euo pipefail
+
+cd /splunk-data/production
+release=dana_chatbot_ics24_devops_1.0.0_prod
+
+test -d Work_Credit-RAG_Phase1
+test -s dana_chatbot_ics24.zip
+test -s "$release.zip"
+test -s "$release.zip.sha256"
+
+echo "Verifying delivery ZIP before cleanup..."
+sha256sum --check "$release.zip.sha256"
+
+duplicates=(
+  "$release"
+  dana_chatbot_ics24_1.0.0_prod
+  dana_images_1.0.0_prod
+  dana_database_1.0.0_prod
+  dana_kb_models_1.0.0_prod
+  dana_gemma_1.0.0_prod
+  dana_trt_runtime_1.0.0_prod
+)
+
+echo "Disk usage before cleanup:"
+df -h .
+
+for path in "${duplicates[@]}"; do
+  if [[ -d "$path" &amp;&amp; ! -L "$path" ]]; then
+    rm -r -- "$path"
+    printf 'Removed: %s\n' "$path"
+  fi
+done
+
+echo "Disk usage after cleanup:"
+df -h .
+ls -lh -- "$release.zip" "$release.zip.sha256" dana_chatbot_ics24.zip
+DANA_CLEANUP
+
+clear
+bash &lt;&lt;'DANA_CLEANUP'
+set -euo pipefail
+
+cd /splunk-data/production
+release=dana_chatbot_ics24_devops_1.0.0_prod
+
+test -d Work_Credit-RAG_Phase1
+test -s dana_chatbot_ics24.zip
+test -s "$release.zip"
+test -s "$release.zip.sha256"
+
+echo "Verifying delivery ZIP before cleanup..."
+sha256sum --check "$release.zip.sha256"
+
+duplicates=(
+  "$release"
+  dana_chatbot_ics24_1.0.0_prod
+  dana_images_1.0.0_prod
+  dana_database_1.0.0_prod
+  dana_kb_models_1.0.0_prod
+  dana_gemma_1.0.0_prod
+  dana_trt_runtime_1.0.0_prod
+)
+
+echo "Disk usage before cleanup:"
+df -h .
+
+for path in "${duplicates[@]}"; do
+  if [[ -d "$path" &amp;&amp; ! -L "$path" ]]; then
+    rm -r -- "$path"
+    printf 'Removed: %s\n' "$path"
+  fi
+done
+
+echo "Disk usage after cleanup:"
+df -h .
+ls -lh -- "$release.zip" "$release.zip.sha256" dana_chatbot_ics24.zip
+DANA_CLEANUP
+
+clear
+cd /splunk-data/production
+for path in   dana_chatbot_ics24_devops_1.0.0_prod dana_chatbot_ics24_1.0.0_prod   dana_images_1.0.0_prod dana_database_1.0.0_prod dana_kb_models_1.0.0_prod   dana_gemma_1.0.0_prod dana_trt_runtime_1.0.0_prod; do   if [[ -L "$path" || -e "$path" ]]; then     ls -ld -- "$path";   else     printf 'Absent: %s\n' "$path";   fi; done
+bash &lt;&lt;'DANA_README'
+set -euo pipefail
+umask 077
+
+cd /splunk-data/production
+base=$PWD
+release=dana_chatbot_ics24_devops_1.0.0_prod
+archive="$release.zip"
+
+sha256sum --check "$archive.sha256"
+work=$(mktemp -d "$base/.dana-readme.XXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+mkdir "$work/$release"
+
+unzip -p "$archive" "$release/SHA256SUMS" &gt; "$work/$release/SHA256SUMS"
+
+cat &gt; "$work/$release/README.md" &lt;&lt;'DOC'
+# استقرار بک‌اند Dana 1.0.0_prod
+
+## ۱. بررسی و آماده‌سازی
+
+پیش از استخراج، کنار فایل ZIP دستور `sha256sum -c dana_chatbot_ics24_devops_1.0.0_prod.zip.sha256` را اجرا کنید. پس از استخراج، از ریشهٔ بسته اجرا کنید.
+
+```bash
+sha256sum -c SHA256SUMS
+docker load -i images/dana_images.tar.gz
+tar -xzf kb-models/dana_kb_models.tar.gz -C backend-deploy/models
+
+
+
+
+clear
+exit
+bash &lt;&lt;'DANA_README'
+set -euo pipefail
+umask 077
+
+cd /splunk-data/production
+base=$PWD
+release=dana_chatbot_ics24_devops_1.0.0_prod
+archive="$release.zip"
+
+sha256sum --check "$archive.sha256"
+work=$(mktemp -d "$base/.dana-readme.XXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+mkdir "$work/$release"
+
+unzip -p "$archive" "$release/SHA256SUMS" &gt; "$work/$release/SHA256SUMS"
+
+cat &gt; "$work/$release/README.md" &lt;&lt;'DOC'
+# استقرار بک‌اند Dana 1.0.0_prod
+
+## ۱. بررسی و آماده‌سازی
+
+پیش از استخراج، کنار فایل ZIP دستور `sha256sum -c dana_chatbot_ics24_devops_1.0.0_prod.zip.sha256` را اجرا کنید. پس از استخراج، از ریشهٔ بسته اجرا کنید.
+
+```bash
+sha256sum -c SHA256SUMS
+docker load -i images/dana_images.tar.gz
+tar -xzf kb-models/dana_kb_models.tar.gz -C backend-deploy/models
+
+
+
+
+clear
+exit
+exit()
+
+sudo -i
+ls
+cd
+ls
+cd ..
+ls
+cd splunk-data/
+cd production/
+ls
+clear
+bash &lt;&lt;'DANA_RESTORE_TEST'
+set -euo pipefail
+
+cd /splunk-data/production
+release=dana_chatbot_ics24_devops_1.0.0_prod
+archive="$release.zip"
+image=postgres_dana:1.0.0_prod
+
+docker image inspect "$image" &gt;/dev/null
+test_id=$(docker run -d --network none --pull never \
+  -e POSTGRES_HOST_AUTH_METHOD=trust "$image")
+trap 'docker rm -fv "$test_id" &gt;/dev/null' EXIT
+
+ready=0
+for attempt in $(seq 1 60); do
+  if docker exec "$test_id" pg_isready -h 127.0.0.1 -U postgres &gt;/dev/null 2&gt;&amp;1; then
+    ready=1
+    break
+  fi
+  sleep 1
+done
+if [[ "$ready" != 1 ]]; then
+  docker logs --tail 25 "$test_id"
+  exit 1
+fi
+
+docker exec "$test_id" createdb -U postgres -T template0 kb_manager
+
+unzip -p "$archive" "$release/database/kb_manager.dump" |
+  docker exec -i "$test_id" pg_restore -U postgres -d kb_manager \
+    --single-transaction --exit-on-error --no-owner --no-acl
+
+expected_counts=$(unzip -p "$archive" "$release/database/restored-counts.txt")
+actual_counts=$(docker exec "$test_id" psql -XAt -F '|' -v ON_ERROR_STOP=1 \
+  -U postgres -d kb_manager -c "
+    SELECT 'documents', count(*) FROM public.documents
+    UNION ALL SELECT 'chunks', count(*) FROM public.chunks
+    UNION ALL SELECT 'entity_lists', count(*) FROM public.entity_lists
+    ORDER BY 1;")
+
+printf '%s\n' "$actual_counts"
+diff -u &lt;(printf '%s\n' "$expected_counts") &lt;(printf '%s\n' "$actual_counts")
+
+expected_extensions=$(unzip -p "$archive" "$release/database/restored-extensions.txt")
+actual_extensions=$(docker exec "$test_id" psql -XAt -F '|' -v ON_ERROR_STOP=1 \
+  -U postgres -d kb_manager -c 'SELECT extname, extversion FROM pg_extension ORDER BY 1;')
+
+printf '%s\n' "$actual_extensions"
+diff -u &lt;(printf '%s\n' "$expected_extensions") &lt;(printf '%s\n' "$actual_extensions")
+
+echo 'PASS: PostgreSQL restored from final delivery ZIP'
+DANA_RESTORE_TEST
+
+dc() {   docker compose -p dana-backend --env-file .env.production -f compose.yaml "$@"; }
+dc up -d --wait
+dc ps
+curl --fail-with-body --silent --show-error --max-time 180   -H 'Content-Type: application/json'   -d '{"model":"ics-helper-agent","messages":[{"role":"user","content":"اعتبارسنجی چیست؟"}],"stream":false}'   http://127.0.0.1:8100/v1/chat/completionscd dana_chatbot_ics24_devops_1.0.0_prod/backend-deploy
+dc() {   docker compose -p dana-backend --env-file .env.production -f compose.yaml "$@"; }
+dc config -q &amp;&amp; dc up -d --wait &amp;&amp; dc ps
+clear
+ls
+cd /splunk-data/production &amp;&amp; sha256sum -c dana_chatbot_ics24_devops_1.0.0_prod.zip.sha256 &amp;&amp; rm -rI --   dana-deploy-prep-1.0.0-V7vGGT   dana-images-20261208T085609Z-yRRwFn   dana-trt-check-Wpg51t
+root@ai-gpu1:/splunk-data/production# ls
+config_gpu_dana_backup                           dana-kb-backup.CzVoH9Up
+dana_chatbot_ics24_devops_1.0.0_prod.zip         dana-trt-check-Wpg51t
+dana_chatbot_ics24_devops_1.0.0_prod.zip.sha256  dana-trt-inventory-JL4Lln
+dana_chatbot_ics24.zip                           snapshots
+dana-deploy-prep-1.0.0-V7vGGT                    Work_Credit-RAG_Phase1
+dana-images-20261208T085609Z-yRRwFn
+root@ai-gpu1:/splunk-data/production# 
+du -h --max-depth=1 /splunk-data/production/snapshots | sort -h
+clear
+nk-data/production/snapshots |  sort -h
+clear
+cd /splunk-data/production &amp;&amp; rm -rI --   dana-deploy-prep-1.0.0-V7vGGT   dana-images-20261208T085609Z-yRRwFn   dana-trt-check-Wpg51t
+find /splunk-data/production/snapshots/20261115T124350Z   -maxdepth 3 -type f -printf '%s\t%P\n' |   sort -nr | head -n 25
+clear
+ls
+cd /splunk-data/production &amp;&amp; rm -f --   dana_chatbot_ics24_devops_1.0.0_prod.zip.sha256   snapshots/20261115T124350Z/images/dana-prod-images.tgz.sha256
+clear
+ls
+cd 
+ls
+cd ..
+ls
+cd splunk-data/
+ls
+clear
+ls
+cd production/
+ls
+clear
+bash &lt;&lt;'DANA_UPDATE'
+set -euo pipefail
+umask 077
+
+cd /splunk-data/production
+release=dana_chatbot_ics24_devops_1.0.0_prod
+archive="$PWD/$release.zip"
+test -s "$archive"
+
+work=$(mktemp -d "$PWD/.dana-update.XXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+cd "$work"
+mkdir "$release"
+
+unzip -Z1 "$archive" &gt; members.txt
+unzip -p "$archive" "$release/SHA256SUMS" &gt; old-sums
+
+cat &gt; "$release/dana-up.sh" &lt;&lt;'DANA_SCRIPT'
+#!/usr/bin/env bash
+set -euo pipefail
+
+case "${1:-}" in
+  --init) initialize=1 ;;
+  "") initialize=0 ;;
+  *) echo "Usage: bash dana-up.sh [--init]" &gt;&amp;2; exit 2 ;;
+esac
+test "$#" -le 1
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")"
+exec 9&gt;.dana-up.lock
+flock -n 9 || { echo "Dana deployment is already running." &gt;&amp;2; exit 1; }
+
+dc() {
+  docker compose -p dana-backend --env-file backend-deploy/.env.production \
+    -f backend-deploy/compose.yaml "$@"
+}
+
+pg() {
+  dc exec -T postgres sh -eu -c '
+    command=$1
+    shift
+    exec "$command" -U "${POSTGRES_USER:-postgres}" "$@"
+  ' sh "$@"
+}
+
+dc config -q
+if (( initialize )); then
+  images=$(dc config --images)
+  while IFS= read -r image; do
+    if ! docker image inspect "$image" &gt;/dev/null 2&gt;&amp;1; then
+      docker load -i images/dana_images.tar.gz
+      break
+    fi
+  done &lt;&lt;&lt; "$images"
+
+  mkdir -p backend-deploy/models
+  tar -xzkf kb-models/dana_kb_models.tar.gz \
+    --skip-old-files -C backend-deploy/models
+
+  dc up -d --wait postgres
+  databases=$(pg psql -XAt -v ON_ERROR_STOP=1 -d postgres \
+    -c 'SELECT datname FROM pg_database')
+  if ! printf '%s\n' "$databases" | grep -Fxq kb_manager; then
+    pg createdb -T template0 kb_manager
+  fi
+
+  tables=$(pg psql -XAt -v ON_ERROR_STOP=1 -d kb_manager \
+    -c 'SELECT count(*) FROM pg_stat_user_tables')
+  if [[ "$tables" == 0 ]]; then
+    pg pg_restore -d kb_manager --single-transaction \
+      --exit-on-error --no-owner --no-acl &lt; database/kb_manager.dump
+  fi
+
+  counts=$(pg psql -XAt -F '|' -v ON_ERROR_STOP=1 -d kb_manager -c "
+    SELECT 'documents', count(*) FROM public.documents
+    UNION ALL SELECT 'chunks', count(*) FROM public.chunks
+    UNION ALL SELECT 'entity_lists', count(*) FROM public.entity_lists
+    ORDER BY 1;")
+  diff -u database/restored-counts.txt &lt;(printf '%s\n' "$counts")
+  printf '%s\n' "$counts"
+fi
+
+dc up -d --wait
+dc ps
+DANA_SCRIPT
+
+# برای رد کردن فایل‌های موجود، فقط از --skip-old-files استفاده می‌کنیم.
+sed -i 's/tar -xzkf /tar -xzf /' "$release/dana-up.sh"
+bash -n "$release/dana-up.sh"
+
+cat &gt; "$release/README.md" &lt;&lt;'DANA_DOC'
+# راه‌اندازی بک‌اند Dana
+
+۱. ZIP را روی مقصد استخراج کنید و وارد ریشهٔ بسته شوید. `sha256sum -c SHA256SUMS` صحت فایل‌های استخراج‌شده را بررسی می‌کند.
+
+۲. در `backend-deploy/.env.production` آدرس inference و GPU مقصد را با `DANA_INFERENCE_HOST`، `DANA_INFERENCE_BASE_URL` و `DANA_KB_GPU_ID` تنظیم کنید. آدرس کامل inference باید به `/v1` ختم شود. Docker Compose، NVIDIA Container Toolkit و endpoint فعال مدل باید آماده باشند. برای راه‌اندازی TRT روی مقصد، فایل‌های `gemma/`، `trt-runtime/` و `gpu/` را بررسی کنید.
+
+۳. برای استقرار اولیه روی مقصد جدید اجرا کنید.
+
+    bash dana-up.sh --init
+
+این دستور imageها، مدل‌های KB و دیتابیس را آماده می‌کند و سرویس‌ها را بالا می‌آورد. دیتابیس دارای جدول بررسی می‌شود و dump روی آن بازنویسی نمی‌شود. برای دفعات بعد اجرا کنید.
+
+    bash dana-up.sh
+
+۴. یک درخواست چت واقعی بفرستید.
+
+    curl --fail-with-body --max-time 180 \
+      -H 'Content-Type: application/json' \
+      -d '{"model":"ics-helper-agent","messages":[{"role":"user","content":"اعتبارسنجی چیست؟"}],"stream":false}' \
+      http://127.0.0.1:8100/v1/chat/completions
+
+در صورت فعال بودن احراز هویت، هدر دسترسی مقصد را اضافه کنید. معیار قبولی، پاسخ واقعی فارسی همراه ارجاع KB است. فهرست imageها در `IMAGES.md` آمده است.
+DANA_DOC
+
+if grep -Fxq "$release/README.md" members.txt; then
+  unzip -p "$archive" "$release/README.md" &gt; old-readme
+  printf '\n## راهنمای تکمیلی\n\n' &gt;&gt; "$release/README.md"
+  awk '!/\.zip\.sha256/' old-readme &gt;&gt; "$release/README.md"
+fi
+
+(
+  cd "$release"
+  awk '$2 !~ /^(\.\/)?(README\.md|dana-up\.sh)$/' ../old-sums &gt; SHA256SUMS
+  sha256sum ./README.md ./dana-up.sh &gt;&gt; SHA256SUMS
+)
+
+candidate="$work/$release.zip"
+cp --reflink=auto -- "$archive" "$candidate"
+zip -0 "$candidate" "$release/README.md" "$release/dana-up.sh" "$release/SHA256SUMS"
+unzip -tq "$candidate"
+
+for file in README.md dana-up.sh SHA256SUMS; do
+  unzip -p "$candidate" "$release/$file" | cmp - "$release/$file"
+done
+
+mv -T -- "$candidate" "$archive"
+printf 'Final delivery: %s\n' "$archive"
+DANA_UPDATE
+
+clear
+ls
+clear
+lsa
+ls
+cd ..
+ls
+cd splunk-data/
+ls
+cd production/
+ls
+clear
+cd /splunk-data/production
+release=dana_chatbot_ics24_devops_1.0.0_prod
+work=$(mktemp -d "$PWD/dana-cutover.XXXXXX")
+unzip -q "$release.zip" -d "$work" -x "$release/gemma/*.tar" "$release/trt-runtime/*.tar.gz" &amp;&amp; cd "$work/$release"
+nano backend-deploy/.env.production 
+test -s dana-up.sh &amp;&amp; docker compose -p dana-backend --env-file backend-deploy/.env.production -f backend-deploy/compose.yaml config -q &amp;&amp; curl --noproxy '*' -fsS --max-time 10 http://172.30.110.1:8010/v1/models &gt;/dev/null &amp;&amp; docker ps -q --filter label=com.docker.compose.project=dana-prod &gt; .previous-prod-containers &amp;&amp; test -s .previous-prod-containers &amp;&amp; xargs -r docker stop &lt; .previous-prod-containers &amp;&amp; bash dana-up.sh --init
+python3 - &lt;&lt;'PY' &amp;&amp;
+import json
+from pathlib import Path
+
+p = Path("backend-deploy/compose.yaml")
+cfg = json.loads(p.read_text())
+for service in cfg["services"].values():
+    for endpoint in (service.get("networks") or {}).values():
+        if isinstance(endpoint, dict) and any(k in endpoint for k in ("ipv4_address", "ipv6_address")):
+            raise SystemExit("Static container IP found. Review before changing the subnet.")
+cfg["networks"]["rag"].pop("ipam", None)
+p.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n")
+PY
+ DANA_INFERENCE_HOST=172.30.110.1 DANA_INFERENCE_BASE_URL=http://172.30.110.1:8010/v1 DANA_KB_GPU_ID=1 bash dana-up.sh --init
+systemctl start nvidia-persistenced.service &amp;&amp; test -S /run/nvidia-persistenced/socket &amp;&amp; DANA_INFERENCE_HOST=172.30.110.1 DANA_INFERENCE_BASE_URL=http://172.30.110.1:8010/v1 DANA_KB_GPU_ID=1 bash dana-up.sh
+systemctl status nvidia-persistenced.service --no-pager -l
+journalctl -u nvidia-persistenced.service -b -n 25 --no-pager
+cat /sys/module/nvidia/version
+modinfo -F version nvidia
+nvidia-smi -L
+systemctl show dana-prod-inference.service dana-prod-trt.service   -p Id -p ActiveState -p UnitFileState -p FragmentPath -p ExecStart
+clear
+systemctl --no-pager -l show   dana-prod-inference.service dana-prod-trt.service   -p Id -p ActiveState -p UnitFileState -p ExecStart
+python3 - &lt;&lt;'PY'
+import shlex
+import subprocess
+
+def show(unit, prop):
+    return subprocess.check_output(
+        ["systemctl", "show", unit, "-p", prop, "--value"],
+        text=True,
+    ).strip()
+
+live = "dana-prod-inference.service"
+saved = "dana-prod-trt.service"
+a, b = [
+    dict(entry.split("=", 1) for entry in shlex.split(show(unit, "Environment")))
+    for unit in (live, saved)
+]
+print("Different environment keys:",
+      ", ".join(sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))) or "none")
+for unit in (live, saved):
+    print(unit, "EnvironmentFiles:", show(unit, "EnvironmentFiles") or "none")
+PY
+
+systemctl reboot
+clear
+nvidia-smi -L &amp;&amp; ip -br addr | grep -F '172.30.110.1/' &amp;&amp; systemctl start dana-prod-trt.service
+curl --noproxy '*' -fsS --max-time 10 http://172.30.110.1:8010/v1/models
+lear
+clear
+docker network inspect dana-prod_rag   --format '{{range .IPAM.Config}}{{println .Subnet .Gateway}}{{end}}'
+systemctl start docker &amp;&amp; docker info --format 'Docker ready: {{.ServerVersion}}' &amp;&amp; docker network inspect dana-prod_rag   --format '{{range .IPAM.Config}}{{println .Subnet .Gateway}}{{end}}' &amp;&amp; ip -br addr | grep -F '172.30.110.1/'
+systemctl status docker containerd --no-pager -l
+journalctl -u docker -b -n 40 --no-pager
+clear
+bash &lt;&lt;'DANA_DOCKER_FIX'
+set -euo pipefail
+
+cfg=/etc/docker/daemon.json
+tmp=$(mktemp /etc/docker/.daemon-json.XXXXXX)
+trap 'rm -f -- "$tmp"' EXIT
+
+python3 - "$cfg" "$tmp" &lt;&lt;'PY'
+import json
+import sys
+from pathlib import Path
+
+src, dst = map(Path, sys.argv[1:])
+raw = src.read_text().lstrip()
+data, end = json.JSONDecoder().raw_decode(raw)
+if not isinstance(data, dict):
+    sys.exit("Expected a JSON object in daemon.json.")
+if any(line.strip() and not line.lstrip().startswith("#")
+       for line in raw[end:].splitlines()):
+    sys.exit("Unexpected content after JSON. Original file preserved.")
+dst.write_text(raw[:end] + "\n")
+PY
+
+dockerd --validate --config-file "$tmp"
+cp -a -- "$cfg" "$cfg.bak-$(date +%Y%m%d-%H%M%S)"
+chmod --reference="$cfg" "$tmp"
+chown --reference="$cfg" "$tmp"
+mv -T -- "$tmp" "$cfg"
+
+systemctl reset-failed docker.service
+systemctl start docker.service
+docker info --format 'Docker ready: {{.ServerVersion}} | Data root: {{.DockerRootDir}}'
+ip -br addr | grep -F '172.30.110.1/' || true
+DANA_DOCKER_FIX
+
+systemctl start dana-prod-trt.service
+curl --noproxy '*' -fsS --max-time 10 http://172.30.110.1:8010/v1/models
+bash &lt;&lt;'DANA_DOCKER_ROOT'
+set -euo pipefail
+
+root=/splunk-data/v1/docker-data
+cfg=/etc/docker/daemon.json
+
+findmnt -T "$root" -o TARGET,SOURCE,FSTYPE
+test "$(findmnt -n -T "$root" -o TARGET)" != /
+test -d "$root/containers"
+test -s "$root/volumes/dana-backend_pgdata/_data/PG_VERSION"
+
+running=$(docker ps -q)
+if [[ -n "$running" ]]; then
+  echo "Current Docker data root has running containers. Review before switching."
+  docker ps --format '{{.Names}} | {{.Image}}'
+  exit 1
+fi
+
+tmp=$(mktemp /etc/docker/.dana-data-root.XXXXXX)
+trap 'rm -f -- "$tmp"' EXIT
+python3 - "$cfg" "$tmp" "$root" &lt;&lt;'PY'
+import json
+import sys
+from pathlib import Path
+
+cfg, dst, root = sys.argv[1:]
+data = json.loads(Path(cfg).read_text())
+data["data-root"] = root
+Path(dst).write_text(json.dumps(data, indent=2) + "\n")
+PY
+
+dockerd --validate --config-file "$tmp"
+cp -a -- "$cfg" "$cfg.bak-before-data-root-$(date +%Y%m%d-%H%M%S)"
+chmod --reference="$cfg" "$tmp"
+chown --reference="$cfg" "$tmp"
+
+systemctl stop docker.socket docker.service
+mv -T -- "$tmp" "$cfg"
+systemctl start docker.service
+
+docker info --format 'Docker data root: {{.DockerRootDir}}'
+docker network inspect dana-prod_rag \
+  --format '{{range .IPAM.Config}}{{println .Subnet .Gateway}}{{end}}'
+ip -br addr | grep -F '172.30.110.1/' || true
+DANA_DOCKER_ROOT
+
+docker run -d --pull never --name dana-trt-network-anchor   --network dana-prod_rag --entrypoint sleep redis_dana:1.0.0_prod infinity &amp;&amp; ip -br addr | grep -F '172.30.110.1/' &amp;&amp; systemctl restart dana-prod-trt.service
+curl --noproxy '*' -fsS --max-time 10 http://172.30.110.1:8010/v1/models
+clear
+bash &lt;&lt;'DANA_WAIT_TRT'
+for attempt in $(seq 1 60); do
+  if curl --noproxy '*' -fsS --max-time 3 \
+      http://172.30.110.1:8010/v1/models 2&gt;/dev/null; then
+    printf '\nTRT ready\n'
+    exit 0
+  fi
+
+  if ! systemctl is-active --quiet dana-prod-trt.service; then
+    break
+  fi
+  sleep 10
+done
+
+systemctl status dana-prod-trt.service --no-pager -l
+journalctl -u dana-prod-trt.service -b -n 40 --no-pager
+exit 1
+DANA_WAIT_TRT
+
+cd /splunk-data/production/dana-cutover.FJClKV/dana_chatbot_ics24_devops_1.0.0_prod &amp;&amp; test -z "$(docker ps -q --filter label=com.docker.compose.project=dana-prod)" &amp;&amp; DANA_INFERENCE_HOST=172.30.110.1 DANA_INFERENCE_BASE_URL=http://172.30.110.1:8010/v1 DANA_KB_GPU_ID=1 bash dana-up.sh
+(   set -euo pipefail;   curl --noproxy '*' -fsS --max-time 180     -H 'Content-Type: application/json'     -d '{"model":"ics-helper-agent","messages":[{"role":"user","content":"مراحل دریافت گزارش اعتبارسنجی چیست؟"}],"stream":false}'     http://127.0.0.1:8100/v1/chat/completions |   python3 -c '
+import json, sys
+
+p = json.load(sys.stdin)
+choice = (p.get("choices") or [{}])[0]
+answer = (choice.get("message", {}).get("content") or "").strip()
+rag = p.get("rag") or {}
+citations = rag.get("citations") or p.get("citations") or []
+print("پاسخ:", answer)
+print("تعداد ارجاع KB:", len(citations))
+if not answer or not citations or rag.get("fallback_used") or choice.get("finish_reason") == "content_filter":
+    sys.exit("FAIL: بررسی پاسخ RAG لازم است")
+print("PASS: پاسخ همراه ارجاع KB")
+'; )
+clear
+bash &lt;&lt;'DANA_FINAL'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+release=dana_chatbot_ics24_devops_1.0.0_prod
+archive="$base/$release.zip"
+tested="$base/dana-cutover.FJClKV/$release"
+work=$(mktemp -d "$base/.dana-final.XXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+cd "$work"
+mkdir -p "$release/backend-deploy"
+
+install -m 600 "$tested/backend-deploy/compose.yaml" "$release/backend-deploy/compose.yaml"
+unzip -p "$archive" "$release/backend-deploy/.env.production" &gt; "$release/backend-deploy/.env.production"
+unzip -p "$archive" "$release/SHA256SUMS" &gt; old-sums
+
+python3 - "$release/backend-deploy" &lt;&lt;'PY'
+import json
+import re
+import sys
+from pathlib import Path
+
+deploy = Path(sys.argv[1])
+compose = json.loads((deploy / "compose.yaml").read_text())
+if "ipam" in compose["networks"]["rag"]:
+    sys.exit("Fixed subnet is still present in the tested Compose file")
+
+p = deploy / ".env.production"
+text = p.read_text()
+for key, value in {
+    "DANA_INFERENCE_HOST": "",
+    "DANA_INFERENCE_BASE_URL": "",
+    "DANA_KB_GPU_ID": "0",
+}.items():
+    text, count = re.subn(rf"(?m)^{key}=[^\n]*", f"{key}={value}", text)
+    if count != 1:
+        sys.exit(f"Expected exactly one setting for {key}")
+p.write_text(text)
+PY
+
+cat &gt; "$release/dana-smoke.sh" &lt;&lt;'SMOKE'
+#!/usr/bin/env bash
+set -euo pipefail
+
+url=${1:-http://127.0.0.1:8100/v1/chat/completions}
+headers=(-H 'Content-Type: application/json')
+if [[ -n "${DANA_API_TOKEN:-}" ]]; then
+  headers+=(-H "Authorization: Bearer $DANA_API_TOKEN")
+fi
+
+curl --noproxy '*' -fsS --max-time 180 "${headers[@]}" \
+  -d '{"model":"ics-helper-agent","messages":[{"role":"user","content":"مراحل دریافت گزارش اعتبارسنجی چیست؟"}],"stream":false}' \
+  "$url" |
+python3 -c '
+import json, sys
+
+data = json.load(sys.stdin)
+choice = (data.get("choices") or [{}])[0]
+answer = (choice.get("message", {}).get("content") or "").strip()
+rag = data.get("rag") or {}
+citations = rag.get("citations") or data.get("citations") or []
+print(answer)
+print("KB citations:", len(citations))
+if (not answer or not citations or rag.get("fallback_used")
+        or choice.get("finish_reason") == "content_filter"):
+    sys.exit("FAIL: review the chat response")
+print("PASS: chat response with KB citations")
+'
+SMOKE
+
+cat &gt; "$release/README.md" &lt;&lt;'README'
+# استقرار بک‌اند Dana 1.0.0_prod
+
+## پیش‌نیاز
+
+Docker Compose، Python 3، درایور NVIDIA و NVIDIA Container Toolkit باید روی مقصد آماده باشند. `nvidia-smi -L` باید GPU را نشان دهد. endpoint سازگار Gemma باید از داخل کانتینرها در دسترس باشد و درخواست چت واقعی را پاسخ دهد.
+
+ZIP را استخراج کنید و وارد ریشهٔ بسته شوید. برای بررسی فایل‌ها، پیش از ویرایش تنظیمات `sha256sum -c SHA256SUMS` را اجرا کنید. در `backend-deploy/.env.production` این مقادیر را تنظیم کنید.
+
+- `DANA_INFERENCE_HOST` نام یا IP میزبان inference
+- `DANA_INFERENCE_BASE_URL` آدرس کامل inference شامل `/v1`
+- `DANA_KB_GPU_ID` شناسهٔ GPU مقصد. پیش‌فرض `0` برای میزبانی است که تنها GPU آن با همین شناسه دیده می‌شود.
+
+بک‌آپ Gemma و TRT در `gemma/` و `trt-runtime/` است. اجرای مستقل TRT روی میزبان تازه و ظرفیت اجرای هم‌زمان TRT و KB روی یک GPU باید روی مقصد بررسی شوند.
+
+## استقرار و تست
+
+از ریشهٔ بسته، بار اول روی استقرار تازه اجرا کنید.
+
+    bash dana-up.sh --init
+    bash dana-smoke.sh
+
+فرمان اول imageها را از بسته بارگذاری می‌کند، مدل‌های KB را استخراج می‌کند، dump را روی دیتابیس خالی بازیابی می‌کند و شش سرویس را بالا می‌آورد. اگر دیتابیس از قبل جدول دارد، اسکریپت تعداد ردیف‌ها را بررسی می‌کند. تعداد مورد انتظار ۲۱ سند، ۱۳۱۹ chunk و ۸ فهرست موجودیت است.
+
+فرمان دوم از API روی پورت `8100` پاسخ می‌گیرد و وجود ارجاع KB را بررسی می‌کند. متن پاسخ هم باید واقعاً به سؤال جواب بدهد. در صورت فعال بودن احراز هویت API، مقدار `DANA_API_TOKEN` را در محیط اجرا تنظیم کنید.
+
+برای شروع مجدد با volumeهای موجود اجرا کنید.
+
+    bash dana-up.sh
+
+مرجع imageها در `IMAGES.md` آمده است. بازیابی دیتابیس و پاسخ چت با ۵ ارجاع روی `ai-gpu1` پس از اصلاح subnet تأیید شدند. پذیرش روی میزبان مقصد با همین تست انجام می‌شود.
+README
+
+bash -n "$release/dana-smoke.sh"
+
+DANA_INFERENCE_HOST=192.0.2.1 \
+DANA_INFERENCE_BASE_URL=http://192.0.2.1:8010/v1 \
+docker compose -p dana-backend \
+  --env-file "$release/backend-deploy/.env.production" \
+  -f "$release/backend-deploy/compose.yaml" config -q
+echo "Compose validated with target settings"
+
+files=(README.md dana-smoke.sh backend-deploy/compose.yaml backend-deploy/.env.production)
+(
+  cd "$release"
+  awk '$2 !~ /^(\.\/)?(README\.md|dana-smoke\.sh|backend-deploy\/compose\.yaml|backend-deploy\/\.env\.production)$/' \
+    ../old-sums &gt; SHA256SUMS
+  for file in "${files[@]}"; do
+    sha256sum "./$file" &gt;&gt; SHA256SUMS
+  done
+)
+
+cp --reflink=auto -- "$archive" "$release.zip"
+zip_paths=()
+for file in "${files[@]}" SHA256SUMS; do
+  zip_paths+=("$release/$file")
+done
+zip -0 "$release.zip" "${zip_paths[@]}"
+unzip -tq "$release.zip"
+
+for file in "${zip_paths[@]}"; do
+  unzip -p "$release.zip" "$file" | cmp - "$file"
+done
+
+bash "$release/dana-smoke.sh"
+mv -T -- "$release.zip" "$archive"
+printf 'Final DevOps ZIP: %s\n' "$archive"
+DANA_FINAL
+
+CLEAR
+clear
+grep -nEi 'source |^[[:space:]]*\. |CUDA_VISIBLE_DEVICES|MODEL|VENV|HOST|PORT|BIND|trtllm-serve|extra_llm_api_options'   /splunk-data/v1/Work_RAG-Server-Setup/scripts/serve_trtllm.sh
+clear
+bash &lt;&lt;'DANA_FINAL_OFFLINE'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+release=dana_chatbot_ics24_devops_1.0.0_prod
+archive="$base/$release.zip"
+tested="$base/dana-cutover.FJClKV/$release"
+launcher=/splunk-data/v1/Work_RAG-Server-Setup/scripts/serve_trtllm.sh
+
+work=$(mktemp -d "$base/.dana-final.XXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+cd "$work"
+mkdir -p "$release/backend-deploy" "$release/trt-runtime"
+
+install -m 600 "$tested/backend-deploy/compose.yaml" \
+  "$release/backend-deploy/compose.yaml"
+unzip -p "$archive" "$release/backend-deploy/.env.production" \
+  &gt; "$release/backend-deploy/.env.production"
+
+python3 - "$release" "$launcher" &lt;&lt;'PY'
+import json
+import re
+import sys
+from pathlib import Path
+
+root, launcher = map(Path, sys.argv[1:])
+deploy = root / "backend-deploy"
+compose = json.loads((deploy / "compose.yaml").read_text())
+if "ipam" in compose["networks"]["rag"]:
+    sys.exit("Fixed subnet is still present in the tested Compose file")
+
+p = deploy / ".env.production"
+text = p.read_text()
+for key, value in {
+    "DANA_INFERENCE_HOST": "",
+    "DANA_INFERENCE_BASE_URL": "",
+    "DANA_KB_GPU_ID": "0",
+}.items():
+    text, count = re.subn(rf"(?m)^{key}=[^\n]*", f"{key}={value}", text)
+    if count != 1:
+        sys.exit(f"Expected exactly one setting for {key}")
+p.write_text(text)
+
+match = re.search(
+    r'(?m)^[ \t]*GPU=["\']?\$\{([A-Za-z_][A-Za-z0-9_]*):-',
+    launcher.read_text(),
+)
+if not match:
+    sys.exit("GPU setting could not be identified. Inspect the GPU= line in serve_trtllm.sh.")
+(root / "trt-runtime/gpu-environment-key.txt").write_text(match[1] + "\n")
+print("Confirmed TRT GPU setting:", match[1])
+PY
+
+cat &gt; "$release/dana-gemma.sh" &lt;&lt;'GEMMA'
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")"
+bundle=$PWD
+host=${1:?Usage: sudo bash dana-gemma.sh PRIVATE_BIND_IP [GPU_ID]}
+gpu=${2:-0}
+[[ "$gpu" =~ ^[0-9]+$ ]]
+[[ "$host" != 0.0.0.0 &amp;&amp; "$host" != 127.* &amp;&amp; "$host" != localhost ]]
+ip -o addr show | awk -v host="$host" '
+  { split($4, address, "/"); if (address[1] == host) found=1 }
+  END { exit !found }
+'
+
+prefix=$(cat trt-runtime/metadata/original-install-prefix.txt)
+model_name=$(cat gemma/model-directory.txt)
+gpu_key=$(cat trt-runtime/gpu-environment-key.txt)
+venv="$prefix/offline-prep/venv-trtllm"
+models="$prefix/offline-prep/models/huggingface"
+model="$models/$model_name"
+launcher="$prefix/scripts/serve_trtllm.sh"
+
+test -x /usr/bin/python3.12
+command -v mpirun &gt;/dev/null
+nvidia-smi -i "$gpu" -L
+
+if [[ ! -x "$venv/bin/trtllm-serve" || ! -f "$launcher" ]]; then
+  if [[ -e "$venv" || -e "$launcher" ]]; then
+    echo "Partial TRT installation exists under $prefix. Review it before retrying." &gt;&amp;2
+    exit 1
+  fi
+  mkdir -p "$prefix"
+  tar -xzf "$bundle/trt-runtime/dana_trt_runtime_1.0.0_prod.tar.gz" -C "$prefix"
+fi
+
+if [[ ! -s "$model/config.json" ]]; then
+  if [[ -e "$model" ]]; then
+    echo "Partial Gemma model exists at $model. Review it before retrying." &gt;&amp;2
+    exit 1
+  fi
+  mkdir -p "$models"
+  tar -xf "$bundle/gemma/dana_gemma_1.0.0_prod.tar" -C "$models"
+fi
+
+test -x "$venv/bin/trtllm-serve"
+test -s "$model/config.json"
+test -s "$prefix/scripts/trtllm_extra_options.yaml"
+exec env "$gpu_key=$gpu" \
+  TRTLLM_VENV="$venv" TRTLLM_MODEL="$model" \
+  TRTLLM_HOST="$host" TRTLLM_PORT=8010 \
+  HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  bash "$launcher"
+GEMMA
+
+cat &gt; "$release/dana-smoke.sh" &lt;&lt;'SMOKE'
+#!/usr/bin/env bash
+set -euo pipefail
+
+upstream=${1:?Usage: bash dana-smoke.sh INFERENCE_BASE_URL}
+upstream=${upstream%/}
+probe=(curl --noproxy '*' -fsS --max-time 180)
+chat_headers=(-H 'Content-Type: application/json')
+llm_headers=()
+if [[ -n "${DANA_API_TOKEN:-}" ]]; then
+  chat_headers+=(-H "Authorization: Bearer $DANA_API_TOKEN")
+fi
+if [[ -n "${DANA_INFERENCE_TOKEN:-}" ]]; then
+  llm_headers+=(-H "Authorization: Bearer $DANA_INFERENCE_TOKEN")
+fi
+
+"\${probe[@]}" "\${llm_headers[@]}" "$upstream/models" |
+python3 -c 'import json,sys; p=json.load(sys.stdin); assert p.get("data"), p; print("OK inference models")'
+
+"\${probe[@]}" -H 'Content-Type: application/json' \
+  -d '{"query":"مراحل دریافت گزارش اعتبارسنجی چیست؟"}' \
+  http://127.0.0.1:8000/search/api |
+python3 -c 'import json,sys; p=json.load(sys.stdin); rows=p.get("final_results") or []; assert rows, "KB returned no results"; print("OK KB search:", len(rows))'
+
+"\${probe[@]}" "\${chat_headers[@]}" \
+  -d '{"model":"ics-helper-agent","messages":[{"role":"user","content":"مراحل دریافت گزارش اعتبارسنجی چیست؟"}],"stream":false}' \
+  http://127.0.0.1:8100/v1/chat/completions |
+python3 -c '
+import json, sys
+data = json.load(sys.stdin)
+choice = (data.get("choices") or [{}])[0]
+answer = (choice.get("message", {}).get("content") or "").strip()
+rag = data.get("rag") or {}
+citations = rag.get("citations") or data.get("citations") or []
+print(answer)
+print("KB citations:", len(citations))
+if not answer or not citations or rag.get("fallback_used") or choice.get("finish_reason") == "content_filter":
+    sys.exit("FAIL: review the chat response")
+print("PASS: chat response with KB citations")
+'
+SMOKE
+
+cat &gt; "$release/README.md" &lt;&lt;'README'
+# استقرار بک‌اند Dana 1.0.0_prod
+
+## آماده‌سازی
+
+Docker Compose، Python 3، درایور NVIDIA و NVIDIA Container Toolkit را روی مقصد آماده کنید. با `nvidia-smi -L` شناسهٔ GPU را بررسی کنید. ZIP را استخراج کنید و دستورها را از ریشهٔ پوشهٔ استخراج‌شده اجرا کنید.
+
+## Gemma و TensorRT-LLM
+
+اگر endpoint سازگار دارید، از همان آدرس استفاده کنید. برای اجرای Gemma روی همین میزبان، Python 3.12 در `/usr/bin/python3.12`، OpenMPI و وابستگی‌های میزبان ثبت‌شده در `trt-runtime/metadata/` لازم‌اند. runtime پشتیبان برای میزبان سازگار با مبدأ بسته‌بندی شده است. مقصد به فضای کافی برای استخراج وزن‌ها و runtime نیاز دارد.
+
+در ترمینال اول، `PRIVATE_IP` را با IP خصوصی متصل به میزبان که از شبکهٔ Docker قابل دسترسی است و `0` را با شناسهٔ GPU مقصد جایگزین کنید.
+
+    sudo bash dana-gemma.sh PRIVATE_IP 0
+
+این دستور runtime و وزن‌ها را زیر پیشوند اصلی ثبت‌شده بازیابی می‌کند و TRT را در همان ترمینال اجرا می‌کند. بعد از warmup، از ترمینال دوم آماده‌بودن مدل را بررسی کنید.
+
+    curl --noproxy '*' -fsS http://PRIVATE_IP:8010/v1/models
+
+## KB و بک‌اند
+
+در `backend-deploy/.env.production`، مقادیر `DANA_INFERENCE_HOST` و `DANA_INFERENCE_BASE_URL` را با میزبان و آدرس کامل inference شامل `/v1` تنظیم کنید. `DANA_KB_GPU_ID` روی میزبان تک‌GPU معمولاً `0` است. اگر TRT و KB از یک کارت استفاده می‌کنند، نتیجهٔ تست با هر دو سرویس فعال معیار ظرفیت کارت است.
+
+    bash dana-up.sh --init
+
+بار اول، اسکریپت imageها را از `images/` بارگذاری می‌کند، embedding و reranker را از `kb-models/` استخراج می‌کند، dump را روی PostgreSQL خالی بازیابی می‌کند و شش سرویس را راه می‌اندازد. تعداد مورد انتظار ۲۱ سند، ۱۳۱۹ chunk و ۸ فهرست موجودیت است. برای اجرای مجدد با volumeهای موجود از `bash dana-up.sh` استفاده کنید.
+
+## تست پذیرش
+
+    bash dana-smoke.sh http://PRIVATE_IP:8010/v1
+
+اسکریپت فهرست مدل، جست‌وجوی KB روی پورت `8000` و پاسخ چت روی پورت `8100` را بررسی می‌کند. در صورت نیاز، `DANA_INFERENCE_TOKEN` یا `DANA_API_TOKEN` را در محیط اجرا تنظیم کنید. متن پاسخ باید مرتبط باشد و ارجاع KB داشته باشد. مرجع imageها در `IMAGES.md` است.
+
+بازیابی دیتابیس و پاسخ چت با ۵ ارجاع روی ai-gpu1 تأیید شده‌اند. بازیابی TRT روی میزبان تازه و اجرای هم‌زمان TRT و KB روی یک کارت باید روی مقصد تست شوند.
+README
+
+bash -n "$release/dana-gemma.sh"
+bash -n "$release/dana-smoke.sh"
+
+DANA_INFERENCE_HOST=192.0.2.1 \
+DANA_INFERENCE_BASE_URL=http://192.0.2.1:8010/v1 \
+docker compose -p dana-backend \
+  --env-file "$release/backend-deploy/.env.production" \
+  -f "$release/backend-deploy/compose.yaml" config -q
+
+cp --reflink=auto -- "$archive" "$release.zip"
+if unzip -Z1 "$release.zip" | grep -Fx "$release/SHA256SUMS" &gt;/dev/null; then
+  zip -d "$release.zip" "$release/SHA256SUMS"
+fi
+
+zip -0 "$release.zip" \
+  "$release/README.md" \
+  "$release/dana-gemma.sh" \
+  "$release/dana-smoke.sh" \
+  "$release/backend-deploy/compose.yaml" \
+  "$release/backend-deploy/.env.production" \
+  "$release/trt-runtime/gpu-environment-key.txt"
+
+unzip -tq "$release.zip"
+bash "$release/dana-smoke.sh" http://172.30.110.1:8010/v1
+mv -T -- "$release.zip" "$archive"
+printf 'Final DevOps ZIP: %s\n' "$archive"
+DANA_FINAL_OFFLINE
+
+i-gpu1:/splunk-data/production/dana-cutover.FJClKV/dana_chatbot_ics24_devops_1.0.0_prod#
+bash &lt;&lt;'DANA_FINAL_OFFLINE'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+release=dana_chatbot_ics24_devops_1.0.0_prod
+archive="$base/$release.zip"
+tested="$base/dana-cutover.FJClKV/$release"
+launcher=/splunk-data/v1/Work_RAG-Server-Setup/scripts/serve_trtllm.sh
+
+work=$(mktemp -d "$base/.dana-final.XXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+cd "$work"
+mkdir -p "$release/backend-deploy" "$release/trt-runtime"
+
+install -m 600 "$tested/backend-deploy/compose.yaml" \
+  "$release/backend-deploy/compose.yaml"
+unzip -p "$archive" "$release/backend-deploy/.env.production" \
+  &gt; "$release/backend-deploy/.env.production"
+
+python3 - "$release" "$launcher" &lt;&lt;'PY'
+import json
+import re
+import sys
+from pathlib import Path
+
+root, launcher = map(Path, sys.argv[1:])
+deploy = root / "backend-deploy"
+compose = json.loads((deploy / "compose.yaml").read_text())
+if "ipam" in compose["networks"]["rag"]:
+    sys.exit("Fixed subnet is still present in the tested Compose file")
+
+p = deploy / ".env.production"
+text = p.read_text()
+for key, value in {
+    "DANA_INFERENCE_HOST": "",
+    "DANA_INFERENCE_BASE_URL": "",
+    "DANA_KB_GPU_ID": "0",
+}.items():
+    text, count = re.subn(rf"(?m)^{key}=[^\n]*", f"{key}={value}", text)
+    if count != 1:
+        sys.exit(f"Expected exactly one setting for {key}")
+p.write_text(text)
+
+match = re.search(
+    r'(?m)^[ \t]*GPU=["\']?\$\{([A-Za-z_][A-Za-z0-9_]*):-',
+    launcher.read_text(),
+)
+if not match:
+    sys.exit("GPU setting could not be identified. Inspect the GPU= line in serve_trtllm.sh.")
+(root / "trt-runtime/gpu-environment-key.txt").write_text(match[1] + "\n")
+print("Confirmed TRT GPU setting:", match[1])
+PY
+
+cat &gt; "$release/dana-gemma.sh" &lt;&lt;'GEMMA'
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")"
+bundle=$PWD
+host=${1:?Usage: sudo bash dana-gemma.sh PRIVATE_BIND_IP [GPU_ID]}
+gpu=${2:-0}
+[[ "$gpu" =~ ^[0-9]+$ ]]
+[[ "$host" != 0.0.0.0 &amp;&amp; "$host" != 127.* &amp;&amp; "$host" != localhost ]]
+ip -o addr show | awk -v host="$host" '
+  { split($4, address, "/"); if (address[1] == host) found=1 }
+  END { exit !found }
+'
+
+prefix=$(cat trt-runtime/metadata/original-install-prefix.txt)
+model_name=$(cat gemma/model-directory.txt)
+gpu_key=$(cat trt-runtime/gpu-environment-key.txt)
+venv="$prefix/offline-prep/venv-trtllm"
+models="$prefix/offline-prep/models/huggingface"
+model="$models/$model_name"
+launcher="$prefix/scripts/serve_trtllm.sh"
+
+test -x /usr/bin/python3.12
+command -v mpirun &gt;/dev/null
+nvidia-smi -i "$gpu" -L
+
+if [[ ! -x "$venv/bin/trtllm-serve" || ! -f "$launcher" ]]; then
+  if [[ -e "$venv" || -e "$launcher" ]]; then
+    echo "Partial TRT installation exists under $prefix. Review it before retrying." &gt;&amp;2
+    exit 1
+  fi
+  mkdir -p "$prefix"
+  tar -xzf "$bundle/trt-runtime/dana_trt_runtime_1.0.0_prod.tar.gz" -C "$prefix"
+fi
+
+if [[ ! -s "$model/config.json" ]]; then
+  if [[ -e "$model" ]]; then
+    echo "Partial Gemma model exists at $model. Review it before retrying." &gt;&amp;2
+    exit 1
+  fi
+  mkdir -p "$models"
+  tar -xf "$bundle/gemma/dana_gemma_1.0.0_prod.tar" -C "$models"
+fi
+
+test -x "$venv/bin/trtllm-serve"
+test -s "$model/config.json"
+test -s "$prefix/scripts/trtllm_extra_options.yaml"
+exec env "$gpu_key=$gpu" \
+  TRTLLM_VENV="$venv" TRTLLM_MODEL="$model" \
+  TRTLLM_HOST="$host" TRTLLM_PORT=8010 \
+  HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  bash "$launcher"
+GEMMA
+
+cat &gt; "$release/dana-smoke.sh" &lt;&lt;'SMOKE'
+#!/usr/bin/env bash
+set -euo pipefail
+
+upstream=${1:?Usage: bash dana-smoke.sh INFERENCE_BASE_URL}
+upstream=${upstream%/}
+probe=(curl --noproxy '*' -fsS --max-time 180)
+chat_headers=(-H 'Content-Type: application/json')
+llm_headers=()
+if [[ -n "${DANA_API_TOKEN:-}" ]]; then
+  chat_headers+=(-H "Authorization: Bearer $DANA_API_TOKEN")
+fi
+if [[ -n "${DANA_INFERENCE_TOKEN:-}" ]]; then
+  llm_headers+=(-H "Authorization: Bearer $DANA_INFERENCE_TOKEN")
+fi
+
+"\${probe[@]}" "\${llm_headers[@]}" "$upstream/models" |
+python3 -c 'import json,sys; p=json.load(sys.stdin); assert p.get("data"), p; print("OK inference models")'
+
+"\${probe[@]}" -H 'Content-Type: application/json' \
+  -d '{"query":"مراحل دریافت گزارش اعتبارسنجی چیست؟"}' \
+  http://127.0.0.1:8000/search/api |
+python3 -c 'import json,sys; p=json.load(sys.stdin); rows=p.get("final_results") or []; assert rows, "KB returned no results"; print("OK KB search:", len(rows))'
+
+"\${probe[@]}" "\${chat_headers[@]}" \
+  -d '{"model":"ics-helper-agent","messages":[{"role":"user","content":"مراحل دریافت گزارش اعتبارسنجی چیست؟"}],"stream":false}' \
+  http://127.0.0.1:8100/v1/chat/completions |
+python3 -c '
+import json, sys
+data = json.load(sys.stdin)
+choice = (data.get("choices") or [{}])[0]
+answer = (choice.get("message", {}).get("content") or "").strip()
+rag = data.get("rag") or {}
+citations = rag.get("citations") or data.get("citations") or []
+print(answer)
+print("KB citations:", len(citations))
+if not answer or not citations or rag.get("fallback_used") or choice.get("finish_reason") == "content_filter":
+    sys.exit("FAIL: review the chat response")
+print("PASS: chat response with KB citations")
+'
+SMOKE
+
+cat &gt; "$release/README.md" &lt;&lt;'README'
+# استقرار بک‌اند Dana 1.0.0_prod
+
+## آماده‌سازی
+
+Docker Compose، Python 3، درایور NVIDIA و NVIDIA Container Toolkit را روی مقصد آماده کنید. با `nvidia-smi -L` شناسهٔ GPU را بررسی کنید. ZIP را استخراج کنید و دستورها را از ریشهٔ پوشهٔ استخراج‌شده اجرا کنید.
+
+## Gemma و TensorRT-LLM
+
+اگر endpoint سازگار دارید، از همان آدرس استفاده کنید. برای اجرای Gemma روی همین میزبان، Python 3.12 در `/usr/bin/python3.12`، OpenMPI و وابستگی‌های میزبان ثبت‌شده در `trt-runtime/metadata/` لازم‌اند. runtime پشتیبان برای میزبان سازگار با مبدأ بسته‌بندی شده است. مقصد به فضای کافی برای استخراج وزن‌ها و runtime نیاز دارد.
+
+در ترمینال اول، `PRIVATE_IP` را با IP خصوصی متصل به میزبان که از شبکهٔ Docker قابل دسترسی است و `0` را با شناسهٔ GPU مقصد جایگزین کنید.
+
+    sudo bash dana-gemma.sh PRIVATE_IP 0
+
+این دستور runtime و وزن‌ها را زیر پیشوند اصلی ثبت‌شده بازیابی می‌کند و TRT را در همان ترمینال اجرا می‌کند. بعد از warmup، از ترمینال دوم آماده‌بودن مدل را بررسی کنید.
+
+    curl --noproxy '*' -fsS http://PRIVATE_IP:8010/v1/models
+
+## KB و بک‌اند
+
+در `backend-deploy/.env.production`، مقادیر `DANA_INFERENCE_HOST` و `DANA_INFERENCE_BASE_URL` را با میزبان و آدرس کامل inference شامل `/v1` تنظیم کنید. `DANA_KB_GPU_ID` روی میزبان تک‌GPU معمولاً `0` است. اگر TRT و KB از یک کارت استفاده می‌کنند، نتیجهٔ تست با هر دو سرویس فعال معیار ظرفیت کارت است.
+
+    bash dana-up.sh --init
+
+بار اول، اسکریپت imageها را از `images/` بارگذاری می‌کند، embedding و reranker را از `kb-models/` استخراج می‌کند، dump را روی PostgreSQL خالی بازیابی می‌کند و شش سرویس را راه می‌اندازد. تعداد مورد انتظار ۲۱ سند، ۱۳۱۹ chunk و ۸ فهرست موجودیت است. برای اجرای مجدد با volumeهای موجود از `bash dana-up.sh` استفاده کنید.
+
+## تست پذیرش
+
+    bash dana-smoke.sh http://PRIVATE_IP:8010/v1
+
+اسکریپت فهرست مدل، جست‌وجوی KB روی پورت `8000` و پاسخ چت روی پورت `8100` را بررسی می‌کند. در صورت نیاز، `DANA_INFERENCE_TOKEN` یا `DANA_API_TOKEN` را در محیط اجرا تنظیم کنید. متن پاسخ باید مرتبط باشد و ارجاع KB داشته باشد. مرجع imageها در `IMAGES.md` است.
+
+بازیابی دیتابیس و پاسخ چت با ۵ ارجاع روی ai-gpu1 تأیید شده‌اند. بازیابی TRT روی میزبان تازه و اجرای هم‌زمان TRT و KB روی یک کارت باید روی مقصد تست شوند.
+README
+
+bash -n "$release/dana-gemma.sh"
+bash -n "$release/dana-smoke.sh"
+
+DANA_INFERENCE_HOST=192.0.2.1 \
+DANA_INFERENCE_BASE_URL=http://192.0.2.1:8010/v1 \
+docker compose -p dana-backend \
+  --env-file "$release/backend-deploy/.env.production" \
+  -f "$release/backend-deploy/compose.yaml" config -q
+
+cp --reflink=auto -- "$archive" "$release.zip"
+if unzip -Z1 "$release.zip" | grep -Fx "$release/SHA256SUMS" &gt;/dev/null; then
+  zip -d "$release.zip" "$release/SHA256SUMS"
+fi
+
+zip -0 "$release.zip" \
+  "$release/README.md" \
+  "$release/dana-gemma.sh" \
+  "$release/dana-smoke.sh" \
+  "$release/backend-deploy/compose.yaml" \
+  "$release/backend-deploy/.env.production" \
+  "$release/trt-runtime/gpu-environment-key.txt"
+
+unzip -tq "$release.zip"
+bash "$release/dana-smoke.sh" http://172.30.110.1:8010/v1
+mv -T -- "$release.zip" "$archive"
+printf 'Final DevOps ZIP: %s\n' "$archive"
+DANA_FINAL_OFFLINE
+
+clear
+nl -ba /splunk-data/v1/Work_RAG-Server-Setup/scripts/serve_trtllm.sh |   sed -n '18,33p;52,77p'
+# از کپی launcher استفاده می‌کنیم تا نسخهٔ نصب‌شده برای TRT دست‌نخورده بماند.
+# کپی کنار فایل اصلی است تا مسیرهای نسبی launcher همچنان معتبر باشند.
+patched=$(mktemp "$prefix/scripts/.dana-gemma.XXXXXX")
+trap 'rm -f -- "$patched"' EXIT
+python3 - "$launcher" "$patched" &lt;&lt;'PY'
+import re
+import sys
+from pathlib import Path
+
+source, target = map(Path, sys.argv[1:])
+script, count = re.subn(
+    r'(?m)^([ \t]*)export CUDA_VISIBLE_DEVICES="\$GPU"[ \t]*$',
+    lambda m: m[1] + 'export CUDA_VISIBLE_DEVICES="${DANA_TRT_GPU_ID:?Set TRT GPU ID}"',
+    source.read_text(),
+)
+if count != 1:
+    sys.exit("Expected exactly one CUDA_VISIBLE_DEVICES assignment in the TRT launcher.")
+target.write_text(script)
+PY
+
+bash -n "$patched"
+DANA_TRT_GPU_ID="$gpu" TRTLLM_VENV="$venv" TRTLLM_MODEL="$model" TRTLLM_HOST="$host" TRTLLM_PORT=8010 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 bash "$patched"
+patched=$(mktemp "$prefix/scripts/.dana-gemma.XXXXXX")
+trap 'rm -f -- "$patched"' EXIT
+python3 - "$launcher" "$patched" &lt;&lt;'PY'
+import re
+import sys
+from pathlib import Path
+
+source, target = map(Path, sys.argv[1:])
+script, count = re.subn(
+    r'(?m)^([ \t]*)export CUDA_VISIBLE_DEVICES="\$GPU"[ \t]*$',
+    lambda m: m[1] + 'export CUDA_VISIBLE_DEVICES="${DANA_TRT_GPU_ID:?Set TRT GPU ID}"',
+    source.read_text(),
+)
+if count != 1:
+    sys.exit("Expected exactly one CUDA_VISIBLE_DEVICES assignment in the TRT launcher.")
+target.write_text(script)
+PY
+
+bash -n "$patched"
+DANA_TRT_GPU_ID="$gpu" TRTLLM_VENV="$venv" TRTLLM_MODEL="$model" TRTLLM_HOST="$host" TRTLLM_PORT=8010 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 bash "$patched"
+bash &lt;&lt;'DANA_FINAL_OFFLINE'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+release=dana_chatbot_ics24_devops_1.0.0_prod
+archive="$base/$release.zip"
+tested="$base/dana-cutover.FJClKV/$release"
+launcher=/splunk-data/v1/Work_RAG-Server-Setup/scripts/serve_trtllm.sh
+
+test -s "$archive"
+test -s "$tested/backend-deploy/compose.yaml"
+test -s "$launcher"
+
+work=$(mktemp -d "$base/.dana-final.XXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+cd "$work"
+mkdir -p "$release/backend-deploy"
+
+install -m 600 "$tested/backend-deploy/compose.yaml" \
+  "$release/backend-deploy/compose.yaml"
+unzip -p "$archive" "$release/backend-deploy/.env.production" \
+  &gt; "$release/backend-deploy/.env.production"
+
+python3 - "$release/backend-deploy" "$launcher" &lt;&lt;'PY'
+import json
+import re
+import sys
+from pathlib import Path
+
+deploy, launcher = map(Path, sys.argv[1:])
+config = json.loads((deploy / "compose.yaml").read_text())
+if "ipam" in config["networks"]["rag"]:
+    sys.exit("Fixed subnet is still present in the tested Compose file")
+
+gpu_line = r'(?m)^[ \t]*export CUDA_VISIBLE_DEVICES="\$GPU"[ \t]*$'
+if len(re.findall(gpu_line, launcher.read_text())) != 1:
+    sys.exit("Expected exactly one CUDA_VISIBLE_DEVICES assignment in the source launcher")
+
+path = deploy / ".env.production"
+env = path.read_text()
+for key, value in {
+    "DANA_INFERENCE_HOST": "",
+    "DANA_INFERENCE_BASE_URL": "",
+    "DANA_KB_GPU_ID": "0",
+}.items():
+    env, count = re.subn(rf"(?m)^{key}=[^\n]*", f"{key}={value}", env)
+    if count != 1:
+        sys.exit(f"Expected exactly one setting for {key}")
+path.write_text(env)
+PY
+
+cat &gt; "$release/dana-gemma.sh" &lt;&lt;'GEMMA'
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")"
+host=${1:?Usage: sudo bash dana-gemma.sh PRIVATE_BIND_IP [GPU_ID]}
+gpu=${2:-0}
+[[ "$gpu" =~ ^[0-9]+$ ]]
+[[ "$host" != 0.0.0.0 &amp;&amp; "$host" != 127.* &amp;&amp; "$host" != localhost ]]
+ip -o addr show | awk -v host="$host" '
+  { split($4, addr, "/"); if (addr[1] == host) found=1 }
+  END { if (!found) { print "Bind IP is not assigned to this host" &gt; "/dev/stderr"; exit 1 } }
+'
+
+prefix=$(cat trt-runtime/metadata/original-install-prefix.txt)
+model_name=$(cat gemma/model-directory.txt)
+venv="$prefix/offline-prep/venv-trtllm"
+models="$prefix/offline-prep/models/huggingface"
+model="$models/$model_name"
+launcher="$prefix/scripts/serve_trtllm.sh"
+options="$prefix/scripts/trtllm_extra_options.yaml"
+
+test -x /usr/bin/python3.12
+command -v mpirun &gt;/dev/null
+nvidia-smi -i "$gpu" -L
+
+if [[ ! -x "$venv/bin/trtllm-serve" || ! -s "$launcher" || ! -s "$options" ]]; then
+  if [[ -e "$venv" || -e "$launcher" || -e "$options" ]]; then
+    echo "Partial TRT installation exists under $prefix. Review it before retrying." &gt;&amp;2
+    exit 1
+  fi
+  mkdir -p "$prefix"
+  tar -xzf trt-runtime/dana_trt_runtime_1.0.0_prod.tar.gz -C "$prefix"
+fi
+
+if [[ ! -s "$model/config.json" ]]; then
+  if [[ -e "$model" ]]; then
+    echo "Partial Gemma model exists at $model. Review it before retrying." &gt;&amp;2
+    exit 1
+  fi
+  mkdir -p "$models"
+  tar -xf gemma/dana_gemma_1.0.0_prod.tar -C "$models"
+fi
+
+test -x "$venv/bin/trtllm-serve"
+test -s "$options"
+test -s "$model/config.json"
+
+patched=$(mktemp "$prefix/scripts/.dana-gemma.XXXXXX")
+trap 'rm -f -- "$patched"' EXIT
+
+python3 - "$launcher" "$patched" &lt;&lt;'PY'
+import re
+import sys
+from pathlib import Path
+
+source, target = map(Path, sys.argv[1:])
+body, count = re.subn(
+    r'(?m)^([ \t]*)export CUDA_VISIBLE_DEVICES="\$GPU"[ \t]*$',
+    lambda m: m[1] + 'export CUDA_VISIBLE_DEVICES="${DANA_TRT_GPU_ID:?Set TRT GPU ID}"',
+    source.read_text(),
+)
+if count != 1:
+    sys.exit("Expected exactly one CUDA_VISIBLE_DEVICES assignment in the TRT launcher")
+target.write_text(body)
+PY
+
+bash -n "$patched"
+DANA_TRT_GPU_ID="$gpu" \
+TRTLLM_VENV="$venv" TRTLLM_MODEL="$model" \
+TRTLLM_HOST="$host" TRTLLM_PORT=8010 \
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+bash "$patched"
+GEMMA
+
+cat &gt; "$release/dana-smoke.sh" &lt;&lt;'SMOKE'
+#!/usr/bin/env bash
+set -euo pipefail
+
+upstream=${1:?Usage: bash dana-smoke.sh INFERENCE_BASE_URL}
+upstream=${upstream%/}
+probe=(curl --noproxy '*' -fsS --max-time 180)
+llm_headers=()
+chat_headers=(-H 'Content-Type: application/json')
+
+if [[ -n "${DANA_INFERENCE_TOKEN:-}" ]]; then
+  llm_headers+=(-H "Authorization: Bearer $DANA_INFERENCE_TOKEN")
+fi
+if [[ -n "${DANA_API_TOKEN:-}" ]]; then
+  chat_headers+=(-H "Authorization: Bearer $DANA_API_TOKEN")
+fi
+
+"${probe[@]}" "${llm_headers[@]}" "$upstream/models" |
+python3 -c '
+import json, sys
+if not json.load(sys.stdin).get("data"):
+    sys.exit("FAIL: inference returned no models")
+print("OK inference models")
+'
+
+"${probe[@]}" -H 'Content-Type: application/json' \
+  -d '{"query":"مراحل دریافت گزارش اعتبارسنجی چیست؟"}' \
+  http://127.0.0.1:8000/search/api |
+python3 -c '
+import json, sys
+rows = json.load(sys.stdin).get("final_results") or []
+if not rows:
+    sys.exit("FAIL: KB returned no results")
+print("OK KB search:", len(rows))
+'
+
+"${probe[@]}" "${chat_headers[@]}" \
+  -d '{"model":"ics-helper-agent","messages":[{"role":"user","content":"مراحل دریافت گزارش اعتبارسنجی چیست؟"}],"stream":false}' \
+  http://127.0.0.1:8100/v1/chat/completions |
+python3 -c '
+import json, sys
+p = json.load(sys.stdin)
+choice = (p.get("choices") or [{}])[0]
+answer = (choice.get("message", {}).get("content") or "").strip()
+rag = p.get("rag") or {}
+citations = rag.get("citations") or p.get("citations") or []
+print(answer)
+print("KB citations:", len(citations))
+if not answer or not citations or rag.get("fallback_used") or choice.get("finish_reason") == "content_filter":
+    sys.exit("FAIL: review the chat response")
+print("PASS: chat response with KB citations")
+'
+SMOKE
+
+cat &gt; "$release/README.md" &lt;&lt;'README'
+# استقرار بک‌اند Dana 1.0.0_prod
+
+## پیش‌نیاز
+
+Docker Compose، Python 3، درایور NVIDIA و NVIDIA Container Toolkit را روی مقصد آماده کنید. با `nvidia-smi -L` شناسهٔ GPU را بررسی کنید. ZIP را استخراج کنید و دستورها را از ریشهٔ پوشهٔ استخراج‌شده اجرا کنید.
+
+## ۱. Gemma و TensorRT-LLM
+
+اگر endpoint سازگار Gemma آماده دارید، به مرحلهٔ ۲ بروید. اجرای Gemma از بک‌آپ روی همین سرور به `/usr/bin/python3.12`، OpenMPI و وابستگی‌های میزبان ثبت‌شده در `trt-runtime/metadata/` نیاز دارد. فضای استخراج وزن‌ها و runtime را در مسیر ثبت‌شده در `original-install-prefix.txt` بررسی کنید.
+
+در ترمینال اول، `PRIVATE_IP` را با IP خصوصی متصل به میزبان که از شبکهٔ Docker قابل دسترسی است و `0` را با شناسهٔ GPU جایگزین کنید. این فرمان runtime و وزن‌ها را بازیابی می‌کند و TRT را در همان ترمینال اجرا می‌کند.
+
+    sudo bash dana-gemma.sh PRIVATE_IP 0
+
+در ترمینال دوم، بعد از warmup فهرست مدل‌ها را بررسی کنید.
+
+    curl --noproxy '*' -fsS http://PRIVATE_IP:8010/v1/models
+
+## ۲. KB و بک‌اند
+
+در `backend-deploy/.env.production` این مقادیر را تنظیم کنید.
+
+- `DANA_INFERENCE_HOST` برابر IP یا نام میزبان inference
+- `DANA_INFERENCE_BASE_URL` برابر آدرس کامل inference شامل `/v1`
+- `DANA_KB_GPU_ID` برابر شناسهٔ GPU مقصد. اگر تنها GPU سیستم شمارهٔ `0` است، همان مقدار پیش‌فرض را استفاده کنید.
+
+برای استقرار تازه اجرا کنید.
+
+    bash dana-up.sh --init
+
+اسکریپت شش image را در صورت نیاز بارگذاری می‌کند، embedding و reranker را از `kb-models/` استخراج می‌کند، dump را روی PostgreSQL خالی بازیابی می‌کند و شش سرویس را راه می‌اندازد. تعداد مورد انتظار ۲۱ سند، ۱۳۱۹ chunk و ۸ فهرست موجودیت است. برای اجرای مجدد با volumeهای موجود، `bash dana-up.sh` را بزنید.
+
+## ۳. تست پذیرش
+
+    bash dana-smoke.sh http://PRIVATE_IP:8010/v1
+
+آدرس را با endpoint واقعی جایگزین کنید. اسکریپت فهرست مدل، جست‌وجوی KB روی پورت `8000` و پاسخ چت روی پورت `8100` را بررسی می‌کند. در صورت نیاز، `DANA_INFERENCE_TOKEN` یا `DANA_API_TOKEN` را در محیط اجرا تنظیم کنید. متن پاسخ باید مرتبط و همراه ارجاع KB باشد.
+
+بازیابی دیتابیس و پاسخ چت با ۵ ارجاع روی `ai-gpu1` تأیید شده‌اند. بازیابی TRT روی میزبان تازه و اجرای هم‌زمان Gemma و KB روی یک کارت باید روی مقصد تست شوند. مرجع imageها در `IMAGES.md` است.
+README
+
+bash -n "$release/dana-gemma.sh"
+bash -n "$release/dana-smoke.sh"
+unzip -p "$archive" "$release/dana-up.sh" | bash -n
+
+DANA_INFERENCE_HOST=192.0.2.1 \
+DANA_INFERENCE_BASE_URL=http://192.0.2.1:8010/v1 \
+DANA_KB_GPU_ID=0 \
+docker compose -p dana-backend \
+  --env-file "$release/backend-deploy/.env.production" \
+  -f "$release/backend-deploy/compose.yaml" config -q
+
+bash "$release/dana-smoke.sh" http://172.30.110.1:8010/v1
+
+candidate="$work/$release.zip"
+cp --reflink=auto -- "$archive" "$candidate"
+unzip -Z1 "$candidate" &gt; members.txt
+if grep -Fxq "$release/SHA256SUMS" members.txt; then
+  zip -d "$candidate" "$release/SHA256SUMS"
+fi
+
+entries=(
+  "$release/README.md"
+  "$release/dana-gemma.sh"
+  "$release/dana-smoke.sh"
+  "$release/backend-deploy/compose.yaml"
+  "$release/backend-deploy/.env.production"
+)
+zip -0 "$candidate" "${entries[@]}"
+unzip -tq "$candidate"
+
+for entry in "${entries[@]}"; do
+  unzip -p "$candidate" "$entry" | cmp - "$entry"
+done
+
+unzip -Z1 "$candidate" &gt; members.txt
+if grep -Fxq "$release/SHA256SUMS" members.txt; then
+  echo "Unexpected SHA256SUMS in the delivery ZIP" &gt;&amp;2
+  exit 1
+fi
+
+mv -T -- "$candidate" "$archive"
+printf 'Final DevOps ZIP: %s\n' "$archive"
+DANA_FINAL_OFFLINE
+
+clear
+ls
+cd
+ls
+clear
+bash &lt;&lt;'DANA_FINAL'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+release=dana_chatbot_ics24_devops_1.0.0_prod
+archive="$base/$release.zip"
+source_zip="$base/dana_chatbot_ics24.zip"
+tested="$base/dana-cutover.FJClKV/$release"
+launcher=/splunk-data/v1/Work_RAG-Server-Setup/scripts/serve_trtllm.sh
+
+test -s "$archive"
+test -s "$source_zip"
+work=$(mktemp -d "$base/.dana-final.XXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+cd "$work"
+mkdir -p "$release/backend-deploy" "$release/trt-runtime"
+
+install -m 600 "$tested/backend-deploy/compose.yaml" "$release/backend-deploy/compose.yaml"
+unzip -p "$archive" "$release/backend-deploy/.env.production" \
+  &gt; "$release/backend-deploy/.env.production"
+unzip -p "$archive" "$release/dana-up.sh" &gt; "$release/dana-up.sh"
+
+python3 - "$release" "$launcher" &lt;&lt;'PY'
+import json
+import re
+import sys
+from pathlib import Path
+
+root, launcher = map(Path, sys.argv[1:])
+deploy = root / "backend-deploy"
+compose = json.loads((deploy / "compose.yaml").read_text())
+if "ipam" in compose["networks"]["rag"]:
+    sys.exit("Fixed subnet is still present in the tested Compose")
+
+env = deploy / ".env.production"
+text = env.read_text()
+for key, value in {
+    "DANA_INFERENCE_HOST": "",
+    "DANA_INFERENCE_BASE_URL": "",
+    "DANA_KB_GPU_ID": "0",
+}.items():
+    text, count = re.subn(rf"(?m)^{key}=[^\n]*", f"{key}={value}", text)
+    if count != 1:
+        sys.exit(f"Expected exactly one setting for {key}")
+env.write_text(text)
+
+lines = launcher.read_text().splitlines(keepends=True)
+matches = [
+    i for i, line in enumerate(lines)
+    if re.match(r"^[ \t]*export[ \t]+CUDA_VISIBLE_DEVICES[ \t]*=", line)
+]
+if len(matches) != 1:
+    for line in lines:
+        if "CUDA_VISIBLE_DEVICES" in line:
+            print(repr(line.rstrip("\n")), file=sys.stderr)
+    sys.exit(f"Expected one CUDA_VISIBLE_DEVICES export, found {len(matches)}")
+lines[matches[0]] = 'export CUDA_VISIBLE_DEVICES="${DANA_TRT_GPU_ID:?Set TRT GPU ID}"\n'
+(root / "trt-runtime/serve-dana-trt.sh").write_text("".join(lines))
+print("TRT GPU selection configured")
+PY
+
+cat &gt; "$release/dana-gemma.sh" &lt;&lt;'GEMMA'
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+cd "$(dirname -- "${BASH_SOURCE[0]}")"
+
+host=${1:?Usage: sudo bash dana-gemma.sh PRIVATE_BIND_IP [GPU_ID]}
+gpu=${2:-0}
+[[ "$gpu" =~ ^[0-9]+$ ]]
+[[ "$host" != 0.0.0.0 &amp;&amp; "$host" != 127.* &amp;&amp; "$host" != localhost ]]
+ip -o addr show | awk -v host="$host" '
+  { split($4, address, "/"); if (address[1] == host) found=1 }
+  END { if (!found) { print "Bind IP is not assigned to this host" &gt; "/dev/stderr"; exit 1 } }
+'
+test -x /usr/bin/python3.12
+command -v mpirun &gt;/dev/null
+nvidia-smi -i "$gpu" -L
+
+prefix=$(cat trt-runtime/metadata/original-install-prefix.txt)
+models="$prefix/offline-prep/models/huggingface"
+model="$models/$(cat gemma/model-directory.txt)"
+venv="$prefix/offline-prep/venv-trtllm"
+options="$prefix/scripts/trtllm_extra_options.yaml"
+
+if [[ ! -x "$venv/bin/trtllm-serve" || ! -s "$options" ]]; then
+  if [[ -e "$venv" || -e "$options" || -e "$prefix/scripts/serve_trtllm.sh" ]]; then
+    echo "Partial TRT installation exists under $prefix. Review before retrying." &gt;&amp;2
+    exit 1
+  fi
+  mkdir -p "$prefix"
+  tar -xzf trt-runtime/dana_trt_runtime_1.0.0_prod.tar.gz -C "$prefix"
+fi
+if [[ ! -s "$model/config.json" ]]; then
+  if [[ -e "$model" ]]; then
+    echo "Partial Gemma model exists at $model. Review before retrying." &gt;&amp;2
+    exit 1
+  fi
+  mkdir -p "$models"
+  tar -xf gemma/dana_gemma_1.0.0_prod.tar -C "$models"
+fi
+
+test -x "$venv/bin/trtllm-serve"
+test -s "$options"
+test -s "$model/config.json"
+
+# Keep the launcher beside its options so its relative paths resolve.
+runtime_launcher=$(mktemp "$prefix/scripts/.dana-gemma.XXXXXX")
+trap 'rm -f -- "$runtime_launcher"' EXIT
+cp -- trt-runtime/serve-dana-trt.sh "$runtime_launcher"
+DANA_TRT_GPU_ID="$gpu" TRTLLM_VENV="$venv" TRTLLM_MODEL="$model" \
+TRTLLM_HOST="$host" TRTLLM_PORT=8010 \
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 bash "$runtime_launcher"
+GEMMA
+
+cat &gt; "$release/dana-smoke.sh" &lt;&lt;'SMOKE'
+#!/usr/bin/env bash
+set -euo pipefail
+upstream=${1:?Usage: bash dana-smoke.sh INFERENCE_BASE_URL}
+probe=(curl --noproxy '*' -fsS --max-time 180)
+llm_headers=()
+chat_headers=(-H 'Content-Type: application/json')
+if [[ -n "${DANA_INFERENCE_TOKEN:-}" ]]; then
+  llm_headers+=(-H "Authorization: Bearer $DANA_INFERENCE_TOKEN")
+fi
+if [[ -n "${DANA_API_TOKEN:-}" ]]; then
+  chat_headers+=(-H "Authorization: Bearer $DANA_API_TOKEN")
+fi
+"${probe[@]}" "${llm_headers[@]}" "${upstream%/}/models" |
+python3 -c 'import json,sys; p=json.load(sys.stdin); p.get("data") or sys.exit("FAIL: no inference models"); print("OK inference models")'
+
+"${probe[@]}" -H 'Content-Type: application/json' \
+  -d '{"query":"مراحل دریافت گزارش اعتبارسنجی چیست؟"}' \
+  http://127.0.0.1:8000/search/api |
+python3 -c 'import json,sys; rows=json.load(sys.stdin).get("final_results"); rows or sys.exit("FAIL: no KB results"); print("OK KB search:", len(rows))'
+
+"${probe[@]}" "${chat_headers[@]}" \
+  -d '{"model":"ics-helper-agent","messages":[{"role":"user","content":"مراحل دریافت گزارش اعتبارسنجی چیست؟"}],"stream":false}' \
+  http://127.0.0.1:8100/v1/chat/completions |
+python3 -c '
+import json, sys
+p = json.load(sys.stdin)
+choice = (p.get("choices") or [{}])[0]
+answer = (choice.get("message", {}).get("content") or "").strip()
+rag = p.get("rag") or {}
+citations = rag.get("citations") or p.get("citations") or []
+print(answer)
+print("KB citations:", len(citations))
+if not answer or not citations or rag.get("fallback_used") or choice.get("finish_reason") == "content_filter":
+    sys.exit("FAIL: review the chat response")
+print("PASS: chat response with KB citations")
+'
+SMOKE
+
+cat &gt; "$release/README.md" &lt;&lt;'README'
+# استقرار بک‌اند Dana 1.0.0_prod
+
+Docker Compose، Python 3، درایور NVIDIA و NVIDIA Container Toolkit را روی مقصد آماده کنید. با `nvidia-smi -L` شناسهٔ GPU را ببینید. ZIP را استخراج کنید و فرمان‌ها را از ریشهٔ پوشهٔ استخراج‌شده اجرا کنید.
+
+## ۱. Gemma و TensorRT-LLM
+
+اگر endpoint سازگار Gemma دارید، از همان آدرس استفاده کنید و به مرحلهٔ ۲ بروید. برای بازیابی روی همین سرور، `/usr/bin/python3.12`، OpenMPI و وابستگی‌های میزبان ثبت‌شده در `trt-runtime/metadata/` لازم‌اند. برای استخراج runtime و وزن‌های Gemma در پیشوند نصب ثبت‌شده فضای کافی در نظر بگیرید.
+
+در ترمینال اول `PRIVATE_IP` را با IP خصوصی متصل به میزبان که از شبکهٔ Docker قابل دسترسی است و `0` را با شناسهٔ GPU مقصد جایگزین کنید.
+
+    sudo bash dana-gemma.sh PRIVATE_IP 0
+
+این دستور runtime و وزن‌ها را بازیابی می‌کند و TRT را در همان ترمینال اجرا می‌کند. پس از warmup، در ترمینال دوم فهرست مدل‌ها را بررسی کنید.
+
+    curl --noproxy '*' -fsS http://PRIVATE_IP:8010/v1/models
+
+## ۲. KB و بک‌اند
+
+در `backend-deploy/.env.production`، مقادیر `DANA_INFERENCE_HOST` و `DANA_INFERENCE_BASE_URL` را با میزبان و آدرس کامل inference شامل `/v1` تنظیم کنید. اگر تنها GPU سیستم شمارهٔ `0` است، مقدار پیش‌فرض `DANA_KB_GPU_ID=0` را استفاده کنید. در صورت استفاده از endpoint احرازشده، تنظیمات مدل و کلید upstream را هم با مقصد تطبیق دهید.
+
+    bash dana-up.sh --init
+
+اسکریپت imageها را در صورت نیاز بارگذاری می‌کند، embedding و reranker را از `kb-models/` استخراج می‌کند، dump را روی PostgreSQL خالی بازیابی می‌کند و شش سرویس را راه می‌اندازد. تعداد مورد انتظار ۲۱ سند، ۱۳۱۹ chunk و ۸ فهرست موجودیت است. برای شروع مجدد با volumeهای موجود، `bash dana-up.sh` را اجرا کنید.
+
+## ۳. تست پذیرش
+
+    bash dana-smoke.sh http://PRIVATE_IP:8010/v1
+
+آدرس را با endpoint واقعی جایگزین کنید. اسکریپت فهرست مدل، جست‌وجوی KB روی پورت `8000` و پاسخ چت روی پورت `8100` را بررسی می‌کند. در صورت نیاز، `DANA_INFERENCE_TOKEN` یا `DANA_API_TOKEN` را در محیط اجرا تنظیم کنید. پاسخ باید مرتبط و همراه ارجاع KB باشد. مرجع imageها در `IMAGES.md` است.
+
+بازیابی دیتابیس و پاسخ چت با ۵ ارجاع روی `ai-gpu1` تأیید شده‌اند. بازیابی TRT روی میزبان تازه و اجرای هم‌زمان Gemma و KB روی یک GPU باید روی مقصد تست شوند.
+README
+
+for script in dana-up.sh dana-gemma.sh dana-smoke.sh trt-runtime/serve-dana-trt.sh; do
+  bash -n "$release/$script"
+done
+
+DANA_INFERENCE_HOST=192.0.2.1 \
+DANA_INFERENCE_BASE_URL=http://192.0.2.1:8010/v1 \
+DANA_KB_GPU_ID=0 \
+docker compose -p dana-backend \
+  --env-file "$release/backend-deploy/.env.production" \
+  -f "$release/backend-deploy/compose.yaml" config -q
+
+bash "$release/dana-smoke.sh" http://172.30.110.1:8010/v1
+
+candidate="$work/$release.zip"
+cp --reflink=auto -- "$archive" "$candidate"
+unzip -Z1 "$candidate" &gt; members.txt
+if grep -Fxq "$release/SHA256SUMS" members.txt; then
+  zip -d "$candidate" "$release/SHA256SUMS"
+fi
+
+entries=(
+  "$release/README.md"
+  "$release/dana-gemma.sh"
+  "$release/dana-smoke.sh"
+  "$release/trt-runtime/serve-dana-trt.sh"
+  "$release/backend-deploy/compose.yaml"
+  "$release/backend-deploy/.env.production"
+)
+zip -0 "$candidate" "${entries[@]}"
+unzip -tq "$candidate"
+
+for entry in "${entries[@]}"; do
+  unzip -p "$candidate" "$entry" | cmp - "$entry"
+done
+
+mv -T -- "$candidate" "$archive"
+printf '\nFinal DevOps ZIP: %s\nProject source ZIP: %s\n' "$archive" "$source_zip"
+DANA_FINAL
+
+bash &lt;&lt;'DANA_RECOVER_LAUNCHER'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+release=dana_chatbot_ics24_devops_1.0.0_prod
+backup="$base/config_gpu_dana_backup/gpu/host-files/splunk-data/v1/Work_RAG-Server-Setup/scripts/serve_trtllm.sh"
+out=$(mktemp "$base/.dana-trt-launcher.XXXXXX")
+trap 'rm -f -- "$out"' EXIT
+
+valid_launcher() {
+  bash -n "$1" &amp;&amp;
+  grep -Eq '^[[:space:]]*export[[:space:]]+CUDA_VISIBLE_DEVICES="\$GPU"[[:space:]]*(#.*)?$' "$1" &amp;&amp;
+  grep -Eq '^[[:space:]]*exec[[:space:]]+mpirun[[:space:]]' "$1" &amp;&amp;
+  ! grep -Eq '^[[:space:]]*[0-9]+:[0-9]+:' "$1"
+}
+
+if [[ -f "$backup" ]] &amp;&amp; valid_launcher "$backup"; then
+  cp -- "$backup" "$out"
+  echo "Launcher source: GPU config backup"
+else
+  python3 - "$base/$release.zip" "$release" "$out" &lt;&lt;'PY'
+import sys
+import tarfile
+import zipfile
+from pathlib import Path
+
+zip_path, release, output = sys.argv[1:]
+member = f"{release}/trt-runtime/dana_trt_runtime_1.0.0_prod.tar.gz"
+with zipfile.ZipFile(zip_path) as bundle, bundle.open(member) as stream:
+    with tarfile.open(fileobj=stream, mode="r|gz") as runtime:
+        for entry in runtime:
+            if entry.name.removeprefix("./") == "scripts/serve_trtllm.sh" and entry.isfile():
+                with runtime.extractfile(entry) as launcher:
+                    Path(output).write_bytes(launcher.read())
+                break
+        else:
+            sys.exit("Launcher is missing from the TRT backup")
+PY
+  valid_launcher "$out" || {
+    echo "The archived launcher also failed validation." &gt;&amp;2
+    exit 1
+  }
+  echo "Launcher source: TRT runtime archive"
+fi
+
+mv -T -- "$out" "$base/serve_trtllm.delivery.sh"
+echo "Launcher validated: $base/serve_trtllm.delivery.sh"
+DANA_RECOVER_LAUNCHER
+
+clear
+bash &lt;&lt;'DANA_FINAL'
+set -euo pipefail
+umask 077
+
+base=/splunk-data/production
+release=dana_chatbot_ics24_devops_1.0.0_prod
+archive="$base/$release.zip"
+source_zip="$base/dana_chatbot_ics24.zip"
+tested="$base/dana-cutover.FJClKV/$release"
+launcher="$base/serve_trtllm.delivery.sh"
+
+test -s "$archive"
+test -s "$source_zip"
+test -s "$launcher"
+bash -n "$launcher"
+
+work=$(mktemp -d "$base/.dana-final.XXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+cd "$work"
+mkdir -p "$release/backend-deploy" "$release/trt-runtime"
+
+install -m 600 "$tested/backend-deploy/compose.yaml" "$release/backend-deploy/compose.yaml"
+unzip -p "$archive" "$release/backend-deploy/.env.production" \
+  &gt; "$release/backend-deploy/.env.production"
+unzip -p "$archive" "$release/dana-up.sh" &gt; "$release/dana-up.sh"
+
+python3 - "$release" "$launcher" &lt;&lt;'PY'
+import json
+import re
+import sys
+from pathlib import Path
+
+root, launcher = map(Path, sys.argv[1:])
+deploy = root / "backend-deploy"
+compose = json.loads((deploy / "compose.yaml").read_text())
+if "ipam" in compose["networks"]["rag"]:
+    sys.exit("Fixed subnet is still present in the tested Compose")
+
+env = deploy / ".env.production"
+text = env.read_text()
+for key, value in {
+    "DANA_INFERENCE_HOST": "",
+    "DANA_INFERENCE_BASE_URL": "",
+    "DANA_KB_GPU_ID": "0",
+}.items():
+    text, count = re.subn(rf"(?m)^{key}=[^\n]*", f"{key}={value}", text)
+    if count != 1:
+        sys.exit(f"Expected exactly one setting for {key}")
+env.write_text(text)
+
+body, count = re.subn(
+    r'(?m)^[ \t]*export[ \t]+CUDA_VISIBLE_DEVICES="\$GPU"[ \t]*(?:#.*)?$',
+    lambda _: 'export CUDA_VISIBLE_DEVICES="${DANA_TRT_GPU_ID:?Set TRT GPU ID}"',
+    launcher.read_text(),
+)
+if count != 1:
+    sys.exit("Recovered launcher GPU setting does not match the validated form")
+(root / "trt-runtime/serve-dana-trt.sh").write_text(body)
+print("Recovered TRT launcher prepared")
+PY
+
+cat &gt; "$release/dana-gemma.sh" &lt;&lt;'GEMMA'
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")"
+host=${1:?Usage: sudo bash dana-gemma.sh PRIVATE_BIND_IP [GPU_ID]}
+gpu=${2:-0}
+[[ "$gpu" =~ ^[0-9]+$ ]]
+[[ "$host" != 0.0.0.0 &amp;&amp; "$host" != 127.* &amp;&amp; "$host" != localhost ]]
+ip -o -4 addr show | awk -v host="$host" '
+  { split($4, address, "/"); if (address[1] == host) found=1 }
+  END { if (!found) { print "Bind IP is not assigned to this host" &gt; "/dev/stderr"; exit 1 } }
+'
+test -x /usr/bin/python3.12
+command -v mpirun &gt;/dev/null
+nvidia-smi -i "$gpu" -L
+
+prefix=$(cat trt-runtime/metadata/original-install-prefix.txt)
+models="$prefix/offline-prep/models/huggingface"
+model="$models/$(cat gemma/model-directory.txt)"
+venv="$prefix/offline-prep/venv-trtllm"
+options="$prefix/scripts/trtllm_extra_options.yaml"
+
+if [[ ! -x "$venv/bin/trtllm-serve" || ! -s "$options" ]]; then
+  if [[ -e "$venv" || -e "$options" || -e "$prefix/scripts/serve_trtllm.sh" ]]; then
+    echo "Partial TRT installation exists under $prefix. Review before retrying." &gt;&amp;2
+    exit 1
+  fi
+  mkdir -p "$prefix"
+  tar -xzf trt-runtime/dana_trt_runtime_1.0.0_prod.tar.gz -C "$prefix"
+fi
+
+if [[ ! -s "$model/config.json" ]]; then
+  if [[ -e "$model" ]]; then
+    echo "Partial Gemma model exists at $model. Review before retrying." &gt;&amp;2
+    exit 1
+  fi
+  mkdir -p "$models"
+  tar -xf gemma/dana_gemma_1.0.0_prod.tar -C "$models"
+fi
+
+test -x "$venv/bin/trtllm-serve"
+test -s "$options"
+test -s "$model/config.json"
+
+runtime_launcher=$(mktemp "$prefix/scripts/.dana-gemma.XXXXXX")
+trap 'rm -f -- "$runtime_launcher"' EXIT
+cp -- trt-runtime/serve-dana-trt.sh "$runtime_launcher"
+
+DANA_TRT_GPU_ID="$gpu" TRTLLM_VENV="$venv" TRTLLM_MODEL="$model" \
+TRTLLM_HOST="$host" TRTLLM_PORT=8010 \
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 bash "$runtime_launcher"
+GEMMA
+
+cat &gt; "$release/dana-smoke.sh" &lt;&lt;'SMOKE'
+#!/usr/bin/env bash
+set -euo pipefail
+
+upstream=${1:?Usage: bash dana-smoke.sh INFERENCE_BASE_URL}
+probe=(curl --noproxy '*' -fsS --max-time 180)
+llm_headers=()
+chat_headers=(-H 'Content-Type: application/json')
+if [[ -n "${DANA_INFERENCE_TOKEN:-}" ]]; then
+  llm_headers+=(-H "Authorization: Bearer $DANA_INFERENCE_TOKEN")
+fi
+if [[ -n "${DANA_API_TOKEN:-}" ]]; then
+  chat_headers+=(-H "Authorization: Bearer $DANA_API_TOKEN")
+fi
+
+"${probe[@]}" "${llm_headers[@]}" "${upstream%/}/models" |
+python3 -c 'import json,sys; p=json.load(sys.stdin); p.get("data") or sys.exit("FAIL: no inference models"); print("OK inference models")'
+
+"${probe[@]}" -H 'Content-Type: application/json' \
+  -d '{"query":"مراحل دریافت گزارش اعتبارسنجی چیست؟"}' \
+  http://127.0.0.1:8000/search/api |
+python3 -c 'import json,sys; rows=json.load(sys.stdin).get("final_results"); rows or sys.exit("FAIL: no KB results"); print("OK KB search:", len(rows))'
+
+"${probe[@]}" "${chat_headers[@]}" \
+  -d '{"model":"ics-helper-agent","messages":[{"role":"user","content":"مراحل دریافت گزارش اعتبارسنجی چیست؟"}],"stream":false}' \
+  http://127.0.0.1:8100/v1/chat/completions |
+python3 -c '
+import json, sys
+
+p = json.load(sys.stdin)
+choice = (p.get("choices") or [{}])[0]
+answer = (choice.get("message", {}).get("content") or "").strip()
+rag = p.get("rag") or {}
+citations = rag.get("citations") or p.get("citations") or []
+print(answer)
+print("KB citations:", len(citations))
+if not answer or not citations or rag.get("fallback_used") or choice.get("finish_reason") == "content_filter":
+    sys.exit("FAIL: review the chat response")
+print("PASS: chat response with KB citations")
+'
+SMOKE
+
+cat &gt; "$release/README.md" &lt;&lt;'README'
+# استقرار بک‌اند Dana 1.0.0_prod
+
+Docker Compose، Python 3، درایور NVIDIA و NVIDIA Container Toolkit را روی مقصد آماده کنید. با `nvidia-smi -L` شناسهٔ GPU را ببینید. ZIP را استخراج کنید و فرمان‌ها را از ریشهٔ پوشهٔ استخراج‌شده اجرا کنید.
+
+## ۱. Gemma و TensorRT-LLM
+
+اگر endpoint سازگار Gemma آماده دارید، از همان آدرس استفاده کنید و به مرحلهٔ ۲ بروید. اجرای Gemma روی همین سرور به `/usr/bin/python3.12`، OpenMPI و وابستگی‌های میزبان ثبت‌شده در `trt-runtime/metadata/` نیاز دارد. فضای استخراج runtime و وزن‌های Gemma را در مسیر ثبت‌شده در `original-install-prefix.txt` بررسی کنید.
+
+در ترمینال اول، `PRIVATE_IP` را با IPv4 خصوصی میزبان که از شبکهٔ Docker قابل دسترسی است و `0` را با شناسهٔ GPU مقصد جایگزین کنید.
+
+    sudo bash dana-gemma.sh PRIVATE_IP 0
+
+این دستور runtime و وزن‌ها را بازیابی می‌کند و TRT را در همان ترمینال اجرا می‌کند. پس از warmup، در ترمینال دوم فهرست مدل‌ها را بررسی کنید.
+
+    curl --noproxy '*' -fsS http://PRIVATE_IP:8010/v1/models
+
+## ۲. KB و بک‌اند
+
+در `backend-deploy/.env.production`، مقادیر `DANA_INFERENCE_HOST` و `DANA_INFERENCE_BASE_URL` را با میزبان و آدرس کامل inference شامل `/v1` تنظیم کنید. اگر تنها GPU سیستم شمارهٔ `0` است، مقدار پیش‌فرض `DANA_KB_GPU_ID=0` را استفاده کنید. برای endpoint احرازشده، تنظیمات مدل و کلید upstream را هم با مقصد تطبیق دهید.
+
+    bash dana-up.sh --init
+
+اسکریپت imageها را در صورت نیاز بارگذاری می‌کند، embedding و reranker را از `kb-models/` استخراج می‌کند، dump را روی PostgreSQL خالی بازیابی می‌کند و شش سرویس را راه می‌اندازد. تعداد مورد انتظار ۲۱ سند، ۱۳۱۹ chunk و ۸ فهرست موجودیت است. برای راه‌اندازی مجدد با volumeهای موجود، `bash dana-up.sh` را اجرا کنید.
+
+## ۳. تست پذیرش
+
+    bash dana-smoke.sh http://PRIVATE_IP:8010/v1
+
+آدرس را با endpoint واقعی جایگزین کنید. اسکریپت فهرست مدل، جست‌وجوی KB روی پورت `8000` و پاسخ چت روی پورت `8100` را بررسی می‌کند. در صورت نیاز، `DANA_INFERENCE_TOKEN` یا `DANA_API_TOKEN` را در محیط اجرا تنظیم کنید. پاسخ باید مرتبط و همراه ارجاع KB باشد. مرجع imageها در `IMAGES.md` است.
+
+بازیابی دیتابیس و پاسخ چت روی `ai-gpu1` تأیید شده‌اند. بازیابی TRT روی میزبان تازه و اجرای هم‌زمان Gemma و KB روی یک GPU باید روی مقصد تست شوند.
+README
+
+for script in dana-up.sh dana-gemma.sh dana-smoke.sh trt-runtime/serve-dana-trt.sh; do
+  bash -n "$release/$script"
+done
+
+DANA_INFERENCE_HOST=192.0.2.1 \
+DANA_INFERENCE_BASE_URL=http://192.0.2.1:8010/v1 \
+DANA_KB_GPU_ID=0 \
+docker compose -p dana-backend \
+  --env-file "$release/backend-deploy/.env.production" \
+  -f "$release/backend-deploy/compose.yaml" config -q
+
+bash "$release/dana-smoke.sh" http://172.30.110.1:8010/v1
+
+candidate="$work/$release.zip"
+cp --reflink=auto -- "$archive" "$candidate"
+unzip -Z1 "$candidate" &gt; members.txt
+if grep -Fxq "$release/SHA256SUMS" members.txt; then
+  zip -d "$candidate" "$release/SHA256SUMS"
+fi
+
+entries=(
+  "$release/README.md"
+  "$release/dana-gemma.sh"
+  "$release/dana-smoke.sh"
+  "$release/trt-runtime/serve-dana-trt.sh"
+  "$release/backend-deploy/compose.yaml"
+  "$release/backend-deploy/.env.production"
+)
+zip -0 "$candidate" "${entries[@]}"
+unzip -tq "$candidate"
+
+for entry in "${entries[@]}"; do
+  unzip -p "$candidate" "$entry" | cmp - "$entry"
+done
+
+mv -T -- "$candidate" "$archive"
+printf '\nFinal DevOps ZIP: %s\nProject source ZIP: %s\n' "$archive" "$source_zip"
+DANA_FINAL
+
+ls
+cd
+history 
+ls
+cd ..
+ls
+cd splunk-data/
+ls
+cd production/
+ls
+ls -l 
+ls -lh 
+no zsh history
+
+=== Shutdown/reboot events (last) ===
+software pts/0        192.168.107.97   Wed Dec  9 12:12 - 12:51  (00:38)
+e.zare   pts/0        192.168.107.97   Wed Dec  9 11:34 - 12:04  (00:29)
+runlevel (to lvl 5)   6.8.0-151-generi Wed Dec  9 10:12   still running
+e.zare   pts/0        192.168.107.97   Wed Dec  9 10:11 - 11:32  (01:20)
+reboot   system boot  6.8.0-151-generi Wed Dec  9 10:11   still running
+shutdown system down  6.8.0-149-generi Wed Dec  9 10:11 - 10:11  (00:00)
+e.zare   pts/1        192.168.107.97   Wed Dec  9 09:53 - 10:09  (00:16)
+e.zare   pts/1        192.168.107.97   Wed Dec  9 07:53 - 09:03  (01:10)
+e.zare   pts/1        192.168.107.97   Wed Dec  9 07:01 - 07:33  (00:31)
+e.zare   pts/1        192.168.107.97   Wed Dec  9 06:05 - 07:00  (00:55)
+e.zare   pts/1        192.168.107.97   Wed Dec  9 04:59 - 06:05  (01:05)
+e.zare   pts/1        192.168.107.97   Tue Dec  8 08:22 - 10:51  (02:28)
+e.zare   pts/1        192.168.107.97   Tue Dec  8 07:48 - 08:18  (00:30)
+e.zare   pts/1        192.168.107.97   Sun Dec  6 07:24 - 09:49  (02:24)
+e.zare   pts/1        192.168.107.97   Sun Dec  6 04:38 - 05:11  (00:32)
+e.zare   pts/1        192.168.107.97   Sun Dec  6 03:58 - 04:04  (00:05)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 11:47 - 12:17  (00:30)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 11:35 - 11:43  (00:08)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 10:53 - 11:24  (00:30)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 10:44 - 10:49  (00:04)
+e.zare   pts/1        192.168.107.97   Sat Dec  5 10:39 - 10:43  (00:04)
+software pts/1        192.168.107.97   Sat Dec  5 08:22 - 08:31  (00:09)
+software pts/1        192.168.107.97   Sat Dec  5 08:13 - 08:22  (00:09)
+software pts/1        192.168.107.97   Sat Dec  5 08:03 - 08:12  (00:09)
+software pts/1        192.168.107.97   Sat Dec  5 07:42 - 08:02  (00:20)
+software pts/1        192.168.107.97   Sat Dec  5 07:26 - 07:38  (00:11)
+software pts/1        192.168.107.97   Sat Dec  5 06:02 - 06:45  (00:43)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 13:47 - 14:08  (00:21)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 12:34 - 13:39  (01:05)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 11:43 - 12:31  (00:48)
+infra    pts/2        192.168.107.97   Wed Dec  2 07:58 - 08:29  (00:31)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:37 - 11:38  (04:01)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:32 - 07:37  (00:04)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:21 - 07:32  (00:11)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:09 - 07:11  (00:02)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 07:05 - 07:06  (00:00)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 06:56 - 07:02  (00:06)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 06:29 - 06:56  (00:27)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 06:25 - 06:29  (00:03)
+e.zare   pts/0        192.168.107.97   Wed Dec  2 06:19 - 06:24  (00:05)
+infra    pts/0        192.168.107.97   Tue Dec  1 13:35 - 13:37  (00:01)
+software pts/0        192.168.107.97   Tue Dec  1 13:25 - 13:34  (00:09)
+software pts/1        192.168.107.97   Tue Dec  1 12:39 - 13:45  (01:06)
+software pts/0        192.168.107.97   Tue Dec  1 12:02 - 12:55  (00:53)
+infra    pts/2        192.168.107.97   Tue Dec  1 11:59 - 12:04  (00:04)
+software pts/1        192.168.107.97   Tue Dec  1 11:59 - 12:26  (00:26)
+infra    pts/1        192.168.107.97   Tue Dec  1 11:52 - 11:55  (00:02)
+software pts/0        192.168.107.97   Tue Dec  1 11:51 - 11:59  (00:08)
+software pts/1        192.168.107.97   Tue Dec  1 10:14 - 11:17  (01:02)
+software pts/0        192.168.107.97   Tue Dec  1 09:45 - 10:21  (00:36)
+last: write error
+last unavailable
+
+=== User metadata ===
+Current user: root
+UID: 0
+Groups: root
+Home: /root
+Shell: /usr/bin/bash
+
+=== Systemd services status ===
+  UNIT                           LOAD   ACTIVE SUB     DESCRIPTION
+  containerd.service             loaded active running containerd container runtime
+  cron.service                   loaded active running Regular background program processing daemon
+  dana-prod-trt.service          loaded active running Dana production TRT inference
+  dbus.service                   loaded active running D-Bus System Message Bus
+  docker.service                 loaded active running Docker Application Container Engine
+  fwupd.service                  loaded active running Firmware update daemon
+  getty@tty1.service             loaded active running Getty on tty1
+  kesl.service                   loaded active running kesl
+  klnagent64.service             loaded active running Kaspersky Network Agent.
+  ModemManager.service           loaded active running Modem Manager
+  multipathd.service             loaded active running Device-Mapper Multipath Device Controller
+  nginx.service                  loaded active running A high performance web server and a reverse proxy server
+  nvidia-persistenced.service    loaded active running NVIDIA Persistence Daemon
+  open-vm-tools.service          loaded active running Service for virtual machines hosted on VMware
+  polkit.service                 loaded active running Authorization Manager
+  rsyslog.service                loaded active running System Logging Service
+  snap.cups.cups-browsed.service loaded active running Service for snap application cups.cups-browsed
+  snap.cups.cupsd.service        loaded active running Service for snap application cups.cupsd
+  snapd.service                  loaded active running Snap Daemon
+  SplunkForwarder.service        loaded active running Systemd service file for Splunk, generated by 'splunk enable boot-start'
+  ssh.service                    loaded active running OpenBSD Secure Shell server
+  systemd-journald.service       loaded active running Journal Service
+  systemd-logind.service         loaded active running User Login Management
+  systemd-networkd.service       loaded active running Network Configuration
+  systemd-resolved.service       loaded active running Network Name Resolution
+  systemd-timesyncd.service      loaded active running Network Time Synchronization
+  systemd-udevd.service          loaded active running Rule-based Manager for Device Events and Files
+  udisks2.service                loaded active running Disk Manager
+  unattended-upgrades.service    loaded active running Unattended Upgrades Shutdown
+  upower.service                 loaded active running Daemon for power management
+  vgauth.service                 loaded active running Authentication service for virtual machines hosted on VMware
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+31 loaded units listed.
+
+=== Cron jobs ===
+no crontab
+
+=== Systemd timers ===
+NEXT                            LEFT LAST                              PASSED UNIT                           ACTIVATES
+Thu 2026-12-10 04:00:00 UTC 4min 43s Thu 2026-12-10 03:50:00 UTC     5min ago sysstat-collect.timer          sysstat-collect.service
+Thu 2026-12-10 04:02:00 UTC     6min Thu 2026-12-10 03:00:21 UTC    54min ago dana-gpu-reconcile.timer       dana-gpu-reconcile.service
+Thu 2026-12-10 04:17:40 UTC    22min Thu 2026-12-10 03:17:40 UTC    37min ago gpu-webui-watch.timer          gpu-webui-watch.service
+Thu 2026-12-10 04:26:41 UTC    31min Thu 2026-12-10 03:26:41 UTC    28min ago gpu-health-report-retry.timer  gpu-health-report-retry.service
+Thu 2026-12-10 04:34:13 UTC    38min Thu 2026-12-10 03:18:34 UTC    36min ago fwupd-refresh.timer            fwupd-refresh.service
+Thu 2026-12-10 06:26:41 UTC 2h 31min Wed 2026-12-09 06:34:33 UTC            - apt-daily-upgrade.timer        apt-daily-upgrade.service
+Thu 2026-12-10 10:16:45 UTC       6h Wed 2026-12-09 10:16:45 UTC      17h ago update-notifier-download.timer update-notifier-download.service
+Thu 2026-12-10 10:26:30 UTC       6h Wed 2026-12-09 10:26:30 UTC      17h ago systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Thu 2026-12-10 14:44:14 UTC      10h Thu 2026-12-10 00:52:44 UTC  3h 2min ago motd-news.timer                motd-news.service
+Thu 2026-12-10 17:29:04 UTC      13h Wed 2026-12-09 20:33:21 UTC       7h ago apt-daily.timer                apt-daily.service
+Fri 2026-12-11 00:00:00 UTC      20h Thu 2026-12-10 00:00:00 UTC 3h 55min ago dpkg-db-backup.timer           dpkg-db-backup.service
+Fri 2026-12-11 00:00:00 UTC      20h Thu 2026-12-10 00:00:00 UTC 3h 55min ago logrotate.timer                logrotate.service
+Fri 2026-12-11 00:07:00 UTC      20h Thu 2026-12-10 00:07:01 UTC 3h 48min ago sysstat-summary.timer          sysstat-summary.service
+Fri 2026-12-11 01:15:43 UTC      21h Thu 2026-12-10 00:54:08 UTC  3h 1min ago man-db.timer                   man-db.service
+Sun 2026-12-13 03:10:38 UTC   2 days Sun 2026-12-06 03:10:54 UTC            - e2scrub_all.timer              e2scrub_all.service
+Mon 2026-12-14 00:11:31 UTC   3 days Mon 2026-12-07 00:55:01 UTC            - fstrim.timer                   fstrim.service
+Mon 2026-12-14 13:53:10 UTC   4 days Sun 2026-12-06 17:47:23 UTC            - update-notifier-motd.timer     update-notifier-motd.service
+-                                  - -                                      - apport-autoreport.timer        apport-autoreport.service
+-                                  - Thu 2026-12-10 03:39:38 UTC    15min ago gpu-health-report.timer        gpu-health-report.service
+-                                  - -                                      - snapd.snap-repair.timer        snapd.snap-repair.service
+-                                  - -                                      - ua-timer.timer                 ua-timer.service
+
+21 timers listed.</pre>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">📄 database_and_dvc.log <span class="arrow"></span></div>
+      <div class="collapsible-content" id="log-database_and_dvc_log">
+        <pre>=== PostgreSQL logs ===
+no postgresql log files found in standard locations
+
+=== Docker postgres container logs ===
+=== container: dana-prod-postgres-1 ===
+2026-12-10T02:37:57.267518592Z 
+2026-12-10T02:37:57.267581549Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-10T02:37:57.267588906Z 
+2026-12-10T02:37:57.298457539Z 2026-12-10 02:37:57.297 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-10T02:37:57.298503131Z 2026-12-10 02:37:57.298 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-10T02:37:57.298510169Z 2026-12-10 02:37:57.298 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-10T02:37:57.301185679Z 2026-12-10 02:37:57.301 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-10T02:37:57.306159136Z 2026-12-10 02:37:57.306 UTC [29] LOG:  database system was shut down at 2026-12-10 01:35:47 UTC
+2026-12-10T02:37:57.314056746Z 2026-12-10 02:37:57.313 UTC [1] LOG:  database system is ready to accept connections
+2026-12-10T02:42:57.369733780Z 2026-12-10 02:42:57.368 UTC [27] LOG:  checkpoint starting: time
+2026-12-10T02:42:57.382000036Z 2026-12-10 02:42:57.381 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.002 s, total=0.013 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/25CFF88, redo lsn=0/25CFF50
+=== container: dana-backend-postgres-1 ===
+2026-12-09T10:03:21.721937582Z The files belonging to this database system will be owned by user "postgres".
+2026-12-09T10:03:21.722031231Z This user must also own the server process.
+2026-12-09T10:03:21.722044206Z 
+2026-12-09T10:03:21.722051217Z The database cluster will be initialized with locale "en_US.utf8".
+2026-12-09T10:03:21.722058087Z The default database encoding has accordingly been set to "UTF8".
+2026-12-09T10:03:21.722064812Z The default text search configuration will be set to "english".
+2026-12-09T10:03:21.722071077Z 
+2026-12-09T10:03:21.722077661Z Data page checksums are disabled.
+2026-12-09T10:03:21.722083651Z 
+2026-12-09T10:03:21.722089462Z fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-12-09T10:03:21.722098836Z creating subdirectories ... ok
+2026-12-09T10:03:21.722466170Z selecting dynamic shared memory implementation ... posix
+2026-12-09T10:03:21.748216544Z selecting default max_connections ... 100
+2026-12-09T10:03:21.772381821Z selecting default shared_buffers ... 128MB
+2026-12-09T10:03:21.781020105Z selecting default time zone ... Etc/UTC
+2026-12-09T10:03:21.781719401Z creating configuration files ... ok
+2026-12-09T10:03:21.930465847Z running bootstrap script ... ok
+2026-12-09T10:03:22.333354936Z performing post-bootstrap initialization ... ok
+2026-12-09T10:03:22.372334483Z syncing data to disk ... ok
+2026-12-09T10:03:22.372397596Z 
+2026-12-09T10:03:22.372409327Z 
+2026-12-09T10:03:22.372415442Z Success. You can now start the database server using:
+2026-12-09T10:03:22.372421671Z 
+2026-12-09T10:03:22.372427261Z     pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-12-09T10:03:22.372433167Z 
+2026-12-09T10:03:22.372458991Z initdb: warning: enabling "trust" authentication for local connections
+2026-12-09T10:03:22.372466837Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-09T10:03:22.453217646Z waiting for server to start....2026-12-09 10:03:22.452 UTC [48] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-09T10:03:22.454283521Z 2026-12-09 10:03:22.454 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-09T10:03:22.458630032Z 2026-12-09 10:03:22.458 UTC [51] LOG:  database system was shut down at 2026-12-09 10:03:22 UTC
+2026-12-09T10:03:22.466004402Z 2026-12-09 10:03:22.465 UTC [48] LOG:  database system is ready to accept connections
+2026-12-09T10:03:22.516644905Z  done
+2026-12-09T10:03:22.516710460Z server started
+2026-12-09T10:03:22.678985977Z CREATE DATABASE
+2026-12-09T10:03:22.680591883Z 
+2026-12-09T10:03:22.680678853Z 
+2026-12-09T10:03:22.680691089Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-09T10:03:22.680698813Z 
+2026-12-09T10:03:22.684614248Z waiting for server to shut down....2026-12-09 10:03:22.684 UTC [48] LOG:  received fast shutdown request
+2026-12-09T10:03:22.686570512Z 2026-12-09 10:03:22.686 UTC [48] LOG:  aborting any active transactions
+2026-12-09T10:03:22.691645750Z 2026-12-09 10:03:22.691 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-09T10:03:22.692010506Z 2026-12-09 10:03:22.691 UTC [49] LOG:  shutting down
+2026-12-09T10:03:22.693104654Z 2026-12-09 10:03:22.692 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-09T10:03:22.718490755Z 2026-12-09 10:03:22.718 UTC [49] LOG:  checkpoint complete: wrote 922 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.019 s, sync=0.005 s, total=0.027 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4255 kB, estimate=4255 kB; lsn=0/1912118, redo lsn=0/1912118
+2026-12-09T10:03:22.728840944Z 2026-12-09 10:03:22.728 UTC [48] LOG:  database system is shut down
+2026-12-09T10:03:22.785035227Z  done
+2026-12-09T10:03:22.785052285Z server stopped
+2026-12-09T10:03:22.791240612Z 
+2026-12-09T10:03:22.791296717Z PostgreSQL init process complete; ready for start up.
+2026-12-09T10:03:22.791308562Z 
+2026-12-09T10:03:22.829193723Z 2026-12-09 10:03:22.829 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-09T10:03:22.829585206Z 2026-12-09 10:03:22.829 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-09T10:03:22.829602266Z 2026-12-09 10:03:22.829 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-09T10:03:22.831801394Z 2026-12-09 10:03:22.831 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-09T10:03:22.835773577Z 2026-12-09 10:03:22.835 UTC [64] LOG:  database system was shut down at 2026-12-09 10:03:22 UTC
+2026-12-09T10:03:22.841471801Z 2026-12-09 10:03:22.841 UTC [1] LOG:  database system is ready to accept connections
+2026-12-09T10:08:22.886859838Z 2026-12-09 10:08:22.886 UTC [62] LOG:  checkpoint starting: time
+2026-12-09T10:09:59.469321122Z 2026-12-09 10:09:59.468 UTC [1] LOG:  received fast shutdown request
+2026-12-09T10:09:59.473613161Z 2026-12-09 10:09:59.470 UTC [1] LOG:  aborting any active transactions
+2026-12-09T10:09:59.477270671Z 2026-12-09 10:09:59.477 UTC [1] LOG:  background worker "logical replication launcher" (PID 67) exited with exit code 1
+2026-12-09T10:09:59.486647114Z 2026-12-09 10:09:59.486 UTC [62] LOG:  checkpoint complete: wrote 978 buffers (6.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=96.589 s, sync=0.002 s, total=96.601 s; sync files=143, longest=0.001 s, average=0.001 s; distance=7131 kB, estimate=7131 kB; lsn=0/2008E38, redo lsn=0/2008E00
+2026-12-09T10:09:59.486849284Z 2026-12-09 10:09:59.486 UTC [62] LOG:  shutting down
+2026-12-09T10:09:59.488156064Z 2026-12-09 10:09:59.488 UTC [62] LOG:  checkpoint starting: shutdown immediate
+2026-12-09T10:09:59.493933677Z 2026-12-09 10:09:59.492 UTC [62] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.006 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=6418 kB; lsn=0/2008EB0, redo lsn=0/2008EB0
+2026-12-09T10:09:59.499945877Z 2026-12-09 10:09:59.498 UTC [1] LOG:  database system is shut down
+2026-12-09T10:16:40.500761061Z 
+2026-12-09T10:16:40.500805541Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-09T10:16:40.500811329Z 
+2026-12-09T10:16:40.540835400Z 2026-12-09 10:16:40.540 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-09T10:16:40.540956350Z 2026-12-09 10:16:40.540 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-09T10:16:40.540983102Z 2026-12-09 10:16:40.540 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-09T10:16:40.542740978Z 2026-12-09 10:16:40.542 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-09T10:16:40.546943932Z 2026-12-09 10:16:40.546 UTC [29] LOG:  database system was shut down at 2026-12-09 10:09:59 UTC
+2026-12-09T10:16:40.552312919Z 2026-12-09 10:16:40.552 UTC [1] LOG:  database system is ready to accept connections
+2026-12-09T10:21:40.647086029Z 2026-12-09 10:21:40.646 UTC [27] LOG:  checkpoint starting: time
+2026-12-09T10:21:42.365783954Z 2026-12-09 10:21:42.365 UTC [27] LOG:  checkpoint complete: wrote 20 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.707 s, sync=0.006 s, total=1.719 s; sync files=10, longest=0.003 s, average=0.001 s; distance=14 kB, estimate=14 kB; lsn=0/200C9A0, redo lsn=0/200C968
+=== container: dana-stage-postgres-1 ===
+2026-11-15T13:03:31.478170413Z 
+2026-11-15T13:03:31.478213685Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-11-15T13:03:31.478218876Z 
+2026-11-15T13:03:31.519072379Z 2026-11-15 13:03:31.518 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-11-15T13:03:31.519145369Z 2026-11-15 13:03:31.518 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-15T13:03:31.519185146Z 2026-11-15 13:03:31.518 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-15T13:03:31.522302709Z 2026-11-15 13:03:31.522 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-15T13:03:31.526240519Z 2026-11-15 13:03:31.526 UTC [30] LOG:  database system was shut down at 2026-11-15 13:03:02 UTC
+2026-11-15T13:03:31.532688334Z 2026-11-15 13:03:31.532 UTC [1] LOG:  database system is ready to accept connections
+2026-11-15T13:08:31.626186625Z 2026-11-15 13:08:31.625 UTC [28] LOG:  checkpoint starting: time
+2026-11-15T13:08:32.044225744Z 2026-11-15 13:08:32.043 UTC [28] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.404 s, sync=0.005 s, total=0.418 s; sync files=5, longest=0.004 s, average=0.001 s; distance=7 kB, estimate=7 kB; lsn=0/1A24FB0, redo lsn=0/1A24F78
+2026-11-25T11:28:04.147096899Z 2026-11-25 11:28:04.146 UTC [1] LOG:  received fast shutdown request
+2026-11-25T11:28:04.148211317Z 2026-11-25 11:28:04.148 UTC [1] LOG:  aborting any active transactions
+2026-11-25T11:28:04.150076256Z 2026-11-25 11:28:04.148 UTC [173197] FATAL:  terminating connection due to administrator command
+2026-11-25T11:28:04.150098258Z 2026-11-25 11:28:04.148 UTC [50] FATAL:  terminating connection due to administrator command
+2026-11-25T11:28:04.151626750Z 2026-11-25 11:28:04.151 UTC [1] LOG:  background worker "logical replication launcher" (PID 33) exited with exit code 1
+2026-11-25T11:28:04.155602358Z 2026-11-25 11:28:04.155 UTC [28] LOG:  shutting down
+2026-11-25T11:28:04.156699015Z 2026-11-25 11:28:04.156 UTC [28] LOG:  checkpoint starting: shutdown immediate
+2026-11-25T11:28:04.161651664Z 2026-11-25 11:28:04.161 UTC [28] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.007 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=7 kB; lsn=0/1A25060, redo lsn=0/1A25060
+2026-11-25T11:28:04.166084730Z 2026-11-25 11:28:04.165 UTC [1] LOG:  database system is shut down
+2026-11-25T15:07:25.569323578Z 
+2026-11-25T15:07:25.569358554Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-11-25T15:07:25.569365101Z 
+2026-11-25T15:07:25.594735037Z 2026-11-25 15:07:25.594 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-11-25T15:07:25.594868062Z 2026-11-25 15:07:25.594 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-25T15:07:25.594896220Z 2026-11-25 15:07:25.594 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-25T15:07:25.598089732Z 2026-11-25 15:07:25.598 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-25T15:07:25.602008680Z 2026-11-25 15:07:25.601 UTC [29] LOG:  database system was shut down at 2026-11-25 11:28:04 UTC
+2026-11-25T15:07:25.608863653Z 2026-11-25 15:07:25.608 UTC [1] LOG:  database system is ready to accept connections
+2026-11-25T15:12:25.701130579Z 2026-11-25 15:12:25.700 UTC [27] LOG:  checkpoint starting: time
+2026-11-25T15:12:25.713596311Z 2026-11-25 15:12:25.713 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.001 s, total=0.013 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1A25148, redo lsn=0/1A25110
+2026-12-01T07:59:56.258144071Z 2026-12-01 07:59:56.257 UTC [1] LOG:  received fast shutdown request
+2026-12-01T07:59:56.259561004Z 2026-12-01 07:59:56.259 UTC [1] LOG:  aborting any active transactions
+2026-12-01T07:59:56.261422099Z 2026-12-01 07:59:56.261 UTC [756117] FATAL:  terminating connection due to administrator command
+2026-12-01T07:59:56.262655116Z 2026-12-01 07:59:56.261 UTC [33] FATAL:  terminating connection due to administrator command
+2026-12-01T07:59:56.265662345Z 2026-12-01 07:59:56.265 UTC [1] LOG:  background worker "logical replication launcher" (PID 32) exited with exit code 1
+2026-12-01T07:59:56.268344786Z 2026-12-01 07:59:56.268 UTC [27] LOG:  shutting down
+2026-12-01T07:59:56.269821266Z 2026-12-01 07:59:56.269 UTC [27] LOG:  checkpoint starting: shutdown immediate
+2026-12-01T07:59:56.274718907Z 2026-12-01 07:59:56.274 UTC [27] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.007 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=0 kB; lsn=0/1A251F8, redo lsn=0/1A251F8
+2026-12-01T07:59:56.280323178Z 2026-12-01 07:59:56.280 UTC [1] LOG:  database system is shut down
+2026-12-01T08:02:46.654348797Z 
+2026-12-01T08:02:46.654373727Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-01T08:02:46.654377265Z 
+2026-12-01T08:02:46.673354524Z 2026-12-01 08:02:46.673 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-01T08:02:46.673361018Z 2026-12-01 08:02:46.673 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-01T08:02:46.673363327Z 2026-12-01 08:02:46.673 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-01T08:02:46.675071834Z 2026-12-01 08:02:46.675 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-01T08:02:46.678373468Z 2026-12-01 08:02:46.678 UTC [29] LOG:  database system was shut down at 2026-12-01 07:59:56 UTC
+2026-12-01T08:02:46.684304422Z 2026-12-01 08:02:46.684 UTC [1] LOG:  database system is ready to accept connections
+2026-12-01T08:07:46.778155687Z 2026-12-01 08:07:46.777 UTC [27] LOG:  checkpoint starting: time
+2026-12-01T08:07:46.787179107Z 2026-12-01 08:07:46.786 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.009 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1A252E0, redo lsn=0/1A252A8
+2026-12-09T10:09:59.478257526Z 2026-12-09 10:09:59.477 UTC [1] LOG:  received fast shutdown request
+2026-12-09T10:09:59.480801418Z 2026-12-09 10:09:59.479 UTC [1] LOG:  aborting any active transactions
+2026-12-09T10:09:59.480835255Z 2026-12-09 10:09:59.479 UTC [363076] FATAL:  terminating connection due to administrator command
+2026-12-09T10:09:59.480840941Z 2026-12-09 10:09:59.479 UTC [33] FATAL:  terminating connection due to administrator command
+2026-12-09T10:09:59.484673771Z 2026-12-09 10:09:59.483 UTC [1] LOG:  background worker "logical replication launcher" (PID 32) exited with exit code 1
+2026-12-09T10:09:59.484700525Z 2026-12-09 10:09:59.483 UTC [27] LOG:  shutting down
+2026-12-09T10:09:59.484847760Z 2026-12-09 10:09:59.484 UTC [27] LOG:  checkpoint starting: shutdown immediate
+2026-12-09T10:09:59.492838667Z 2026-12-09 10:09:59.492 UTC [27] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.009 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=0 kB; lsn=0/1A25390, redo lsn=0/1A25390
+2026-12-09T10:09:59.497997696Z 2026-12-09 10:09:59.497 UTC [1] LOG:  database system is shut down
+2026-12-09T10:16:40.896745726Z 
+2026-12-09T10:16:40.896791777Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-09T10:16:40.896797132Z 
+2026-12-09T10:16:40.937079288Z 2026-12-09 10:16:40.936 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-09T10:16:40.937124668Z 2026-12-09 10:16:40.936 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-09T10:16:40.937130882Z 2026-12-09 10:16:40.936 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-09T10:16:40.939599872Z 2026-12-09 10:16:40.939 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-09T10:16:40.943812167Z 2026-12-09 10:16:40.943 UTC [29] LOG:  database system was shut down at 2026-12-09 10:09:59 UTC
+2026-12-09T10:16:40.949934437Z 2026-12-09 10:16:40.949 UTC [1] LOG:  database system is ready to accept connections
+2026-12-09T10:21:41.043813237Z 2026-12-09 10:21:41.043 UTC [27] LOG:  checkpoint starting: time
+2026-12-09T10:21:41.054489984Z 2026-12-09 10:21:41.054 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.011 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1A25478, redo lsn=0/1A25440
+=== container: pgvector-kb-prod ===
+2026-11-12T11:00:43.302358936Z 
+2026-11-12T11:00:43.302413371Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-11-12T11:00:43.302419394Z 
+2026-11-12T11:00:43.562560397Z 2026-11-12 11:00:43.562 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-11-12T11:00:43.562600421Z 2026-11-12 11:00:43.562 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-12T11:00:43.562605604Z 2026-11-12 11:00:43.562 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-12T11:00:43.566677239Z 2026-11-12 11:00:43.566 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-12T11:00:43.572204687Z 2026-11-12 11:00:43.571 UTC [35] LOG:  database system was shut down at 2026-11-12 10:42:44 UTC
+2026-11-12T11:00:43.581719067Z 2026-11-12 11:00:43.581 UTC [1] LOG:  database system is ready to accept connections
+2026-11-12T11:05:43.573650673Z 2026-11-12 11:05:43.572 UTC [33] LOG:  checkpoint starting: time
+2026-11-12T11:05:43.853128971Z 2026-11-12 11:05:43.852 UTC [33] LOG:  checkpoint complete: wrote 5 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.266 s, sync=0.005 s, total=0.281 s; sync files=3, longest=0.003 s, average=0.002 s; distance=4 kB, estimate=4 kB; lsn=0/73E27C28, redo lsn=0/73E27BF0
+2026-11-25T11:28:04.147059177Z 2026-11-25 11:28:04.146 UTC [1] LOG:  received fast shutdown request
+2026-11-25T11:28:04.148277801Z 2026-11-25 11:28:04.148 UTC [1] LOG:  aborting any active transactions
+2026-11-25T11:28:04.151244341Z 2026-11-25 11:28:04.151 UTC [1] LOG:  background worker "logical replication launcher" (PID 38) exited with exit code 1
+2026-11-25T11:28:04.151357872Z 2026-11-25 11:28:04.151 UTC [33] LOG:  shutting down
+2026-11-25T11:28:04.152508844Z 2026-11-25 11:28:04.152 UTC [33] LOG:  checkpoint starting: shutdown immediate
+2026-11-25T11:28:04.195735295Z 2026-11-25 11:28:04.195 UTC [33] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.036 s, sync=0.002 s, total=0.045 s; sync files=3, longest=0.002 s, average=0.001 s; distance=0 kB, estimate=3 kB; lsn=0/73E27CD8, redo lsn=0/73E27CD8
+2026-11-25T11:28:04.254340434Z 2026-11-25 11:28:04.254 UTC [1] LOG:  database system is shut down
+2026-11-25T15:07:25.207515248Z 
+2026-11-25T15:07:25.207540246Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-11-25T15:07:25.207543068Z 
+2026-11-25T15:07:25.436943271Z 2026-11-25 15:07:25.436 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-11-25T15:07:25.437278988Z 2026-11-25 15:07:25.437 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-25T15:07:25.437302562Z 2026-11-25 15:07:25.437 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-25T15:07:25.439726386Z 2026-11-25 15:07:25.439 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-25T15:07:25.444924510Z 2026-11-25 15:07:25.444 UTC [29] LOG:  database system was shut down at 2026-11-25 11:28:04 UTC
+2026-11-25T15:07:25.456340858Z 2026-11-25 15:07:25.456 UTC [1] LOG:  database system is ready to accept connections
+2026-11-25T15:12:25.447204604Z 2026-11-25 15:12:25.446 UTC [27] LOG:  checkpoint starting: time
+2026-11-25T15:12:25.523747365Z 2026-11-25 15:12:25.523 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.066 s, sync=0.002 s, total=0.077 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/73E27DC0, redo lsn=0/73E27D88
+2026-12-01T07:59:56.250710419Z 2026-12-01 07:59:56.250 UTC [1] LOG:  received fast shutdown request
+2026-12-01T07:59:56.256381043Z 2026-12-01 07:59:56.252 UTC [1] LOG:  aborting any active transactions
+2026-12-01T07:59:56.262650097Z 2026-12-01 07:59:56.262 UTC [1] LOG:  background worker "logical replication launcher" (PID 32) exited with exit code 1
+2026-12-01T07:59:56.262757047Z 2026-12-01 07:59:56.262 UTC [27] LOG:  shutting down
+2026-12-01T07:59:56.263984854Z 2026-12-01 07:59:56.263 UTC [27] LOG:  checkpoint starting: shutdown immediate
+2026-12-01T07:59:56.313381470Z 2026-12-01 07:59:56.313 UTC [27] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.041 s, sync=0.001 s, total=0.051 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=0 kB; lsn=0/73E27E70, redo lsn=0/73E27E70
+2026-12-01T07:59:56.369315593Z 2026-12-01 07:59:56.368 UTC [1] LOG:  database system is shut down
+2026-12-01T08:02:45.681000027Z 
+2026-12-01T08:02:45.681028755Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-01T08:02:45.681031906Z 
+2026-12-01T08:02:46.035545033Z 2026-12-01 08:02:46.035 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-01T08:02:46.035925494Z 2026-12-01 08:02:46.035 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-01T08:02:46.035943284Z 2026-12-01 08:02:46.035 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-01T08:02:46.037833912Z 2026-12-01 08:02:46.037 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-01T08:02:46.042037338Z 2026-12-01 08:02:46.041 UTC [29] LOG:  database system was shut down at 2026-12-01 07:59:56 UTC
+2026-12-01T08:02:46.051982887Z 2026-12-01 08:02:46.051 UTC [1] LOG:  database system is ready to accept connections
+2026-12-01T08:07:46.126048497Z 2026-12-01 08:07:46.125 UTC [27] LOG:  checkpoint starting: time
+2026-12-01T08:07:46.194638995Z 2026-12-01 08:07:46.194 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.060 s, sync=0.002 s, total=0.070 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/73E27F58, redo lsn=0/73E27F20
+2026-12-09T10:09:59.473654294Z 2026-12-09 10:09:59.470 UTC [1] LOG:  received fast shutdown request
+2026-12-09T10:09:59.473668944Z 2026-12-09 10:09:59.471 UTC [1] LOG:  aborting any active transactions
+2026-12-09T10:09:59.475918456Z 2026-12-09 10:09:59.475 UTC [1] LOG:  background worker "logical replication launcher" (PID 32) exited with exit code 1
+2026-12-09T10:09:59.481631809Z 2026-12-09 10:09:59.481 UTC [27] LOG:  shutting down
+2026-12-09T10:09:59.484679910Z 2026-12-09 10:09:59.482 UTC [27] LOG:  checkpoint starting: shutdown immediate
+2026-12-09T10:09:59.527825263Z 2026-12-09 10:09:59.527 UTC [27] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.039 s, sync=0.001 s, total=0.047 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=0 kB; lsn=0/73E28020, redo lsn=0/73E28020
+2026-12-09T10:09:59.585382149Z 2026-12-09 10:09:59.585 UTC [1] LOG:  database system is shut down
+2026-12-09T10:16:39.570797089Z 
+2026-12-09T10:16:39.570819920Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-09T10:16:39.570823122Z 
+2026-12-09T10:16:39.875952549Z 2026-12-09 10:16:39.875 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-09T10:16:39.876159371Z 2026-12-09 10:16:39.875 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-09T10:16:39.876189205Z 2026-12-09 10:16:39.875 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-09T10:16:39.877728679Z 2026-12-09 10:16:39.877 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-09T10:16:39.881816066Z 2026-12-09 10:16:39.881 UTC [29] LOG:  database system was shut down at 2026-12-09 10:09:59 UTC
+2026-12-09T10:16:39.892192330Z 2026-12-09 10:16:39.891 UTC [1] LOG:  database system is ready to accept connections
+2026-12-09T10:21:39.978467809Z 2026-12-09 10:21:39.977 UTC [27] LOG:  checkpoint starting: time
+2026-12-09T10:21:40.060558459Z 2026-12-09 10:21:40.060 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.070 s, sync=0.002 s, total=0.083 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/73E28108, redo lsn=0/73E280D0
+
+=== DVC logs (knowledgebase versioning) ===
+--- DVC dir: /splunk-data/production/Work_Credit-RAG_Phase1/components/knowledgebase ---
+total 232
+drwxr-xr-x  9 root root  4096 Nov 12 09:36 .
+drwxr-xr-x 10 root root  4096 Nov 12 04:36 ..
+drwxr-xr-x  3 root root  4096 Nov 11 05:38 .agent
+-rw-r--r--  1 root root   661 Nov 11 05:38 apply_conservative.py
+drwxr-xr-x  6 root root  4096 Nov 11 05:38 archive
+-rw-r--r--  1 root root   563 Nov 11 05:38 debug_tsv.py
+drwxr-xr-x  4 root root  4096 Nov 11 05:38 docs
+-rw-r--r--  1 root root    52 Nov 11 05:32 .git
+drwxr-xr-x  3 root root  4096 Nov 11 05:38 .github
+-rw-r--r--  1 root root   835 Nov 11 05:38 .gitignore
+-rw-r--r--  1 root root   111 Nov 11 05:38 .gitmodules
+-rw-r--r--  1 root root 70427 Nov 11 05:38 KB_ARCHITECTURE.md
+drwxr-xr-x 14 root root  4096 Nov 12 09:36 kb-manager
+drwxr-xr-x  5 root root  4096 Nov 12 09:36 kb-source
+-rw-r--r--  1 root root   536 Nov 11 05:38 .mcp.json
+-rw-r--r--  1 root root    74 Nov 11 05:38 opencode.json
+-rw-r--r--  1 root root 26152 Nov 11 05:38 prismal_architecture.svg
+-rw-r--r--  1 root root 33451 Nov 12 11:13 README.md
+-rw-r--r--  1 root root 18515 Nov 11 05:38 retrieval-evaluation-research.md
+drwxr-xr-x  2 root root  4096 Nov 11 05:38 scripts
+-rw-r--r--  1 root root  6528 Nov 11 05:38 SKILL.md
+-rw-r--r--  1 root root   232 Nov 11 05:38 start_guardrails.py</pre>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">📄 matrix.tsv <span class="arrow"></span></div>
+      <div class="collapsible-content" id="log-matrix_tsv">
+        <pre>port	service	http_code	body_preview
+9000	manager	000	
+8000	kb	200	
+8200	guardrails	200	
+8100	orchestrator	200	
+3000	trace-collector	000	
+3001	langfuse	000	
+13000	webui	200	
+8085	jenkins	200	
+8088	service:8088	200	
+8010	service:8010	000	
+8001	service:8001	200	
+8002	service:8002	200	
+8003	service:8003	200	
+18000	gemma	200	
+18100	service:18100	200	
+18200	service:18200	200	
+13100	service:13100	200	</pre>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">📄 restart.log <span class="arrow"></span></div>
+      <div class="collapsible-content" id="log-restart_log">
+        <pre>Restart attempt at 2026-12-10T03:39:55Z
+Machine type: production_gpu
+Detected stack mode: compose
+
+--- Production GPU mode: compose stack restart ---
+Bringing up compose stack dana-prod with /splunk-data/production/Work_Credit-RAG_Phase1/deploy/compose/.env.prod
+ Container dana-prod-redis-1 Recreate 
+ Container dana-prod-tracing-1 Recreate 
+ Container dana-prod-guardrails-1 Recreate 
+ Container dana-prod-postgres-1 Recreate 
+ Container dana-prod-postgres-1 Recreated 
+ Container dana-prod-redis-1 Recreated 
+ Container dana-prod-guardrails-1 Recreated 
+ Container dana-prod-tracing-1 Recreated 
+ Container dana-prod-redis-1 Starting 
+ Container dana-prod-guardrails-1 Starting 
+ Container dana-prod-postgres-1 Starting 
+ Container dana-prod-tracing-1 Starting 
+Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint dana-prod-postgres-1 (6d36bd652e1a4977e57b5fd4e3991e2a66495607ea61e8018100b478bdfea3cb): Bind for 0.0.0.0:15432 failed: port is already allocated
+[1;33m[WARN][0m compose up returned non-zero
+ Container dana-jenkins-prod Running 
+[0;32m[OK][0m   jenkins compose up succeeded
+prod-postgres-1 (6d36bd652e1a4977e57b5fd4e3991e2a66495607ea61e8018100b478bdfea3cb): Bind for 0.0.0.0:15432 failed: port is already allocated
+ Container dana-jenkins-prod Running </pre>
+      </div>
+    </div>
+    <div class="collapsible">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">📄 run.log <span class="arrow"></span></div>
+      <div class="collapsible-content" id="log-run_log">
+        <pre>
+[0;36m======================================================================[0m
+[0;36m  GPU Full Recovery Report — 20261210T033942Z-ai-gpu1[0m
+[0;36m======================================================================[0m
+  Host:        ai-gpu1
+  Repo:        /splunk-data/production/Work_Credit-RAG_Phase1
+  Server-setup: /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup
+  Output:      /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1
+  Root:        no
+  Push:        enabled
+  Restart:     enabled
+  Screenshot:  enabled
+[0;36m======================================================================[0m
+
+[0;32m[OK][0m   Running as root — full access to docker, journalctl, bash history
+[0;32m[OK][0m   Running as root — full access to docker, journalctl, bash history
+[0;32m[OK][0m   machine type from GPU_MACHINE_TYPE: production_gpu
+[0;32m[OK][0m   machine type from GPU_MACHINE_TYPE: production_gpu
+
+[0;36m[██████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  15%  Collecting host metadata
+[0;34m[INFO][0m Step 3/20: Collecting host metadata
+[0;34m[INFO][0m Step 3/20: Collecting host metadata
+[0;32m[OK][0m   host metadata -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/meta/host_metadata.txt
+[0;32m[OK][0m   host metadata -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/meta/host_metadata.txt
+
+[0;36m[████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  20%  Collecting all git commits (last 3 days)
+[0;34m[INFO][0m Step 4/20: Collecting all git commits (last 3 days)
+[0;34m[INFO][0m Step 4/20: Collecting all git commits (last 3 days)
+[0;32m[OK][0m   umbrella commits -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/commits/umbrella_commits.txt
+[0;32m[OK][0m   umbrella commits -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/commits/umbrella_commits.txt
+
+[0;36m[██████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  25%  Collecting shell command history (last 3 days)
+[0;34m[INFO][0m Step 5/20: Collecting shell command history (last 3 days)
+[0;34m[INFO][0m Step 5/20: Collecting shell command history (last 3 days)
+[0;32m[OK][0m   shell history -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/commands/shell_history.txt
+[0;32m[OK][0m   shell history -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/commands/shell_history.txt
+
+[0;36m[████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  30%  Collecting all container logs
+[0;34m[INFO][0m Step 6/20: Collecting all container logs
+[0;34m[INFO][0m Step 6/20: Collecting all container logs
+[0;32m[OK][0m   collected logs from 46 containers
+[0;32m[OK][0m   collected logs from 46 containers
+
+[0;36m[██████████████░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  35%  Collecting database and DVC logs
+[0;34m[INFO][0m Step 7/20: Collecting database and DVC logs
+[0;34m[INFO][0m Step 7/20: Collecting database and DVC logs
+[0;32m[OK][0m   database and dvc logs -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/logs/database_and_dvc.log
+[0;32m[OK][0m   database and dvc logs -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/logs/database_and_dvc.log
+
+[0;36m[████████████████░░░░░░░░░░░░░░░░░░░░░░░░][0m  40%  Collecting host /tmp logs
+[0;34m[INFO][0m Step 8/20: Collecting host /tmp logs
+[0;34m[INFO][0m Step 8/20: Collecting host /tmp logs
+[0;32m[OK][0m   collected 12 host log files
+[0;32m[OK][0m   collected 12 host log files
+
+[0;36m[██████████████████░░░░░░░░░░░░░░░░░░░░░░][0m  45%  Collecting builds and runs
+[0;34m[INFO][0m Step 9/20: Collecting builds and runs
+[0;34m[INFO][0m Step 9/20: Collecting builds and runs
+[0;32m[OK][0m   builds/runs -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/builds/builds_and_runs.txt
+[0;32m[OK][0m   builds/runs -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/builds/builds_and_runs.txt
+
+[0;36m[████████████████████░░░░░░░░░░░░░░░░░░░░][0m  50%  Collecting knowledgebase details
+[0;34m[INFO][0m Step 10/20: Collecting knowledgebase details
+[0;34m[INFO][0m Step 10/20: Collecting knowledgebase details
+[0;32m[OK][0m   kb version probe -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/kb/kb_version.json (verdict: match)
+[0;32m[OK][0m   kb version probe -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/kb/kb_version.json (verdict: match)
+[0;32m[OK][0m   knowledgebase details -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/kb/kb_details.txt
+[0;32m[OK][0m   knowledgebase details -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/kb/kb_details.txt
+
+[0;36m[██████████████████████░░░░░░░░░░░░░░░░░░][0m  55%  Attempting service restart
+[0;34m[INFO][0m Step 11/20: Attempting service restart
+[0;34m[INFO][0m Step 11/20: Attempting service restart
+[1;33m[WARN][0m compose up returned non-zero
+[0;32m[OK][0m   jenkins compose up succeeded
+[0;32m[OK][0m   restart log -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/restart/restart.log
+[0;32m[OK][0m   restart log -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/restart/restart.log
+--- Post-restart processes ---
+root        6428  0.2  0.0  58280 49144 ?        Ss   Dec09   2:52 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+root        6447  0.9  0.0 4250176 345916 ?      Ssl  Dec09   9:35 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root        6602  0.2  0.0  58616 49804 ?        Ss   Dec09   3:05 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999         6674  0.0  0.0 220368 29368 ?        Ss   Dec09   0:23 postgres
+999         6681  0.0  0.0 17247808 366892 ?     Ss   Dec09   0:04 postgres
+999         6714  0.0  0.0 220368 29328 ?        Ss   Dec09   0:22 postgres
+root        6750  0.0  0.0   2564  1420 ?        Ss   Dec09   0:03 /usr/bin/tini -- /usr/local/bin/jenkins.sh
+999         7525  0.0  0.0 17247940 139036 ?     Ss   Dec09   0:00 postgres: checkpointer 
+999         7526  0.0  0.0 17247964 137460 ?     Ss   Dec09   0:00 postgres: background writer 
+999         7528  0.0  0.0 17247808 22692 ?      Ss   Dec09   0:00 postgres: walwriter 
+999         7529  0.0  0.0 17249404 9384 ?       Ss   Dec09   0:00 postgres: autovacuum launcher 
+999         7530  0.0  0.0 17249392 8504 ?       Ss   Dec09   0:00 postgres: logical replication launcher 
+root        7709  0.4  0.0 42851800 836412 ?     Sl   Dec09   4:49 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
+999         7937  0.0  0.0 220500  9628 ?        Ss   Dec09   0:00 postgres: checkpointer 
+999         7938  0.0  0.0 220524  7740 ?        Ss   Dec09   0:00 postgres: background writer 
+999         7942  0.0  0.0 220368 10352 ?        Ss   Dec09   0:00 postgres: walwriter 
+999         7943  0.0  0.0 221964  9244 ?        Ss   Dec09   0:01 postgres: autovacuum launcher 
+999         7945  0.0  0.0 221952  8332 ?        Ss   Dec09   0:00 postgres: logical replication launcher 
+999         8128  0.0  0.0 220500  8752 ?        Ss   Dec09   0:00 postgres: checkpointer 
+999         8129  0.0  0.0 220524  7248 ?        Ss   Dec09   0:00 postgres: background writer 
+999         8131  0.0  0.0 220368 10256 ?        Ss   Dec09   0:00 postgres: walwriter 
+999         8132  0.0  0.0 221964  9040 ?        Ss   Dec09   0:01 postgres: autovacuum launcher 
+999         8133  0.0  0.0 221952  8564 ?        Ss   Dec09   0:00 postgres: logical replication launcher 
+999         8397  0.0  0.0 225728 19972 ?        Ss   Dec09   0:04 postgres: postgres kb_manager 172.30.101.7(60606) idle
+999        18269  0.0  0.0 225920 28804 ?        Ss   Dec09   0:25 postgres: postgres kb_manager 172.30.1.6(35046) idle
+999       422997  0.0  0.0 225804 28476 ?        Ss   Dec09   0:19 postgres: postgres kb_manager 172.30.1.6(57978) idle
+[0;32m[OK][0m   post-restart process check
+[0;32m[OK][0m   post-restart process check
+
+[0;36m[████████████████████████░░░░░░░░░░░░░░░░][0m  60%  Testing all service endpoints (curl health matrix)
+[0;34m[INFO][0m Step 12/20: Testing all service endpoints (curl health matrix)
+[0;34m[INFO][0m Step 12/20: Testing all service endpoints (curl health matrix)
+[1;33m[WARN][0m WebUI container is UP but does NOT publish :13000 — started without the port overlay
+[1;33m[WARN][0m WebUI container is UP but does NOT publish :13000 — started without the port overlay
+[1;33m[WARN][0m   fix: docker compose -p dana-local -f deploy/compose/compose.base.yml -f deploy/compose/compose.local.yml up -d
+[1;33m[WARN][0m   fix: docker compose -p dana-local -f deploy/compose/compose.base.yml -f deploy/compose/compose.local.yml up -d
+
+[0;36m[██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m   5%  probing port 90009000	manager	000	
+
+[0;36m[████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  11%  probing port 80008000	kb	200	
+[0;32m[OK][0m   :8000 (kb) up
+[0;32m[OK][0m   :8000 (kb) up
+
+[0;36m[███████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  17%  probing port 82008200	guardrails	200	
+[0;32m[OK][0m   :8200 (guardrails) up
+[0;32m[OK][0m   :8200 (guardrails) up
+
+[0;36m[█████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  23%  probing port 81008100	orchestrator	200	
+[0;32m[OK][0m   :8100 (orchestrator) up
+[0;32m[OK][0m   :8100 (orchestrator) up
+
+[0;36m[███████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  29%  probing port 30003000	trace-collector	000	
+
+[0;36m[██████████████░░░░░░░░░░░░░░░░░░░░░░░░░░][0m  35%  probing port 30013001	langfuse	000	
+
+[0;36m[████████████████░░░░░░░░░░░░░░░░░░░░░░░░][0m  41%  probing port 1300013000	webui	200	
+[0;32m[OK][0m   webui :13000 up
+[0;32m[OK][0m   webui :13000 up
+
+[0;36m[██████████████████░░░░░░░░░░░░░░░░░░░░░░][0m  47%  probing port 80858085	jenkins	200	
+[0;32m[OK][0m   jenkins :8085 up
+[0;32m[OK][0m   jenkins :8085 up
+
+[0;36m[█████████████████████░░░░░░░░░░░░░░░░░░░][0m  52%  probing port 80888088	service:8088	200	
+
+[0;36m[███████████████████████░░░░░░░░░░░░░░░░░][0m  58%  probing port 80108010	service:8010	000	
+
+[0;36m[█████████████████████████░░░░░░░░░░░░░░░][0m  64%  probing port 80018001	service:8001	200	
+
+[0;36m[████████████████████████████░░░░░░░░░░░░][0m  70%  probing port 80028002	service:8002	200	
+
+[0;36m[██████████████████████████████░░░░░░░░░░][0m  76%  probing port 80038003	service:8003	200	
+
+[0;36m[████████████████████████████████░░░░░░░░][0m  82%  probing port 1800018000	gemma	200	
+
+[0;36m[███████████████████████████████████░░░░░][0m  88%  probing port 1810018100	service:18100	200	
+
+[0;36m[█████████████████████████████████████░░░][0m  94%  probing port 1820018200	service:18200	200	
+
+[0;36m[████████████████████████████████████████][0m 100%  probing port 1310013100	service:13100	200	
+
+{"status":"ready","dependencies":[{"name":"knowledgebase","status":"ready","url":"http://kb:8000","error":null},{"name":"guardrails","status":"ready","url":"http://guardrails:8200","error":null}]}
+{"status":"ready","nemo_config_loaded":true,"upstream_reachable":false,"policy_version":"mvp-1"}
+
+[0;36m[██████████████████████████░░░░░░░░░░░░░░][0m  65%  Running E2E random KB FAQ QA (10) + latency metrics
+[0;34m[INFO][0m Step 13/20: Running E2E random KB FAQ QA (10) + latency metrics
+[0;34m[INFO][0m Step 13/20: Running E2E random KB FAQ QA (10) + latency metrics
+[qa] 1/10: مدیرعامل شرکت اعتبارسنجی ایران کیست؟
+[qa] 2/10: آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟
+[qa] 3/10: شرکت اعتبارسنجی ایران را معرفی کن.
+[qa] 4/10: چگونه با شرکت اعتبارسنجی ایران تماس بگیرم؟
+[qa] 5/10: چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟
+[qa] 6/10: مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟
+[qa] 7/10: اطلاعات موجود در گزارش اعتباری هر چند وقت یک‌بار به روزرسانی می‌شوند؟
+[qa] 8/10: اقساط یکی از وام های من در گزارش اعتباری یافت نمی شود. چه اقدامی انجام دهم؟
+[qa] 9/10: جدیدا وام گرفته ام. امتیازم چطور می شود؟
+[qa] 10/10: آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟
+[qa] done passed=10/10 seed=1796874030 e2e_p50=10318.4ms
+[0;32m[OK][0m   random KB QA batch passed
+[0;32m[OK][0m   random KB QA batch passed
+
+[0;36m[████████████████████████████░░░░░░░░░░░░][0m  70%  Capturing headless screenshots
+[0;34m[INFO][0m Step 14/20: Capturing headless screenshots
+[0;34m[INFO][0m Step 14/20: Capturing headless screenshots
+[0;32m[OK][0m   browser for screenshots: chromium
+[0;32m[OK][0m   browser for screenshots: chromium
+[0;32m[OK][0m   shot kb-manager-docs (playwright)
+[0;32m[OK][0m   shot kb-manager-docs (playwright)
+[0;32m[OK][0m   shot orch-docs (playwright)
+[0;32m[OK][0m   shot orch-docs (playwright)
+[0;32m[OK][0m   shot guard-docs (playwright)
+[0;32m[OK][0m   shot guard-docs (playwright)
+[1;33m[WARN][0m no browser for webui-home — wrote URL stub
+[1;33m[WARN][0m no browser for webui-home — wrote URL stub
+[0;32m[OK][0m   shot webui-alt (playwright)
+[0;32m[OK][0m   shot webui-alt (playwright)
+[0;32m[OK][0m   shot jenkins-login (playwright)
+[0;32m[OK][0m   shot jenkins-login (playwright)
+[1;33m[WARN][0m no browser for manager-ui — wrote URL stub
+[1;33m[WARN][0m no browser for manager-ui — wrote URL stub
+[1;33m[WARN][0m no browser for manager-docs — wrote URL stub
+[1;33m[WARN][0m no browser for manager-docs — wrote URL stub
+[0;32m[OK][0m   shot gemma-docs (playwright)
+[0;32m[OK][0m   shot gemma-docs (playwright)
+
+[0;36m[██████████████████████████████░░░░░░░░░░][0m  75%  Screenshot gallery (Jenkins login + UIs, 10s delay)
+[0;34m[INFO][0m Step 15/20: Screenshot gallery (Jenkins login + UIs, 10s delay)
+[0;34m[INFO][0m Step 15/20: Screenshot gallery (Jenkins login + UIs, 10s delay)
+[shot] jenkins-status: OK via playwright (http://127.0.0.1:8085/login)
+Traceback (most recent call last):
+  File "/splunk-data/production/Work_Credit-RAG_Phase1/scripts/monitor/shoot_gallery.py", line 266, in &lt;module&gt;
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/splunk-data/production/Work_Credit-RAG_Phase1/scripts/monitor/shoot_gallery.py", line 248, in main
+    ok = chrome_shot(chrome, url, dest, int(max(args.delay, 8) * 1000))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/splunk-data/production/Work_Credit-RAG_Phase1/scripts/monitor/shoot_gallery.py", line 67, in chrome_shot
+    subprocess.run(cmd, capture_output=True, text=True, timeout=90)
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/usr/local/bin/chromium', '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--user-data-dir=/splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/screenshots/.chrome-profile-kb-manager-docs', '--window-size=1400,900', '--virtual-time-budget=10000', '--screenshot=/splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/screenshots/kb-manager-docs.png', 'http://127.0.0.1:8000/docs']' timed out after 90 seconds
+[1;33m[WARN][0m screenshot gallery had failures (stubs written)
+[1;33m[WARN][0m screenshot gallery had failures (stubs written)
+total 844
+drwxr-xr-x 11 root root   4096 Dec 10 03:55 .
+drwxr-xr-x 15 root root   4096 Dec 10 03:39 ..
+drwxr-xr-x  2 root root   4096 Dec 10 03:48 .chrome-profile-gemma-docs
+drwxr-xr-x  2 root root   4096 Dec 10 03:45 .chrome-profile-guard-docs
+drwxr-xr-x  2 root root   4096 Dec 10 03:48 .chrome-profile-jenkins-login
+drwxr-xr-x  2 root root   4096 Dec 10 03:42 .chrome-profile-kb-manager-docs
+drwxr-xr-x  2 root root   4096 Dec 10 03:48 .chrome-profile-manager-docs
+drwxr-xr-x  2 root root   4096 Dec 10 03:48 .chrome-profile-manager-ui
+drwxr-xr-x  2 root root   4096 Dec 10 03:43 .chrome-profile-orch-docs
+drwxr-xr-x  2 root root   4096 Dec 10 03:48 .chrome-profile-webui-alt
+drwxr-xr-x  2 root root   4096 Dec 10 03:47 .chrome-profile-webui-home
+-rw-r--r--  1 root root   4542 Dec 10 03:50 gemma-docs.chrome.log
+-rw-r--r--  1 root root   5738 Dec 10 03:51 gemma-docs.png
+-rw-r--r--  1 root root      0 Dec 10 03:50 gemma-docs.py.log
+-rw-r--r--  1 root root   4542 Dec 10 03:46 guard-docs.chrome.log
+-rw-r--r--  1 root root   5738 Dec 10 03:47 guard-docs.png
+-rw-r--r--  1 root root      0 Dec 10 03:46 guard-docs.py.log
+-rw-r--r--  1 root root   4548 Dec 10 03:48 jenkins-login.chrome.log
+-rw-r--r--  1 root root 492327 Dec 10 03:48 jenkins-login.png
+-rw-r--r--  1 root root      0 Dec 10 03:48 jenkins-login.py.log
+-rw-r--r--  1 root root  51426 Dec 10 03:51 jenkins-status.png
+-rw-r--r--  1 root root   4552 Dec 10 03:42 kb-manager-docs.chrome.log
+-rw-r--r--  1 root root   5738 Dec 10 03:53 kb-manager-docs.png
+-rw-r--r--  1 root root     22 Dec 10 03:53 kb-manager-docs.py.log
+-rw-r--r--  1 root root      0 Dec 10 03:55 listing.txt
+-rw-r--r--  1 root root   4386 Dec 10 03:48 manager-docs.chrome.log
+-rw-r--r--  1 root root    193 Dec 10 03:48 manager-docs.py.log
+-rw-r--r--  1 root root     27 Dec 10 03:48 manager-docs.url.txt
+-rw-r--r--  1 root root   4384 Dec 10 03:48 manager-ui.chrome.log
+-rw-r--r--  1 root root    185 Dec 10 03:48 manager-ui.py.log
+-rw-r--r--  1 root root     23 Dec 10 03:48 manager-ui.url.txt
+-rw-r--r--  1 root root   4540 Dec 10 03:45 orch-docs.chrome.log
+-rw-r--r--  1 root root   5738 Dec 10 03:45 orch-docs.png
+-rw-r--r--  1 root root      0 Dec 10 03:45 orch-docs.py.log
+-rw-r--r--  1 root root   4540 Dec 10 03:48 webui-alt.chrome.log
+-rw-r--r--  1 root root 132987 Dec 10 03:48 webui-alt.png
+-rw-r--r--  1 root root      0 Dec 10 03:48 webui-alt.py.log
+-rw-r--r--  1 root root   4542 Dec 10 03:47 webui-home.chrome.log
+-rw-r--r--  1 root root    165 Dec 10 03:48 webui-home.py.log
+-rw-r--r--  1 root root     24 Dec 10 03:48 webui-home.url.txt
+
+[0;36m[████████████████████████████████░░░░░░░░][0m  80%  Host inventory + Jenkins status
+[0;34m[INFO][0m Step 16/20: Host inventory + Jenkins status
+[0;34m[INFO][0m Step 16/20: Host inventory + Jenkins status
+[host] ports_open=13/18 gpus=2
+[jenkins] status=DEGRADED healthy=False reasons=['stale_images:rag-kb:local,rag-orchestrator:local,rag-guardrails:local,rag-webui:dana,rag-tracing:local,dana-jenkins:lts', 'last_build_FAILURE', 'docker_compose_build_failed', 'jenkins_result_failure'] forensics=['docker_compose_build_failed', 'jenkins_result_failure']
+[1;33m[WARN][0m jenkins_status reported degraded (recorded anyway)
+[1;33m[WARN][0m jenkins_status reported degraded (recorded anyway)
+[webui-watch] pinned=2b4674ecb414 tip=ad2544eb7add ahead=1
+[webui-watch] jenkins multibranch_scan=302 ahead=1
+
+[0;36m[██████████████████████████████████░░░░░░][0m  85%  Collecting command/shutdown/reboot/user metadata
+[0;34m[INFO][0m Step 17/20: Collecting command/shutdown/reboot/user metadata
+[0;34m[INFO][0m Step 17/20: Collecting command/shutdown/reboot/user metadata
+[0;32m[OK][0m   command/shutdown/reboot/user metadata -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/logs/command_shutdown_reboot_user.log
+[0;32m[OK][0m   command/shutdown/reboot/user metadata -&gt; /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/logs/command_shutdown_reboot_user.log
+
+[0;36m[████████████████████████████████████░░░░][0m  90%  Writing REPORT.md
+[0;34m[INFO][0m Step 18/20: Writing REPORT.md
+[0;34m[INFO][0m Step 18/20: Writing REPORT.md
+[0;32m[OK][0m   wrote /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/REPORT.md
+[0;32m[OK][0m   wrote /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261210T033942Z-ai-gpu1/REPORT.md
+
+[0;36m[██████████████████████████████████████░░][0m  95%  Generating HTML dashboard
+[0;34m[INFO][0m Step 19/20: Generating HTML dashboard
+[0;34m[INFO][0m Step 19/20: Generating HTML dashboard</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Screenshots Section -->
+<div class="section">
+  <div class="card">
+    <h2>📸 Screenshots</h2>
+    <div class="screenshot-grid">
+      <div class="screenshot-item"><img src="screenshots/gemma-docs.png" alt="gemma-docs.png"><div class="caption">gemma-docs.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/guard-docs.png" alt="guard-docs.png"><div class="caption">guard-docs.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/jenkins-login.png" alt="jenkins-login.png"><div class="caption">jenkins-login.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/jenkins-status.png" alt="jenkins-status.png"><div class="caption">jenkins-status.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/kb-manager-docs.png" alt="kb-manager-docs.png"><div class="caption">kb-manager-docs.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/orch-docs.png" alt="orch-docs.png"><div class="caption">orch-docs.png</div></div>
+      <div class="screenshot-item"><img src="screenshots/webui-alt.png" alt="webui-alt.png"><div class="caption">webui-alt.png</div></div>
+    </div>
+    <p style="font-size: 12px; color: #666;">Screenshots captured for all service endpoints (WebUI, health pages, Jenkins login).</p>
+  </div>
+</div>
+
+<!-- Artifacts Section -->
+<div class="section">
+  <div class="card">
+    <h2>📁 All Artifacts</h2>
+    <ul class="artifact-list">
+      <li><a href="REPORT.md">REPORT.md</a> — Full text report</li>
+      <li><a href="run.log">run.log</a> — Complete execution log</li>
+      <li><a href="meta/host_metadata.txt">Host Metadata</a> — System info, uptime, docker state</li>
+      <li><a href="commits/umbrella_commits.txt">Git Commits</a> — All commits (last 3 days)</li>
+      <li><a href="commands/shell_history.txt">Command History</a> — Shell commands, shutdown/reboot events</li>
+      <li><a href="logs/database_and_dvc.log">Database + DVC Logs</a> — PostgreSQL and KB versioning</li>
+      <li><a href="curl/matrix.tsv">Health Matrix (TSV)</a> — Raw health check data</li>
+      <li><a href="e2e/summary.txt">E2E Summary</a> — Chat QA test results</li>
+      <li><a href="kb/kb_details.txt">KB Details</a> — Knowledgebase version, chunks, entity lists</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+</body>
+<script>
+function toggleCollapsible(header) {
+  const content = header.nextElementSibling;
+  const arrow = header.querySelector('.arrow');
+  const isExpanded = header.classList.contains('expanded');
+  if (isExpanded) {
+    header.classList.remove('expanded');
+    content.classList.remove('expanded');
+    arrow.style.transform = 'rotate(0deg)';
+  } else {
+    header.classList.add('expanded');
+    content.classList.add('expanded');
+    arrow.style.transform = 'rotate(-90deg)';
+  }
+}
+</script>
+</html>
