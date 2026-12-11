@@ -1,0 +1,532 @@
+{
+  "schema_version": "random-qa/v1",
+  "seed": 1796958504,
+  "n": 10,
+  "pool_size": 30,
+  "results": [
+    {
+      "question": "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "expected_answer_preview": "در این حالت، از داده‌های جایگزین مثل صدک درآمدی، سوابق مالیاتی و وضعیت ضمانت شما جهت محاسبه امتیاز اعتباری استفاده می شود و در این حالت، رتبه شما بین C1 تا C3 است.\nپس از ۵ ماه پرداخت قسط، امتیاز شما بر اساس مدل اصلی محاسبه خواهد شد و در صورت بازپرداخت به موقع اقساط، رتبه شما از C فراتر می رود.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 152.8,
+        "elapsed_ms": 87.2,
+        "rerank_ms": 33.4,
+        "stage_ms": {
+          "bm25": 9.4,
+          "dense": 43.7,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 33.4,
+          "build_context": 0.0,
+          "total": 87.2
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 593.0,
+        "latency_ms": 588,
+        "stage_timing_ms": {
+          "validate_input": 74.4,
+          "retrieve": 183.6,
+          "build_context": 0.7,
+          "guarded_generate": 72.8,
+          "format_response": 234.4
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 745.8
+    },
+    {
+      "question": "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
+      "expected_answer_preview": "اگر شما گیرنده چک باشید، برای دریافت گزارش اعتبارسنجی شخص صادر کننده چک (تا قبل از نقد شدن یا انتقال چک) نیازی به اجازه صادرکننده نیست و فقط به شناسه صیادی ۱۶ رقمی نیاز دارید. برای دریافت گزارش چک صادر کننده به وبسایت https://etebarito.ir مراجعه کنید.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 112.9,
+        "elapsed_ms": 90.9,
+        "rerank_ms": 37.5,
+        "stage_ms": {
+          "bm25": 8.8,
+          "dense": 43.9,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 37.5,
+          "build_context": 0.0,
+          "total": 90.9
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 561.1,
+        "latency_ms": 553,
+        "stage_timing_ms": {
+          "validate_input": 61.0,
+          "retrieve": 153.0,
+          "build_context": 1.2,
+          "guarded_generate": 73.3,
+          "format_response": 238.6
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 674.0
+    },
+    {
+      "question": "هدف از اعتبارسنجی چیست؟",
+      "expected_answer_preview": "در گذشته، اعتبار و شهرت افراد در جامعه به واسطه آشنایی‌های شخصی و تجربیات فردی در مراوده با یکدیگر شکل می‌گرفت. عواملی نظیر رشد جمعیت، بزرگ‌تر شدن جوامع، پیچیده‌تر شدن روابط انسانی و افزایش تنوع در معاملات باعث شدند تا افراد شناخت کافی درباره‌ی کسانی که با آن‌ها در تعامل هستند، نداشته باشند.\nدر این ",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 131.3,
+        "elapsed_ms": 99.6,
+        "rerank_ms": 32.4,
+        "stage_ms": {
+          "bm25": 8.7,
+          "dense": 57.5,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 32.4,
+          "build_context": 0.0,
+          "total": 99.6
+        },
+        "hits": 8,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 867.6,
+        "latency_ms": 857,
+        "stage_timing_ms": {
+          "validate_input": 73.2,
+          "retrieve": 445.4,
+          "build_context": 0.6,
+          "guarded_generate": 79.3,
+          "format_response": 236.8
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 998.9
+    },
+    {
+      "question": "امتیاز اعتباری چیست و با رتبه اعتباری چه تفاوتی دارد؟",
+      "expected_answer_preview": "امتیاز اعتباری یک عدد بین ۲۵۰ تا ۹۰۰ است که نشان می دهد شخص یا کسب و کار چقدر در بازپرداخت تعهدات خود خوش حساب است و ریسک اعتباری اش چقدر است. رتبه، در واقع دسته‌بندی همین امتیاز است (از A1 به عنوان بهترین تا E3 به عنوان ضعیف‌ترین.)",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 150.4,
+        "elapsed_ms": 117.8,
+        "rerank_ms": 30.0,
+        "stage_ms": {
+          "bm25": 10.9,
+          "dense": 75.7,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 30.0,
+          "build_context": 0.0,
+          "total": 117.8
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 605.2,
+        "latency_ms": 599,
+        "stage_timing_ms": {
+          "validate_input": 72.3,
+          "retrieve": 172.3,
+          "build_context": 0.7,
+          "guarded_generate": 82.0,
+          "format_response": 245.5
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 755.5
+    },
+    {
+      "question": "چگونه با شرکت اعتبارسنجی ایران تماس بگیرم؟",
+      "expected_answer_preview": "برای تماس با واحد ارتباط با مشتریان شرکت اعتبارسنجی ایران با شماره ۰۲۱۴۱۵۲۲۲۲۲ تماس بگیرید.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 137.7,
+        "elapsed_ms": 111.4,
+        "rerank_ms": 30.4,
+        "stage_ms": {
+          "bm25": 10.9,
+          "dense": 68.9,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 30.4,
+          "build_context": 0.0,
+          "total": 111.4
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 742.9,
+        "latency_ms": 736,
+        "stage_timing_ms": {
+          "validate_input": 72.9,
+          "retrieve": 302.7,
+          "build_context": 0.6,
+          "guarded_generate": 83.9,
+          "format_response": 248.6
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 880.7
+    },
+    {
+      "question": "کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟",
+      "expected_answer_preview": "برای این کار، به وبسایت اعتباریتو مراجعه فرمایید.\nwww.etebarito.ics24.ir",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 151.4,
+        "elapsed_ms": 124.0,
+        "rerank_ms": 32.1,
+        "stage_ms": {
+          "bm25": 10.1,
+          "dense": 81.0,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 32.1,
+          "build_context": 0.0,
+          "total": 124.0
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 637.2,
+        "latency_ms": 626,
+        "stage_timing_ms": {
+          "validate_input": 67.8,
+          "retrieve": 163.8,
+          "build_context": 0.8,
+          "guarded_generate": 81.3,
+          "format_response": 238.7
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 788.6
+    },
+    {
+      "question": "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "expected_answer_preview": "گزارش اعتبارسنجی ابزاری مشورتی برای ارزیابی ریسک است و تصمیم‌گیری نهایی درباره اعطای وام و شرایط آن کاملاً بر عهده سیاست‌های داخلی خود بانک است.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 164.4,
+        "elapsed_ms": 120.6,
+        "rerank_ms": 33.4,
+        "stage_ms": {
+          "bm25": 10.8,
+          "dense": 75.7,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 33.4,
+          "build_context": 0.0,
+          "total": 120.6
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 782.0,
+        "latency_ms": 773,
+        "stage_timing_ms": {
+          "validate_input": 73.1,
+          "retrieve": 338.6,
+          "build_context": 0.9,
+          "guarded_generate": 81.4,
+          "format_response": 243.9
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 946.5
+    },
+    {
+      "question": "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
+      "expected_answer_preview": "دکتر رضا قاسم‌پور در حال حاضر مدیرعامل شرکت اعتبارسنجی ایران است. این شخص دانش‌آموخته دکتری ریاضی کاربردی و کارشناسی ارشد اقتصاد از دانشگاه تهران بوده و پیش از این مدیر طرح و برنامه بانک رفاه کارگران و عضو هیئت مدیره شرکت اعتبارسنجی ایران بوده است.\nدر دوره مدیریت این شخص، نسخه جدید مدل امتیازدهی اعت",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 135.0,
+        "elapsed_ms": 104.2,
+        "rerank_ms": 25.8,
+        "stage_ms": {
+          "bm25": 14.5,
+          "dense": 62.9,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 25.8,
+          "build_context": 0.0,
+          "total": 104.2
+        },
+        "hits": 5,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 974.5,
+        "latency_ms": 964,
+        "stage_timing_ms": {
+          "validate_input": 74.9,
+          "retrieve_retry": 228.1,
+          "retrieve": 654.9,
+          "build_context": 0.6,
+          "guarded_generate": 79.8,
+          "format_response": 122.7
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 0,
+        "ok": true,
+        "answer_preview": "بر اساس اطلاعات موجود در پایگاه دانش، پاسخی برای این سوال یافت نشد."
+      },
+      "e2e_wall_ms": 1109.6
+    },
+    {
+      "question": "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
+      "expected_answer_preview": "بانک‌ها و دیگر وام دهندگان طبق قانون ملزم به استفاده از ابزار اعتبارسنجی هستند، اما تصمیم نهایی برای اعطای وام با خود بانک است. بسته به سیاست‌های داخلی هر بانک، ممکن است با وجود رتبه پایین، با دریافت ضمانت و وثیقه بیشتر به شما تسهیلات اعطا شود.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 173.4,
+        "elapsed_ms": 123.4,
+        "rerank_ms": 32.9,
+        "stage_ms": {
+          "bm25": 13.1,
+          "dense": 76.2,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 32.9,
+          "build_context": 0.0,
+          "total": 123.4
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 661.8,
+        "latency_ms": 652,
+        "stage_timing_ms": {
+          "validate_input": 69.6,
+          "retrieve": 219.5,
+          "build_context": 0.8,
+          "guarded_generate": 82.7,
+          "format_response": 249.2
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 835.2
+    },
+    {
+      "question": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "expected_answer_preview": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران به شرح زیر است:\nدکتر رضا قاسم پور: مدیرعامل شرکت اعتبارسنجی ایران. این شخص دانش‌آموخته دکتری ریاضی کاربردی و کارشناسی ارشد اقتصاد از دانشگاه تهران بوده و پیش از این مدیر طرح و برنامه بانک رفاه کارگران و عضو هیئت مدیره شرکت اعتبارسنجی ایران بوده است.\nدر دوره مدی",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 153.4,
+        "elapsed_ms": 119.5,
+        "rerank_ms": 28.4,
+        "stage_ms": {
+          "bm25": 14.1,
+          "dense": 76.3,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 28.4,
+          "build_context": 0.0,
+          "total": 119.5
+        },
+        "hits": 7,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 807.5,
+        "latency_ms": 799,
+        "stage_timing_ms": {
+          "validate_input": 67.9,
+          "retrieve": 325.6,
+          "build_context": 0.6,
+          "guarded_generate": 82.6,
+          "format_response": 241.7
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 960.9
+    }
+  ],
+  "summary": {
+    "schema_version": "qa-latency/v1",
+    "count": 10,
+    "passed": 10,
+    "failed": 0,
+    "e2e": {
+      "n": 10,
+      "avg_ms": 869.6,
+      "p50_ms": 880.7,
+      "p95_ms": 998.9,
+      "max_ms": 1109.6
+    },
+    "retrieval": {
+      "n": 10,
+      "avg_ms": 146.3,
+      "p50_ms": 151.4,
+      "p95_ms": 164.4,
+      "max_ms": 173.4
+    },
+    "generation": {
+      "n": 10,
+      "avg_ms": 723.3,
+      "p50_ms": 742.9,
+      "p95_ms": 867.6,
+      "max_ms": 974.5
+    },
+    "stages": {
+      "build_context": {
+        "n": 10,
+        "avg_ms": 0.8,
+        "p50_ms": 0.7,
+        "p95_ms": 0.9,
+        "max_ms": 1.2
+      },
+      "format_response": {
+        "n": 10,
+        "avg_ms": 230.0,
+        "p50_ms": 241.7,
+        "p95_ms": 248.6,
+        "max_ms": 249.2
+      },
+      "guarded_generate": {
+        "n": 10,
+        "avg_ms": 79.9,
+        "p50_ms": 81.4,
+        "p95_ms": 82.7,
+        "max_ms": 83.9
+      },
+      "retrieval.bm25": {
+        "n": 10,
+        "avg_ms": 11.1,
+        "p50_ms": 10.9,
+        "p95_ms": 14.1,
+        "max_ms": 14.5
+      },
+      "retrieval.build_context": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.dense": {
+        "n": 10,
+        "avg_ms": 66.2,
+        "p50_ms": 75.7,
+        "p95_ms": 76.3,
+        "max_ms": 81.0
+      },
+      "retrieval.hyde": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.rerank": {
+        "n": 10,
+        "avg_ms": 31.6,
+        "p50_ms": 32.4,
+        "p95_ms": 33.4,
+        "max_ms": 37.5
+      },
+      "retrieval.rrf": {
+        "n": 10,
+        "avg_ms": 0.5,
+        "p50_ms": 0.6,
+        "p95_ms": 0.6,
+        "max_ms": 0.6
+      },
+      "retrieval.total": {
+        "n": 10,
+        "avg_ms": 109.9,
+        "p50_ms": 117.8,
+        "p95_ms": 123.4,
+        "max_ms": 124.0
+      },
+      "retrieve": {
+        "n": 10,
+        "avg_ms": 295.9,
+        "p50_ms": 302.7,
+        "p95_ms": 445.4,
+        "max_ms": 654.9
+      },
+      "retrieve_retry": {
+        "n": 1,
+        "avg_ms": 228.1,
+        "p50_ms": 228.1,
+        "p95_ms": 228.1,
+        "max_ms": 228.1
+      },
+      "validate_input": {
+        "n": 10,
+        "avg_ms": 70.7,
+        "p50_ms": 72.9,
+        "p95_ms": 74.4,
+        "max_ms": 74.9
+      }
+    },
+    "questions": [
+      "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
+      "هدف از اعتبارسنجی چیست؟",
+      "امتیاز اعتباری چیست و با رتبه اعتباری چه تفاوتی دارد؟",
+      "چگونه با شرکت اعتبارسنجی ایران تماس بگیرم؟",
+      "کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟",
+      "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
+      "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
+      "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟"
+    ],
+    "seed": 1796958504
+  }
+}
