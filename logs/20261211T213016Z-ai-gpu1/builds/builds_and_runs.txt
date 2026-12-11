@@ -3,12 +3,12 @@
 jenkins logs: dana-jenkins-prod
 
 === /tmp log files ===
--rw-r--r-- 1 root root  85 Dec  9 20:05 /tmp/guard.log
--rw-r--r-- 1 root root  82 Dec  9 20:04 /tmp/kb.log
--rw-r--r-- 1 root root  82 Dec  9 20:05 /tmp/langfuse.log
--rw-r--r-- 1 root root 111 Dec  9 20:04 /tmp/llama-server.log
--rw-r--r-- 1 root root  82 Dec  9 20:05 /tmp/orch.log
--rw-r--r-- 1 root root  89 Dec  9 20:05 /tmp/webui.log
+-rw-r--r-- 1 root root  85 Dec 11 18:05 /tmp/guard.log
+-rw-r--r-- 1 root root  82 Dec 11 18:05 /tmp/kb.log
+-rw-r--r-- 1 root root  82 Dec 11 18:06 /tmp/langfuse.log
+-rw-r--r-- 1 root root 111 Dec 11 18:04 /tmp/llama-server.log
+-rw-r--r-- 1 root root  82 Dec 11 18:06 /tmp/orch.log
+-rw-r--r-- 1 root root  89 Dec 11 18:06 /tmp/webui.log
 
 === Compose directory ===
 total 128
