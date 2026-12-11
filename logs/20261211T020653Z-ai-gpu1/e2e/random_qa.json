@@ -1,0 +1,518 @@
+{
+  "schema_version": "random-qa/v1",
+  "seed": 1796954863,
+  "n": 10,
+  "pool_size": 30,
+  "results": [
+    {
+      "question": "شرکت اعتبارسنجی ایران را معرفی کن.",
+      "expected_answer_preview": "شرکت اعتبارسنجی ایران (سهامی خاص) در آبان‌ماه ۱۳۸۵ بر اساس ماده (۵) قانون تسهیل اعطای تسهیلات بانکی و آیین‌نامه نظام سنجش اعتبار تأسیس شده است.\nارزش‌های محوری شرکت شامل «بی‌طرفی»، «رعایت محرمانگی اطلاعات» و «دقت و درستی» است. مأموریت اصلی شرکت نیز ایجاد اعتماد در بازارها، اقتصاد و جامعه از طریق تحلی",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 144.3,
+        "elapsed_ms": 88.5,
+        "rerank_ms": 27.0,
+        "stage_ms": {
+          "bm25": 10.5,
+          "dense": 50.3,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 27.0,
+          "build_context": 0.0,
+          "total": 88.5
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 919.7,
+        "latency_ms": 912,
+        "stage_timing_ms": {
+          "validate_input": 83.2,
+          "retrieve": 426.0,
+          "build_context": 0.7,
+          "guarded_generate": 82.3,
+          "format_response": 238.6
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 1063.9
+    },
+    {
+      "question": "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
+      "expected_answer_preview": "دریافت گزارش از طریق سامانه وب‌سایت اعتباریتو (etebarito.ics24.ir) صورت می‌گیرد و پشتیبانی مشتریان از طریق شماره تلفن ۰۲۱۴۱۵۲۲۲۲۲ یا سامانه ثبت تیکت support.ics24.ir پاسخگوی کاربران است.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 134.5,
+        "elapsed_ms": 107.9,
+        "rerank_ms": 31.2,
+        "stage_ms": {
+          "bm25": 11.3,
+          "dense": 64.5,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 31.2,
+          "build_context": 0.0,
+          "total": 107.9
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 556.1,
+        "latency_ms": 549,
+        "stage_timing_ms": {
+          "validate_input": 70.2,
+          "retrieve": 373.3
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 0,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 690.6
+    },
+    {
+      "question": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "expected_answer_preview": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران به شرح زیر است:\nدکتر رضا قاسم پور: مدیرعامل شرکت اعتبارسنجی ایران. این شخص دانش‌آموخته دکتری ریاضی کاربردی و کارشناسی ارشد اقتصاد از دانشگاه تهران بوده و پیش از این مدیر طرح و برنامه بانک رفاه کارگران و عضو هیئت مدیره شرکت اعتبارسنجی ایران بوده است.\nدر دوره مدی",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 125.2,
+        "elapsed_ms": 98.4,
+        "rerank_ms": 25.3,
+        "stage_ms": {
+          "bm25": 11.6,
+          "dense": 60.8,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 25.3,
+          "build_context": 0.0,
+          "total": 98.4
+        },
+        "hits": 7,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 741.7,
+        "latency_ms": 734,
+        "stage_timing_ms": {
+          "validate_input": 63.2,
+          "retrieve": 293.0,
+          "build_context": 0.7,
+          "guarded_generate": 78.4,
+          "format_response": 237.7
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 866.8
+    },
+    {
+      "question": "هدف اصلی از اعتبارسنجی چیست؟",
+      "expected_answer_preview": "ارزیابی میزان ریسک افراد و کسب و کارها بر اساس سوابق مالی گذشته، جهت برقراری عدالت در ارائه خدمات مالی و هدایت جامعه به سمت انضباط مالی است.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 129.4,
+        "elapsed_ms": 103.0,
+        "rerank_ms": 25.1,
+        "stage_ms": {
+          "bm25": 10.2,
+          "dense": 67.0,
+          "hyde": 0.0,
+          "rrf": 0.2,
+          "rerank": 25.1,
+          "build_context": 0.0,
+          "total": 103.0
+        },
+        "hits": 8,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 813.4,
+        "latency_ms": 805,
+        "stage_timing_ms": {
+          "validate_input": 61.9,
+          "retrieve": 406.7,
+          "build_context": 0.7,
+          "guarded_generate": 78.2,
+          "format_response": 239.4
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 942.8
+    },
+    {
+      "question": "چگونه می توانم امتیازم را افزایش دهم؟",
+      "expected_answer_preview": "اگر در حال حاضر وام در جریان دارید: کلید اصلی افزایش امتیاز، تداوم رفتار اعتباری مثبت است. پرداخت منظم و به‌موقع اقساط، تسویه بدهی‌های سررسید شده پرداخت نشده، رفع سوءاثر چک‌ها، جلوگیری از برگشت چک، پرداخت بدهی مالیاتی و پرداخت مبلغ محکومیت مالی، مهم‌ترین عوامل افزایش امتیاز و رتبه اعتباری هستند.\nاگر",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 118.3,
+        "elapsed_ms": 84.6,
+        "rerank_ms": 31.6,
+        "stage_ms": {
+          "bm25": 12.3,
+          "dense": 39.9,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 31.6,
+          "build_context": 0.0,
+          "total": 84.6
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 630.4,
+        "latency_ms": 622,
+        "stage_timing_ms": {
+          "validate_input": 66.9,
+          "retrieve": 186.4,
+          "build_context": 1.0,
+          "guarded_generate": 79.2,
+          "format_response": 248.3
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 748.7
+    },
+    {
+      "question": "خطوط قرمز امتیاز اعتباری چیست؟",
+      "expected_answer_preview": "خطوط قرمز رفتارهایی هستند که باعث می شود شخص کمترین امتیاز ممکن را دریافت کند.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 142.5,
+        "elapsed_ms": 103.0,
+        "rerank_ms": 28.5,
+        "stage_ms": {
+          "bm25": 12.5,
+          "dense": 60.7,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 28.5,
+          "build_context": 0.0,
+          "total": 103.0
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 566.1,
+        "latency_ms": 557,
+        "stage_timing_ms": {
+          "validate_input": 64.4,
+          "retrieve": 464.6
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 0,
+        "ok": true,
+        "answer_preview": "آیا منظورتان رتبه رنگی گزارش اعتبارسنجی چک است (مثل سبز/آبی) یا رتبه تسهیلات؟"
+      },
+      "e2e_wall_ms": 708.7
+    },
+    {
+      "question": "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
+      "expected_answer_preview": "چک برگشتی رفع‌سوءاثرنشده جزئی از خطوط قرمز اعتباری است و امتیاز چک صادرکننده را مستقیماً به حداقل ممکن یعنی عدد ۱ (رتبه E3) می‌رساند. اما پس از رفع سوءاثر، فرد از این وضعیت خارج شده و اثر منفی سابقه آن ظرف ۵ سال به تدریج کاهش می‌یابد.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 162.2,
+        "elapsed_ms": 130.2,
+        "rerank_ms": 35.3,
+        "stage_ms": {
+          "bm25": 18.3,
+          "dense": 75.3,
+          "hyde": 0.0,
+          "rrf": 0.7,
+          "rerank": 35.3,
+          "build_context": 0.0,
+          "total": 130.2
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 997.9,
+        "latency_ms": 989,
+        "stage_timing_ms": {
+          "validate_input": 69.8,
+          "retrieve": 561.9,
+          "build_context": 0.9,
+          "guarded_generate": 79.6,
+          "format_response": 253.9
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 1160.0
+    },
+    {
+      "question": "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
+      "expected_answer_preview": "اگر شما گیرنده چک باشید، برای دریافت گزارش اعتبارسنجی شخص صادر کننده چک (تا قبل از نقد شدن یا انتقال چک) نیازی به اجازه صادرکننده نیست و فقط به شناسه صیادی ۱۶ رقمی نیاز دارید. برای دریافت گزارش چک صادر کننده به وبسایت https://etebarito.ir مراجعه کنید.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 170.5,
+        "elapsed_ms": 142.0,
+        "rerank_ms": 50.6,
+        "stage_ms": {
+          "bm25": 16.6,
+          "dense": 73.5,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 50.6,
+          "build_context": 0.0,
+          "total": 142.0
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 628.5,
+        "latency_ms": 619,
+        "stage_timing_ms": {
+          "validate_input": 67.4,
+          "retrieve": 184.7,
+          "build_context": 1.8,
+          "guarded_generate": 81.8,
+          "format_response": 244.2
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 799.0
+    },
+    {
+      "question": "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "expected_answer_preview": "گزارش اعتبارسنجی ابزاری مشورتی برای ارزیابی ریسک است و تصمیم‌گیری نهایی درباره اعطای وام و شرایط آن کاملاً بر عهده سیاست‌های داخلی خود بانک است.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 167.5,
+        "elapsed_ms": 120.9,
+        "rerank_ms": 31.0,
+        "stage_ms": {
+          "bm25": 13.5,
+          "dense": 75.7,
+          "hyde": 0.0,
+          "rrf": 0.2,
+          "rerank": 31.0,
+          "build_context": 0.0,
+          "total": 120.9
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 814.2,
+        "latency_ms": 804,
+        "stage_timing_ms": {
+          "validate_input": 68.6,
+          "retrieve": 362.3,
+          "build_context": 0.9,
+          "guarded_generate": 81.3,
+          "format_response": 261.1
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 981.7
+    },
+    {
+      "question": "اگر چک برگشتی من رفع سوء اثر شده باشد، اما همچنان در گزارش اعتباری نمایش داده شود، چه اقداماتی باید انجام دهم تا از گزارش اعتباری من حذف شود؟",
+      "expected_answer_preview": "حداکثر تا ۲۴ ساعت بعد از رفع سوءاثر چک، گزارش اعتباری شما بروزرسانی شده و شما می توانید گزارش جدید خود را دریافت کنید. البته لازم به ذکر است که حتی پس از رفع سوءاثر چک برگشتی، سوابق آن در گزارش اعتباری درج خواهد شد و در امتیاز شما تاثیرگذار است.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 104.1,
+        "elapsed_ms": 65.4,
+        "rerank_ms": 35.3,
+        "stage_ms": {
+          "bm25": 18.2,
+          "dense": 10.8,
+          "hyde": 0.0,
+          "rrf": 0.5,
+          "rerank": 35.3,
+          "build_context": 0.0,
+          "total": 65.4
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 687.0,
+        "latency_ms": 676,
+        "stage_timing_ms": {
+          "validate_input": 71.9,
+          "retrieve": 183.4,
+          "build_context": 1.7,
+          "guarded_generate": 80.9,
+          "format_response": 253.4
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 791.1
+    }
+  ],
+  "summary": {
+    "schema_version": "qa-latency/v1",
+    "count": 10,
+    "passed": 10,
+    "failed": 0,
+    "e2e": {
+      "n": 10,
+      "avg_ms": 875.3,
+      "p50_ms": 866.8,
+      "p95_ms": 1063.9,
+      "max_ms": 1160.0
+    },
+    "retrieval": {
+      "n": 10,
+      "avg_ms": 139.8,
+      "p50_ms": 142.5,
+      "p95_ms": 167.5,
+      "max_ms": 170.5
+    },
+    "generation": {
+      "n": 10,
+      "avg_ms": 735.5,
+      "p50_ms": 741.7,
+      "p95_ms": 919.7,
+      "max_ms": 997.9
+    },
+    "stages": {
+      "build_context": {
+        "n": 8,
+        "avg_ms": 1.1,
+        "p50_ms": 0.9,
+        "p95_ms": 1.7,
+        "max_ms": 1.8
+      },
+      "format_response": {
+        "n": 8,
+        "avg_ms": 247.1,
+        "p50_ms": 248.3,
+        "p95_ms": 253.9,
+        "max_ms": 261.1
+      },
+      "guarded_generate": {
+        "n": 8,
+        "avg_ms": 80.2,
+        "p50_ms": 80.9,
+        "p95_ms": 81.8,
+        "max_ms": 82.3
+      },
+      "retrieval.bm25": {
+        "n": 10,
+        "avg_ms": 13.5,
+        "p50_ms": 12.5,
+        "p95_ms": 18.2,
+        "max_ms": 18.3
+      },
+      "retrieval.build_context": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.dense": {
+        "n": 10,
+        "avg_ms": 57.9,
+        "p50_ms": 64.5,
+        "p95_ms": 75.3,
+        "max_ms": 75.7
+      },
+      "retrieval.hyde": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.rerank": {
+        "n": 10,
+        "avg_ms": 32.1,
+        "p50_ms": 31.2,
+        "p95_ms": 35.3,
+        "max_ms": 50.6
+      },
+      "retrieval.rrf": {
+        "n": 10,
+        "avg_ms": 0.4,
+        "p50_ms": 0.3,
+        "p95_ms": 0.6,
+        "max_ms": 0.7
+      },
+      "retrieval.total": {
+        "n": 10,
+        "avg_ms": 104.4,
+        "p50_ms": 103.0,
+        "p95_ms": 130.2,
+        "max_ms": 142.0
+      },
+      "retrieve": {
+        "n": 10,
+        "avg_ms": 344.2,
+        "p50_ms": 373.3,
+        "p95_ms": 464.6,
+        "max_ms": 561.9
+      },
+      "validate_input": {
+        "n": 10,
+        "avg_ms": 68.8,
+        "p50_ms": 68.6,
+        "p95_ms": 71.9,
+        "max_ms": 83.2
+      }
+    },
+    "questions": [
+      "شرکت اعتبارسنجی ایران را معرفی کن.",
+      "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
+      "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "هدف اصلی از اعتبارسنجی چیست؟",
+      "چگونه می توانم امتیازم را افزایش دهم؟",
+      "خطوط قرمز امتیاز اعتباری چیست؟",
+      "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
+      "چگونه گزارش خلاصه چک صادر کننده چک را دریافت کنم؟",
+      "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+      "اگر چک برگشتی من رفع سوء اثر شده باشد، اما همچنان در گزارش اعتباری نمایش داده شود، چه اقداماتی باید انجام دهم تا از گزارش اعتباری من حذف شود؟"
+    ],
+    "seed": 1796954863
+  }
+}
