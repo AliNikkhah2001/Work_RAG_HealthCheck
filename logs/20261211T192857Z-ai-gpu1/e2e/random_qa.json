@@ -1,0 +1,515 @@
+{
+  "schema_version": "random-qa/v1",
+  "seed": 1797017394,
+  "n": 10,
+  "pool_size": 30,
+  "results": [
+    {
+      "question": "هدف اصلی از اعتبارسنجی چیست؟",
+      "expected_answer_preview": "ارزیابی میزان ریسک افراد و کسب و کارها بر اساس سوابق مالی گذشته، جهت برقراری عدالت در ارائه خدمات مالی و هدایت جامعه به سمت انضباط مالی است.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 119.7,
+        "elapsed_ms": 75.9,
+        "rerank_ms": 22.7,
+        "stage_ms": {
+          "bm25": 8.6,
+          "dense": 44.1,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 22.7,
+          "build_context": 0.0,
+          "total": 75.9
+        },
+        "hits": 8,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 714.8,
+        "latency_ms": 710,
+        "stage_timing_ms": {
+          "validate_input": 60.6,
+          "retrieve": 326.0,
+          "build_context": 0.6,
+          "guarded_generate": 74.6,
+          "format_response": 228.9
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 834.5
+    },
+    {
+      "question": "چگونه می توانم امتیازم را افزایش دهم؟",
+      "expected_answer_preview": "اگر در حال حاضر وام در جریان دارید: کلید اصلی افزایش امتیاز، تداوم رفتار اعتباری مثبت است. پرداخت منظم و به‌موقع اقساط، تسویه بدهی‌های سررسید شده پرداخت نشده، رفع سوءاثر چک‌ها، جلوگیری از برگشت چک، پرداخت بدهی مالیاتی و پرداخت مبلغ محکومیت مالی، مهم‌ترین عوامل افزایش امتیاز و رتبه اعتباری هستند.\nاگر",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 87.9,
+        "elapsed_ms": 66.0,
+        "rerank_ms": 23.2,
+        "stage_ms": {
+          "bm25": 7.8,
+          "dense": 34.5,
+          "hyde": 0.0,
+          "rrf": 0.2,
+          "rerank": 23.2,
+          "build_context": 0.0,
+          "total": 66.0
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 541.0,
+        "latency_ms": 535,
+        "stage_timing_ms": {
+          "validate_input": 68.3,
+          "retrieve": 133.9,
+          "build_context": 0.8,
+          "guarded_generate": 74.5,
+          "format_response": 238.5
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 629.0
+    },
+    {
+      "question": "خطوط قرمز امتیاز اعتباری چیست؟",
+      "expected_answer_preview": "خطوط قرمز رفتارهایی هستند که باعث می شود شخص کمترین امتیاز ممکن را دریافت کند.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 132.0,
+        "elapsed_ms": 100.9,
+        "rerank_ms": 22.8,
+        "stage_ms": {
+          "bm25": 14.9,
+          "dense": 62.2,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 22.8,
+          "build_context": 0.0,
+          "total": 100.9
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 517.2,
+        "latency_ms": 502,
+        "stage_timing_ms": {
+          "validate_input": 64.8,
+          "retrieve": 412.3
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 0,
+        "ok": true,
+        "answer_preview": "آیا منظورتان رتبه رنگی گزارش اعتبارسنجی چک است (مثل سبز/آبی) یا رتبه تسهیلات؟"
+      },
+      "e2e_wall_ms": 649.1
+    },
+    {
+      "question": "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
+      "expected_answer_preview": "چک برگشتی رفع‌سوءاثرنشده جزئی از خطوط قرمز اعتباری است و امتیاز چک صادرکننده را مستقیماً به حداقل ممکن یعنی عدد ۱ (رتبه E3) می‌رساند. اما پس از رفع سوءاثر، فرد از این وضعیت خارج شده و اثر منفی سابقه آن ظرف ۵ سال به تدریج کاهش می‌یابد.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 141.2,
+        "elapsed_ms": 110.7,
+        "rerank_ms": 24.2,
+        "stage_ms": {
+          "bm25": 15.4,
+          "dense": 70.1,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 24.2,
+          "build_context": 0.0,
+          "total": 110.7
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 922.8,
+        "latency_ms": 917,
+        "stage_timing_ms": {
+          "validate_input": 77.0,
+          "retrieve": 482.8,
+          "build_context": 14.8,
+          "guarded_generate": 76.1,
+          "format_response": 246.7
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 1064.0
+    },
+    {
+      "question": "هدف از اعتبارسنجی چیست؟",
+      "expected_answer_preview": "در گذشته، اعتبار و شهرت افراد در جامعه به واسطه آشنایی‌های شخصی و تجربیات فردی در مراوده با یکدیگر شکل می‌گرفت. عواملی نظیر رشد جمعیت، بزرگ‌تر شدن جوامع، پیچیده‌تر شدن روابط انسانی و افزایش تنوع در معاملات باعث شدند تا افراد شناخت کافی درباره‌ی کسانی که با آن‌ها در تعامل هستند، نداشته باشند.\nدر این ",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 127.3,
+        "elapsed_ms": 105.2,
+        "rerank_ms": 25.4,
+        "stage_ms": {
+          "bm25": 9.5,
+          "dense": 69.3,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 25.4,
+          "build_context": 0.0,
+          "total": 105.2
+        },
+        "hits": 8,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 784.9,
+        "latency_ms": 779,
+        "stage_timing_ms": {
+          "validate_input": 64.8,
+          "retrieve": 376.4,
+          "build_context": 0.5,
+          "guarded_generate": 76.3,
+          "format_response": 237.3
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 912.2
+    },
+    {
+      "question": "چگونه با شرکت اعتبارسنجی ایران تماس بگیرم؟",
+      "expected_answer_preview": "برای تماس با واحد ارتباط با مشتریان شرکت اعتبارسنجی ایران با شماره ۰۲۱۴۱۵۲۲۲۲۲ تماس بگیرید.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 130.2,
+        "elapsed_ms": 104.3,
+        "rerank_ms": 22.1,
+        "stage_ms": {
+          "bm25": 10.4,
+          "dense": 70.8,
+          "hyde": 0.0,
+          "rrf": 0.5,
+          "rerank": 22.1,
+          "build_context": 0.0,
+          "total": 104.3
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 731.1,
+        "latency_ms": 725,
+        "stage_timing_ms": {
+          "validate_input": 66.7,
+          "retrieve": 308.8,
+          "build_context": 0.9,
+          "guarded_generate": 76.3,
+          "format_response": 250.5
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 861.3
+    },
+    {
+      "question": "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "expected_answer_preview": "در این حالت، از داده‌های جایگزین مثل صدک درآمدی، سوابق مالیاتی و وضعیت ضمانت شما جهت محاسبه امتیاز اعتباری استفاده می شود و در این حالت، رتبه شما بین C1 تا C3 است.\nپس از ۵ ماه پرداخت قسط، امتیاز شما بر اساس مدل اصلی محاسبه خواهد شد و در صورت بازپرداخت به موقع اقساط، رتبه شما از C فراتر می رود.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 169.1,
+        "elapsed_ms": 127.5,
+        "rerank_ms": 40.6,
+        "stage_ms": {
+          "bm25": 8.5,
+          "dense": 77.2,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 40.6,
+          "build_context": 0.0,
+          "total": 127.5
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 614.3,
+        "latency_ms": 608,
+        "stage_timing_ms": {
+          "validate_input": 80.3,
+          "retrieve": 180.4,
+          "build_context": 0.6,
+          "guarded_generate": 78.0,
+          "format_response": 244.6
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 783.4
+    },
+    {
+      "question": "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
+      "expected_answer_preview": "هر یک از موارد زیر در زمان استعلام، امتیاز شرکت را به ۲۵۰ (حداقل امتیاز ممکن) می‌رساند:\n1-چک برگشتی رفع سوءاثر نشده\n2-بدهی مالیاتی\n3-محکومیت مالی\n4-ورشکستگی و اعسار\n5-اقساط معوق و مشکوک‌الوصول",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 133.5,
+        "elapsed_ms": 103.2,
+        "rerank_ms": 21.8,
+        "stage_ms": {
+          "bm25": 10.0,
+          "dense": 70.3,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 21.8,
+          "build_context": 0.0,
+          "total": 103.2
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 634.6,
+        "latency_ms": 628,
+        "stage_timing_ms": {
+          "validate_input": 65.0,
+          "retrieve": 165.3,
+          "build_context": 0.7,
+          "guarded_generate": 82.6,
+          "format_response": 245.9
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 768.1
+    },
+    {
+      "question": "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+      "expected_answer_preview": "امتیاز و رتبه اعتباری، حاصل محاسبات آماری و مدل‌های هوش مصنوعی و بر اساس سوابق مالی شماست. به همین دلیل، امکان اعتراض مستقیم به عدد امتیاز یا تغییر آن توسط کارشناسان ما وجود ندارد. امتیاز شما تنها در صورتی تغییر می‌کند که اطلاعات درج‌شده در گزارش شما به روز و یا اصلاح شوند.\nهمچنین، در گزارش اعتباری ",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 138.9,
+        "elapsed_ms": 105.1,
+        "rerank_ms": 23.3,
+        "stage_ms": {
+          "bm25": 15.3,
+          "dense": 65.5,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 23.3,
+          "build_context": 0.0,
+          "total": 105.1
+        },
+        "hits": 6,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 497.1,
+        "latency_ms": 490,
+        "stage_timing_ms": {
+          "validate_input": 66.7,
+          "retrieve": 263.1
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 0,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 636.0
+    },
+    {
+      "question": "خطوط قرمز امتیاز اعتباری برای افراد چیست؟",
+      "expected_answer_preview": "هر یک از موارد زیر در زمان استعلام، امتیاز شما را به ۲۵۰ و رتبه‌تان را به E3 می‌رساند:\n1-چک برگشتی رفع سوءاثر نشده\n2-بدهی مالیاتی (برای دریافت جزئیات بیشتر درباره پرونده های مالیاتی خود، به وبسایت my.tax.gov مراجعه کنید)\n3-محکومیت مالی اجرانشده\n4-ورشکستگی و اعسار\n5-اقساط معوق و مشکوک‌الوصول\n6-تاخیر ",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 138.6,
+        "elapsed_ms": 104.2,
+        "rerank_ms": 22.1,
+        "stage_ms": {
+          "bm25": 10.9,
+          "dense": 70.8,
+          "hyde": 0.0,
+          "rrf": 0.1,
+          "rerank": 22.1,
+          "build_context": 0.0,
+          "total": 104.2
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 270.9,
+        "latency_ms": 261,
+        "stage_timing_ms": {
+          "validate_input": 69.8,
+          "retrieve": 168.7
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 0,
+        "ok": true,
+        "answer_preview": "آیا منظورتان رتبه رنگی گزارش اعتبارسنجی چک است (مثل سبز/آبی) یا رتبه تسهیلات؟"
+      },
+      "e2e_wall_ms": 409.4
+    }
+  ],
+  "summary": {
+    "schema_version": "qa-latency/v1",
+    "count": 10,
+    "passed": 10,
+    "failed": 0,
+    "e2e": {
+      "n": 10,
+      "avg_ms": 754.7,
+      "p50_ms": 783.4,
+      "p95_ms": 912.2,
+      "max_ms": 1064.0
+    },
+    "retrieval": {
+      "n": 10,
+      "avg_ms": 131.8,
+      "p50_ms": 133.5,
+      "p95_ms": 141.2,
+      "max_ms": 169.1
+    },
+    "generation": {
+      "n": 10,
+      "avg_ms": 622.9,
+      "p50_ms": 634.6,
+      "p95_ms": 784.9,
+      "max_ms": 922.8
+    },
+    "stages": {
+      "build_context": {
+        "n": 7,
+        "avg_ms": 2.7,
+        "p50_ms": 0.7,
+        "p95_ms": 0.9,
+        "max_ms": 14.8
+      },
+      "format_response": {
+        "n": 7,
+        "avg_ms": 241.8,
+        "p50_ms": 244.6,
+        "p95_ms": 246.7,
+        "max_ms": 250.5
+      },
+      "guarded_generate": {
+        "n": 7,
+        "avg_ms": 76.9,
+        "p50_ms": 76.3,
+        "p95_ms": 78.0,
+        "max_ms": 82.6
+      },
+      "retrieval.bm25": {
+        "n": 10,
+        "avg_ms": 11.1,
+        "p50_ms": 10.4,
+        "p95_ms": 15.3,
+        "max_ms": 15.4
+      },
+      "retrieval.build_context": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.dense": {
+        "n": 10,
+        "avg_ms": 63.5,
+        "p50_ms": 70.1,
+        "p95_ms": 70.8,
+        "max_ms": 77.2
+      },
+      "retrieval.hyde": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.rerank": {
+        "n": 10,
+        "avg_ms": 24.8,
+        "p50_ms": 23.2,
+        "p95_ms": 25.4,
+        "max_ms": 40.6
+      },
+      "retrieval.rrf": {
+        "n": 10,
+        "avg_ms": 0.5,
+        "p50_ms": 0.6,
+        "p95_ms": 0.6,
+        "max_ms": 0.6
+      },
+      "retrieval.total": {
+        "n": 10,
+        "avg_ms": 100.3,
+        "p50_ms": 104.3,
+        "p95_ms": 110.7,
+        "max_ms": 127.5
+      },
+      "retrieve": {
+        "n": 10,
+        "avg_ms": 281.8,
+        "p50_ms": 308.8,
+        "p95_ms": 412.3,
+        "max_ms": 482.8
+      },
+      "validate_input": {
+        "n": 10,
+        "avg_ms": 68.4,
+        "p50_ms": 66.7,
+        "p95_ms": 77.0,
+        "max_ms": 80.3
+      }
+    },
+    "questions": [
+      "هدف اصلی از اعتبارسنجی چیست؟",
+      "چگونه می توانم امتیازم را افزایش دهم؟",
+      "خطوط قرمز امتیاز اعتباری چیست؟",
+      "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
+      "هدف از اعتبارسنجی چیست؟",
+      "چگونه با شرکت اعتبارسنجی ایران تماس بگیرم؟",
+      "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
+      "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+      "خطوط قرمز امتیاز اعتباری برای افراد چیست؟"
+    ],
+    "seed": 1797017394
+  }
+}
