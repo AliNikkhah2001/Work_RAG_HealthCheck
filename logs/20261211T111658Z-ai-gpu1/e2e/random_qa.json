@@ -1,0 +1,518 @@
+{
+  "schema_version": "random-qa/v1",
+  "seed": 1796987880,
+  "n": 10,
+  "pool_size": 30,
+  "results": [
+    {
+      "question": "کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟",
+      "expected_answer_preview": "برای این کار، به وبسایت اعتباریتو مراجعه فرمایید.\nwww.etebarito.ics24.ir",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 174.9,
+        "elapsed_ms": 120.5,
+        "rerank_ms": 36.1,
+        "stage_ms": {
+          "bm25": 11.6,
+          "dense": 71.6,
+          "hyde": 0.0,
+          "rrf": 0.7,
+          "rerank": 36.1,
+          "build_context": 0.0,
+          "total": 120.5
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 640.2,
+        "latency_ms": 632,
+        "stage_timing_ms": {
+          "validate_input": 75.2,
+          "retrieve": 147.4,
+          "build_context": 1.5,
+          "guarded_generate": 73.1,
+          "format_response": 229.9
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 815.1
+    },
+    {
+      "question": "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+      "expected_answer_preview": "در مدل امتیاز اعتباری، در صورتی که هیچ تسهیلاتی دریافت نکرده باشید، بر اساس سایر اطلاعات تکمیلی نظیر مالیات، صدک درآمدی خانوار، چکهای برگشتی و نقدشده، امتیاز اعتباری شخص محاسبه میشود. در حال حاضر، در صورت نداشتن وضعیت منفی نظیر محکومیت مالی اجرانشده با مبلغ بالا، چک برگشتی سوءاثرنشده و بدهی مالیاتی ",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 150.6,
+        "elapsed_ms": 120.0,
+        "rerank_ms": 28.6,
+        "stage_ms": {
+          "bm25": 11.9,
+          "dense": 78.4,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 28.6,
+          "build_context": 0.0,
+          "total": 120.0
+        },
+        "hits": 6,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 621.0,
+        "latency_ms": 614,
+        "stage_timing_ms": {
+          "validate_input": 60.8,
+          "retrieve": 157.8,
+          "build_context": 1.3,
+          "guarded_generate": 73.0,
+          "format_response": 234.9
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 771.5
+    },
+    {
+      "question": "مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "expected_answer_preview": "برای اطلاع از ساختار معاونتی و مدیریتی شرکت اعتبارسنجی ایران، به لینک زیر مراجعه فرمایید:\nhttps://ics24.ir/about/managerteam",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 126.8,
+        "elapsed_ms": 103.2,
+        "rerank_ms": 24.9,
+        "stage_ms": {
+          "bm25": 9.2,
+          "dense": 68.5,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 24.9,
+          "build_context": 0.0,
+          "total": 103.2
+        },
+        "hits": 6,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 552.3,
+        "latency_ms": 545,
+        "stage_timing_ms": {
+          "validate_input": 61.2,
+          "retrieve": 97.1,
+          "build_context": 0.6,
+          "guarded_generate": 82.3,
+          "format_response": 239.4
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 679.1
+    },
+    {
+      "question": "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
+      "expected_answer_preview": "دریافت گزارش از طریق سامانه وب‌سایت اعتباریتو (etebarito.ics24.ir) صورت می‌گیرد و پشتیبانی مشتریان از طریق شماره تلفن ۰۲۱۴۱۵۲۲۲۲۲ یا سامانه ثبت تیکت support.ics24.ir پاسخگوی کاربران است.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 154.2,
+        "elapsed_ms": 128.5,
+        "rerank_ms": 30.7,
+        "stage_ms": {
+          "bm25": 11.5,
+          "dense": 85.1,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 30.7,
+          "build_context": 0.0,
+          "total": 128.5
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 558.2,
+        "latency_ms": 548,
+        "stage_timing_ms": {
+          "validate_input": 69.3,
+          "retrieve": 372.4
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 0,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 712.4
+    },
+    {
+      "question": "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
+      "expected_answer_preview": "چک برگشتی رفع‌سوءاثرنشده جزئی از خطوط قرمز اعتباری است و امتیاز چک صادرکننده را مستقیماً به حداقل ممکن یعنی عدد ۱ (رتبه E3) می‌رساند. اما پس از رفع سوءاثر، فرد از این وضعیت خارج شده و اثر منفی سابقه آن ظرف ۵ سال به تدریج کاهش می‌یابد.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 140.7,
+        "elapsed_ms": 113.6,
+        "rerank_ms": 30.3,
+        "stage_ms": {
+          "bm25": 13.0,
+          "dense": 69.2,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 30.3,
+          "build_context": 0.0,
+          "total": 113.6
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 857.0,
+        "latency_ms": 850,
+        "stage_timing_ms": {
+          "validate_input": 72.6,
+          "retrieve": 448.9,
+          "build_context": 0.7,
+          "guarded_generate": 72.8,
+          "format_response": 238.6
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 997.7
+    },
+    {
+      "question": "هدف از اعتبارسنجی چیست؟",
+      "expected_answer_preview": "در گذشته، اعتبار و شهرت افراد در جامعه به واسطه آشنایی‌های شخصی و تجربیات فردی در مراوده با یکدیگر شکل می‌گرفت. عواملی نظیر رشد جمعیت، بزرگ‌تر شدن جوامع، پیچیده‌تر شدن روابط انسانی و افزایش تنوع در معاملات باعث شدند تا افراد شناخت کافی درباره‌ی کسانی که با آن‌ها در تعامل هستند، نداشته باشند.\nدر این ",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 104.1,
+        "elapsed_ms": 74.8,
+        "rerank_ms": 25.3,
+        "stage_ms": {
+          "bm25": 5.9,
+          "dense": 42.9,
+          "hyde": 0.0,
+          "rrf": 0.3,
+          "rerank": 25.3,
+          "build_context": 0.0,
+          "total": 74.8
+        },
+        "hits": 8,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 671.9,
+        "latency_ms": 666,
+        "stage_timing_ms": {
+          "validate_input": 67.6,
+          "retrieve": 356.5,
+          "build_context": 0.3,
+          "guarded_generate": 71.0,
+          "format_response": 158.7
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 776.0
+    },
+    {
+      "question": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "expected_answer_preview": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران به شرح زیر است:\nدکتر رضا قاسم پور: مدیرعامل شرکت اعتبارسنجی ایران. این شخص دانش‌آموخته دکتری ریاضی کاربردی و کارشناسی ارشد اقتصاد از دانشگاه تهران بوده و پیش از این مدیر طرح و برنامه بانک رفاه کارگران و عضو هیئت مدیره شرکت اعتبارسنجی ایران بوده است.\nدر دوره مدی",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 125.7,
+        "elapsed_ms": 96.9,
+        "rerank_ms": 23.1,
+        "stage_ms": {
+          "bm25": 14.1,
+          "dense": 58.8,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 23.1,
+          "build_context": 0.0,
+          "total": 96.9
+        },
+        "hits": 7,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 833.6,
+        "latency_ms": 827,
+        "stage_timing_ms": {
+          "validate_input": 76.9,
+          "retrieve": 305.6,
+          "build_context": 0.6,
+          "guarded_generate": 81.7,
+          "format_response": 291.3
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 959.3
+    },
+    {
+      "question": "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
+      "expected_answer_preview": "بانک‌ها و دیگر وام دهندگان طبق قانون ملزم به استفاده از ابزار اعتبارسنجی هستند، اما تصمیم نهایی برای اعطای وام با خود بانک است. بسته به سیاست‌های داخلی هر بانک، ممکن است با وجود رتبه پایین، با دریافت ضمانت و وثیقه بیشتر به شما تسهیلات اعطا شود.",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 170.1,
+        "elapsed_ms": 119.8,
+        "rerank_ms": 34.3,
+        "stage_ms": {
+          "bm25": 13.4,
+          "dense": 71.0,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 34.3,
+          "build_context": 0.0,
+          "total": 119.8
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 615.9,
+        "latency_ms": 609,
+        "stage_timing_ms": {
+          "validate_input": 69.1,
+          "retrieve": 201.6,
+          "build_context": 0.7,
+          "guarded_generate": 71.9,
+          "format_response": 244.0
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 786.0
+    },
+    {
+      "question": "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+      "expected_answer_preview": "امتیاز و رتبه اعتباری، حاصل محاسبات آماری و مدل‌های هوش مصنوعی و بر اساس سوابق مالی شماست. به همین دلیل، امکان اعتراض مستقیم به عدد امتیاز یا تغییر آن توسط کارشناسان ما وجود ندارد. امتیاز شما تنها در صورتی تغییر می‌کند که اطلاعات درج‌شده در گزارش شما به روز و یا اصلاح شوند.\nهمچنین، در گزارش اعتباری ",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 140.7,
+        "elapsed_ms": 109.0,
+        "rerank_ms": 23.4,
+        "stage_ms": {
+          "bm25": 9.5,
+          "dense": 75.1,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 23.4,
+          "build_context": 0.0,
+          "total": 109.0
+        },
+        "hits": 6,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 508.3,
+        "latency_ms": 502,
+        "stage_timing_ms": {
+          "validate_input": 69.2,
+          "retrieve": 260.5
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 0,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 649.0
+    },
+    {
+      "question": "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
+      "expected_answer_preview": "هر یک از موارد زیر در زمان استعلام، امتیاز شرکت را به ۲۵۰ (حداقل امتیاز ممکن) می‌رساند:\n1-چک برگشتی رفع سوءاثر نشده\n2-بدهی مالیاتی\n3-محکومیت مالی\n4-ورشکستگی و اعسار\n5-اقساط معوق و مشکوک‌الوصول",
+      "passed": true,
+      "retrieval": {
+        "http": 200,
+        "wall_ms": 142.2,
+        "elapsed_ms": 111.1,
+        "rerank_ms": 23.3,
+        "stage_ms": {
+          "bm25": 13.3,
+          "dense": 73.5,
+          "hyde": 0.0,
+          "rrf": 0.6,
+          "rerank": 23.3,
+          "build_context": 0.0,
+          "total": 111.1
+        },
+        "hits": 10,
+        "ok": true
+      },
+      "generation": {
+        "http": 200,
+        "wall_ms": 542.7,
+        "latency_ms": 535,
+        "stage_timing_ms": {
+          "validate_input": 70.1,
+          "retrieve": 150.0,
+          "build_context": 1.7,
+          "guarded_generate": 76.8,
+          "format_response": 165.1
+        },
+        "retrieval_method": "rrf+ce",
+        "chunks_used": 5,
+        "ok": true,
+        "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید."
+      },
+      "e2e_wall_ms": 684.8
+    }
+  ],
+  "summary": {
+    "schema_version": "qa-latency/v1",
+    "count": 10,
+    "passed": 10,
+    "failed": 0,
+    "e2e": {
+      "n": 10,
+      "avg_ms": 783.1,
+      "p50_ms": 776.0,
+      "p95_ms": 959.3,
+      "max_ms": 997.7
+    },
+    "retrieval": {
+      "n": 10,
+      "avg_ms": 143.0,
+      "p50_ms": 142.2,
+      "p95_ms": 170.1,
+      "max_ms": 174.9
+    },
+    "generation": {
+      "n": 10,
+      "avg_ms": 640.1,
+      "p50_ms": 621.0,
+      "p95_ms": 833.6,
+      "max_ms": 857.0
+    },
+    "stages": {
+      "build_context": {
+        "n": 8,
+        "avg_ms": 0.9,
+        "p50_ms": 0.7,
+        "p95_ms": 1.5,
+        "max_ms": 1.7
+      },
+      "format_response": {
+        "n": 8,
+        "avg_ms": 225.2,
+        "p50_ms": 238.6,
+        "p95_ms": 244.0,
+        "max_ms": 291.3
+      },
+      "guarded_generate": {
+        "n": 8,
+        "avg_ms": 75.3,
+        "p50_ms": 73.1,
+        "p95_ms": 81.7,
+        "max_ms": 82.3
+      },
+      "retrieval.bm25": {
+        "n": 10,
+        "avg_ms": 11.3,
+        "p50_ms": 11.9,
+        "p95_ms": 13.4,
+        "max_ms": 14.1
+      },
+      "retrieval.build_context": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.dense": {
+        "n": 10,
+        "avg_ms": 69.4,
+        "p50_ms": 71.6,
+        "p95_ms": 78.4,
+        "max_ms": 85.1
+      },
+      "retrieval.hyde": {
+        "n": 10,
+        "avg_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "retrieval.rerank": {
+        "n": 10,
+        "avg_ms": 28.0,
+        "p50_ms": 28.6,
+        "p95_ms": 34.3,
+        "max_ms": 36.1
+      },
+      "retrieval.rrf": {
+        "n": 10,
+        "avg_ms": 0.6,
+        "p50_ms": 0.6,
+        "p95_ms": 0.6,
+        "max_ms": 0.7
+      },
+      "retrieval.total": {
+        "n": 10,
+        "avg_ms": 109.7,
+        "p50_ms": 113.6,
+        "p95_ms": 120.5,
+        "max_ms": 128.5
+      },
+      "retrieve": {
+        "n": 10,
+        "avg_ms": 249.8,
+        "p50_ms": 260.5,
+        "p95_ms": 372.4,
+        "max_ms": 448.9
+      },
+      "validate_input": {
+        "n": 10,
+        "avg_ms": 69.2,
+        "p50_ms": 69.3,
+        "p95_ms": 75.2,
+        "max_ms": 76.9
+      }
+    },
+    "questions": [
+      "کجا گزارش اعتباری و گزارش چک خودم را بگیرم؟",
+      "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+      "مدیران شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
+      "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
+      "هدف از اعتبارسنجی چیست؟",
+      "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+      "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
+      "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+      "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟"
+    ],
+    "seed": 1796987880
+  }
+}
