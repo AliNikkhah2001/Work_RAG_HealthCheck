@@ -1,13 +1,13 @@
 {
   "schema_version": "health-run/v1",
-  "run_id": "20261211T172524Z-ai-gpu1",
-  "generated_at": "2026-12-11T17:25:24Z",
+  "run_id": "20261211T182723Z-ai-gpu1",
+  "generated_at": "2026-12-11T18:27:23Z",
   "machine": "ai-gpu1",
   "machine_type": "production_gpu",
   "host": {
     "schema_version": "host-inventory/v1",
     "hostname": "ai-gpu1",
-    "ts": "2026-12-11T17:43:31Z",
+    "ts": "2026-12-11T18:45:27Z",
     "ports": [
       {
         "port": 3000,
@@ -47,7 +47,7 @@
       {
         "port": 8085,
         "open": true,
-        "connect_ms": 0.1
+        "connect_ms": 0.2
       },
       {
         "port": 8088,
@@ -105,7 +105,7 @@
       "used_mb": 25600.0,
       "free_mb": 856064.0,
       "available_mb": 1004544.0,
-      "raw": "Mem:           1.0Ti        25Gi       836Gi       449Mi       153Gi       981Gi"
+      "raw": "Mem:           1.0Ti        25Gi       836Gi       435Mi       153Gi       981Gi"
     },
     "disk": [
       {
@@ -140,7 +140,7 @@
         "mem_total_mb": 143771.0,
         "mem_used_mb": 4685.0,
         "util_pct": 0.0,
-        "temp_c": 27.0
+        "temp_c": 28.0
       },
       {
         "index": 1,
@@ -148,38 +148,14 @@
         "mem_total_mb": 143771.0,
         "mem_used_mb": 3253.0,
         "util_pct": 0.0,
-        "temp_c": 25.0
+        "temp_c": 26.0
       }
     ],
     "docker": [
       {
-        "name": "dana-prod-postgres-1",
-        "image": "pgvector/pgvector:pg16",
-        "status": "Up 17 minutes (healthy)",
-        "ports": ""
-      },
-      {
-        "name": "dana-prod-redis-1",
-        "image": "redis:7-alpine",
-        "status": "Up 17 minutes (healthy)",
-        "ports": ""
-      },
-      {
-        "name": "dana-prod-tracing-1",
-        "image": "rag-tracing:local",
-        "status": "Up 17 minutes (healthy)",
-        "ports": ""
-      },
-      {
-        "name": "dana-prod-guardrails-1",
-        "image": "rag-guardrails:local",
-        "status": "Up 17 minutes (healthy)",
-        "ports": ""
-      },
-      {
         "name": "dana-prod-kb-1",
         "image": "rag-kb:tantivy-e85e42371adc",
-        "status": "Restarting (3) 12 seconds ago",
+        "status": "Restarting (3) 58 seconds ago",
         "ports": ""
       },
       {
@@ -305,9 +281,9 @@
     ],
     "listening_raw": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \nudp   UNCONN 0      0         127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=3028277,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=3028277,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \nudp   UNCONN 0      0            0.0.0.0:15000      0.0.0.0:*    users:((\"klnagent\",pid=3028840,fd=31))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \nudp   UNCONN 0      0               [::]:15000         [::]:*    users:((\"klnagent\",pid=3028840,fd=32))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=3028277,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \ntcp   LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=3028277,fd=17))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \ntcp   LISTEN 0      2048       127.0.0.1:41537      0.0.0.0:*    users:((\"klnagent\",pid=3028840,fd=30))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \ntcp   LISTEN 0      511          0.0.0.0:8088       0.0.0.0:*    users:((\"nginx\",pid=3028070,fd=5),(\"nginx\",pid=3028069,fd=5),(\"nginx\",pid=3028068,fd=5),(\"nginx\",pid=3028067,fd=5),(\"nginx\",pid=3028066,fd=5),(\"nginx\",pid=3028065,fd=5),(\"nginx\",pid=3028064,fd=5),(\"nginx\",pid=3028063,fd=5),(\"nginx\",pid=3028062,fd=5),(\"nginx\",pid=3028061,fd=5),(\"nginx\",pid=3028060,fd=5),(\"nginx\",pid=3028059,fd=5),(\"nginx\",pid=3028058,fd=5),(\"nginx\",pid=3028057,fd=5),(\"nginx\",pid=3028056,fd=5),(\"nginx\",pid=3028055,fd=5),(\"nginx\",pid=3028054,fd=5),(\"nginx\",pid=3028053,fd=5),(\"nginx\",pid=3028052,fd=5),(\"nginx\",pid=3028051,fd=5),(\"nginx\",pid=3028050,fd=5),(\"nginx\",pid=3028049,fd=5),(\"nginx\",pid=3028048,fd=5),(\"nginx\",pid=3028047,fd=5),",
     "loadavg": [
-      0.498046875,
-      1.0966796875,
-      1.1806640625
+      0.88916015625,
+      1.27587890625,
+      1.23974609375
     ]
   },
   "mode": "compose",
@@ -503,53 +479,53 @@
       "failed": 0,
       "e2e": {
         "n": 10,
-        "avg_ms": 762.5,
-        "p50_ms": 856.3,
-        "p95_ms": 1010.0,
-        "max_ms": 1014.4
+        "avg_ms": 795.0,
+        "p50_ms": 766.9,
+        "p95_ms": 1013.5,
+        "max_ms": 1086.0
       },
       "retrieval": {
         "n": 10,
-        "avg_ms": 117.1,
-        "p50_ms": 120.7,
-        "p95_ms": 133.9,
-        "max_ms": 148.2
+        "avg_ms": 138.8,
+        "p50_ms": 142.4,
+        "p95_ms": 162.1,
+        "max_ms": 170.1
       },
       "generation": {
         "n": 10,
-        "avg_ms": 645.4,
-        "p50_ms": 723.6,
-        "p95_ms": 893.7,
-        "max_ms": 896.0
+        "avg_ms": 656.2,
+        "p50_ms": 676.9,
+        "p95_ms": 895.1,
+        "max_ms": 957.9
       },
       "stages": {
         "build_context": {
-          "n": 6,
-          "avg_ms": 0.7,
-          "p50_ms": 0.6,
-          "p95_ms": 0.7,
-          "max_ms": 0.8
+          "n": 7,
+          "avg_ms": 0.8,
+          "p50_ms": 0.8,
+          "p95_ms": 0.9,
+          "max_ms": 1.1
         },
         "format_response": {
-          "n": 6,
-          "avg_ms": 219.7,
-          "p50_ms": 237.0,
-          "p95_ms": 242.4,
-          "max_ms": 252.0
+          "n": 7,
+          "avg_ms": 227.7,
+          "p50_ms": 245.0,
+          "p95_ms": 245.9,
+          "max_ms": 251.2
         },
         "guarded_generate": {
-          "n": 6,
-          "avg_ms": 76.6,
-          "p50_ms": 76.9,
-          "p95_ms": 79.2,
-          "max_ms": 79.3
+          "n": 7,
+          "avg_ms": 78.2,
+          "p50_ms": 77.6,
+          "p95_ms": 80.8,
+          "max_ms": 80.9
         },
         "retrieval.bm25": {
           "n": 10,
-          "avg_ms": 12.1,
+          "avg_ms": 12.2,
           "p50_ms": 13.0,
           "p95_ms": 14.3,
-          "max_ms": 14.8
+          "max_ms": 14.5
         },
         "retrieval.build_context": {
           "n": 10,
@@ -560,10 +536,10 @@
         },
         "retrieval.dense": {
           "n": 10,
-          "avg_ms": 42.0,
-          "p50_ms": 47.5,
-          "p95_ms": 51.2,
-          "max_ms": 59.2
+          "avg_ms": 62.4,
+          "p50_ms": 66.7,
+          "p95_ms": 80.8,
+          "max_ms": 89.0
         },
         "retrieval.hyde": {
           "n": 10,
@@ -574,10 +550,10 @@
         },
         "retrieval.rerank": {
           "n": 10,
-          "avg_ms": 27.8,
-          "p50_ms": 29.1,
-          "p95_ms": 32.1,
-          "max_ms": 35.8
+          "avg_ms": 31.5,
+          "p50_ms": 30.7,
+          "p95_ms": 40.8,
+          "max_ms": 43.2
         },
         "retrieval.rrf": {
           "n": 10,
@@ -588,142 +564,142 @@
         },
         "retrieval.total": {
           "n": 10,
-          "avg_ms": 82.8,
-          "p50_ms": 85.1,
-          "p95_ms": 95.2,
-          "max_ms": 99.4
+          "avg_ms": 107.0,
+          "p50_ms": 109.6,
+          "p95_ms": 130.4,
+          "max_ms": 134.5
         },
         "retrieve": {
           "n": 10,
-          "avg_ms": 328.0,
-          "p50_ms": 340.9,
-          "p95_ms": 444.3,
-          "max_ms": 593.2
+          "avg_ms": 284.7,
+          "p50_ms": 191.1,
+          "p95_ms": 520.1,
+          "max_ms": 592.1
         },
         "retrieve_retry": {
           "n": 1,
-          "avg_ms": 207.5,
-          "p50_ms": 207.5,
-          "p95_ms": 207.5,
-          "max_ms": 207.5
+          "avg_ms": 213.0,
+          "p50_ms": 213.0,
+          "p95_ms": 213.0,
+          "max_ms": 213.0
         },
         "validate_input": {
           "n": 10,
-          "avg_ms": 67.4,
-          "p50_ms": 67.9,
-          "p95_ms": 70.3,
-          "max_ms": 79.8
+          "avg_ms": 70.3,
+          "p50_ms": 69.8,
+          "p95_ms": 75.3,
+          "max_ms": 79.0
         }
       },
       "questions": [
-        "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
-        "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
-        "خطوط قرمز امتیاز اعتباری چیست؟",
-        "شرکت اعتبارسنجی ایران را معرفی کن.",
-        "هدف از اعتبارسنجی چیست؟",
-        "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
+        "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
+        "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+        "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+        "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+        "اقساط یکی از وام های من در گزارش اعتباری یافت نمی شود. چه اقدامی انجام دهم؟",
         "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
-        "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
-        "اگر فکر می کنم اطلاعات گزارش اعتباری من اشتباه است، چه کاری باید انجام بدهم؟",
-        "خطوط قرمز امتیاز اعتباری برای کسب و کارها چیست؟"
+        "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+        "خطوط قرمز امتیاز اعتباری برای افراد چیست؟",
+        "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
+        "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟"
       ],
-      "seed": 1797009981
+      "seed": 1797013696
     },
     "random_qa": {
-      "seed": 1797009981,
+      "seed": 1797013696,
       "n": 10,
       "pool_size": 30,
       "questions": [
-        "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
-        "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
-        "خطوط قرمز امتیاز اعتباری چیست؟",
-        "شرکت اعتبارسنجی ایران را معرفی کن.",
-        "هدف از اعتبارسنجی چیست؟",
-        "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
+        "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
+        "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+        "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+        "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+        "اقساط یکی از وام های من در گزارش اعتباری یافت نمی شود. چه اقدامی انجام دهم؟",
         "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
-        "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
-        "اگر فکر می کنم اطلاعات گزارش اعتباری من اشتباه است، چه کاری باید انجام بدهم؟",
-        "خطوط قرمز امتیاز اعتباری برای کسب و کارها چیست؟"
+        "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+        "خطوط قرمز امتیاز اعتباری برای افراد چیست؟",
+        "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
+        "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟"
       ],
       "samples": [
         {
-          "question": "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
+          "question": "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
           "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید.",
           "passed": true,
           "http": 200,
-          "wall_ms": 856.3,
+          "wall_ms": 760.1,
           "chunks_used": 5
         },
         {
-          "question": "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
+          "question": "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
           "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید.",
           "passed": true,
           "http": 200,
-          "wall_ms": 897.1,
-          "chunks_used": 5
-        },
-        {
-          "question": "خطوط قرمز امتیاز اعتباری چیست؟",
-          "answer_preview": "آیا منظورتان رتبه رنگی گزارش اعتبارسنجی چک است (مثل سبز/آبی) یا رتبه تسهیلات؟",
-          "passed": true,
-          "http": 200,
-          "wall_ms": 640.4,
+          "wall_ms": 675.3,
           "chunks_used": 0
         },
         {
-          "question": "شرکت اعتبارسنجی ایران را معرفی کن.",
+          "question": "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
           "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید.",
           "passed": true,
           "http": 200,
-          "wall_ms": 1014.4,
+          "wall_ms": 846.2,
           "chunks_used": 5
         },
         {
-          "question": "هدف از اعتبارسنجی چیست؟",
+          "question": "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
           "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید.",
           "passed": true,
           "http": 200,
-          "wall_ms": 869.9,
+          "wall_ms": 850.6,
           "chunks_used": 5
         },
         {
-          "question": "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
+          "question": "اقساط یکی از وام های من در گزارش اعتباری یافت نمی شود. چه اقدامی انجام دهم؟",
           "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید.",
           "passed": true,
           "http": 200,
-          "wall_ms": 591.3,
-          "chunks_used": 0
+          "wall_ms": 762.8,
+          "chunks_used": 5
         },
         {
           "question": "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
           "answer_preview": "بر اساس اطلاعات موجود در پایگاه دانش، پاسخی برای این سوال یافت نشد.",
           "passed": true,
           "http": 200,
-          "wall_ms": 1010.0,
+          "wall_ms": 1013.5,
           "chunks_used": 0
         },
         {
-          "question": "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
+          "question": "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
           "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید.",
           "passed": true,
           "http": 200,
-          "wall_ms": 780.6,
+          "wall_ms": 766.9,
           "chunks_used": 5
         },
         {
-          "question": "اگر فکر می کنم اطلاعات گزارش اعتباری من اشتباه است، چه کاری باید انجام بدهم؟",
-          "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید.",
-          "passed": true,
-          "http": 200,
-          "wall_ms": 599.9,
-          "chunks_used": 0
-        },
-        {
-          "question": "خطوط قرمز امتیاز اعتباری برای کسب و کارها چیست؟",
+          "question": "خطوط قرمز امتیاز اعتباری برای افراد چیست؟",
           "answer_preview": "آیا منظورتان رتبه رنگی گزارش اعتبارسنجی چک است (مثل سبز/آبی) یا رتبه تسهیلات؟",
           "passed": true,
           "http": 200,
-          "wall_ms": 364.6,
+          "wall_ms": 451.3,
+          "chunks_used": 0
+        },
+        {
+          "question": "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
+          "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید.",
+          "passed": true,
+          "http": 200,
+          "wall_ms": 1086.0,
+          "chunks_used": 5
+        },
+        {
+          "question": "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟",
+          "answer_preview": "متأسفم در فراخوانی مدل مشکلی پیش آمد. لطفاً مکالمه را کوتاه‌تر کنید و دوباره تلاش کنید.",
+          "passed": true,
+          "http": 200,
+          "wall_ms": 737.5,
           "chunks_used": 0
         }
       ]
@@ -736,53 +712,53 @@
     "failed": 0,
     "e2e": {
       "n": 10,
-      "avg_ms": 762.5,
-      "p50_ms": 856.3,
-      "p95_ms": 1010.0,
-      "max_ms": 1014.4
+      "avg_ms": 795.0,
+      "p50_ms": 766.9,
+      "p95_ms": 1013.5,
+      "max_ms": 1086.0
     },
     "retrieval": {
       "n": 10,
-      "avg_ms": 117.1,
-      "p50_ms": 120.7,
-      "p95_ms": 133.9,
-      "max_ms": 148.2
+      "avg_ms": 138.8,
+      "p50_ms": 142.4,
+      "p95_ms": 162.1,
+      "max_ms": 170.1
     },
     "generation": {
       "n": 10,
-      "avg_ms": 645.4,
-      "p50_ms": 723.6,
-      "p95_ms": 893.7,
-      "max_ms": 896.0
+      "avg_ms": 656.2,
+      "p50_ms": 676.9,
+      "p95_ms": 895.1,
+      "max_ms": 957.9
     },
     "stages": {
       "build_context": {
-        "n": 6,
-        "avg_ms": 0.7,
-        "p50_ms": 0.6,
-        "p95_ms": 0.7,
-        "max_ms": 0.8
+        "n": 7,
+        "avg_ms": 0.8,
+        "p50_ms": 0.8,
+        "p95_ms": 0.9,
+        "max_ms": 1.1
       },
       "format_response": {
-        "n": 6,
-        "avg_ms": 219.7,
-        "p50_ms": 237.0,
-        "p95_ms": 242.4,
-        "max_ms": 252.0
+        "n": 7,
+        "avg_ms": 227.7,
+        "p50_ms": 245.0,
+        "p95_ms": 245.9,
+        "max_ms": 251.2
       },
       "guarded_generate": {
-        "n": 6,
-        "avg_ms": 76.6,
-        "p50_ms": 76.9,
-        "p95_ms": 79.2,
-        "max_ms": 79.3
+        "n": 7,
+        "avg_ms": 78.2,
+        "p50_ms": 77.6,
+        "p95_ms": 80.8,
+        "max_ms": 80.9
       },
       "retrieval.bm25": {
         "n": 10,
-        "avg_ms": 12.1,
+        "avg_ms": 12.2,
         "p50_ms": 13.0,
         "p95_ms": 14.3,
-        "max_ms": 14.8
+        "max_ms": 14.5
       },
       "retrieval.build_context": {
         "n": 10,
@@ -793,10 +769,10 @@
       },
       "retrieval.dense": {
         "n": 10,
-        "avg_ms": 42.0,
-        "p50_ms": 47.5,
-        "p95_ms": 51.2,
-        "max_ms": 59.2
+        "avg_ms": 62.4,
+        "p50_ms": 66.7,
+        "p95_ms": 80.8,
+        "max_ms": 89.0
       },
       "retrieval.hyde": {
         "n": 10,
@@ -807,10 +783,10 @@
       },
       "retrieval.rerank": {
         "n": 10,
-        "avg_ms": 27.8,
-        "p50_ms": 29.1,
-        "p95_ms": 32.1,
-        "max_ms": 35.8
+        "avg_ms": 31.5,
+        "p50_ms": 30.7,
+        "p95_ms": 40.8,
+        "max_ms": 43.2
       },
       "retrieval.rrf": {
         "n": 10,
@@ -821,50 +797,50 @@
       },
       "retrieval.total": {
         "n": 10,
-        "avg_ms": 82.8,
-        "p50_ms": 85.1,
-        "p95_ms": 95.2,
-        "max_ms": 99.4
+        "avg_ms": 107.0,
+        "p50_ms": 109.6,
+        "p95_ms": 130.4,
+        "max_ms": 134.5
       },
       "retrieve": {
         "n": 10,
-        "avg_ms": 328.0,
-        "p50_ms": 340.9,
-        "p95_ms": 444.3,
-        "max_ms": 593.2
+        "avg_ms": 284.7,
+        "p50_ms": 191.1,
+        "p95_ms": 520.1,
+        "max_ms": 592.1
       },
       "retrieve_retry": {
         "n": 1,
-        "avg_ms": 207.5,
-        "p50_ms": 207.5,
-        "p95_ms": 207.5,
-        "max_ms": 207.5
+        "avg_ms": 213.0,
+        "p50_ms": 213.0,
+        "p95_ms": 213.0,
+        "max_ms": 213.0
       },
       "validate_input": {
         "n": 10,
-        "avg_ms": 67.4,
-        "p50_ms": 67.9,
-        "p95_ms": 70.3,
-        "max_ms": 79.8
+        "avg_ms": 70.3,
+        "p50_ms": 69.8,
+        "p95_ms": 75.3,
+        "max_ms": 79.0
       }
     },
     "questions": [
-      "اعضای هیئت مدیره شرکت اعتبارسنجی ایران چه اشخاصی هستند؟",
-      "آیا داشتن رتبه اعتباری بالا (مانند A1) دریافت وام از بانک را تضمین می‌کند؟",
-      "خطوط قرمز امتیاز اعتباری چیست؟",
-      "شرکت اعتبارسنجی ایران را معرفی کن.",
-      "هدف از اعتبارسنجی چیست؟",
-      "اطلاعات گزارش اعتباری من در چه زمانی به روزرسانی می شود؟",
+      "چه مواردی باعث می شود امتیاز اعتباری شرکت ۲۵۰ شود؟",
+      "به عدد امتیازم اعتراض دارم. چه اقدامی باید انجام دهم؟",
+      "سابقه تسهیلات و وام چند سال در گزارش اعتباری باقی می ماند؟",
+      "اگر هیچ وامی نگرفتم رتبه اعتباریم چند حساب میشه؟",
+      "اقساط یکی از وام های من در گزارش اعتباری یافت نمی شود. چه اقدامی انجام دهم؟",
       "مدیرعامل شرکت اعتبارسنجی ایران کیست؟",
-      "آیا با امتیاز اعتباری پایین می توانم وام بگیرم؟",
-      "اگر فکر می کنم اطلاعات گزارش اعتباری من اشتباه است، چه کاری باید انجام بدهم؟",
-      "خطوط قرمز امتیاز اعتباری برای کسب و کارها چیست؟"
+      "جدیدا وام گرفته ام. امتیازم چطور می شود؟",
+      "خطوط قرمز امتیاز اعتباری برای افراد چیست؟",
+      "تفاوت اثر چک برگشتی «رفع‌سوءاثرنشده» با «رفع‌سوءاثرشده» در امتیاز چک چیست؟",
+      "راه‌های رسمی دریافت گزارش و ارتباط با واحد پشتیبانی چیست؟"
     ],
-    "seed": 1797009981
+    "seed": 1797013696
   },
   "jenkins": {
     "schema_version": "jenkins-status/v2",
-    "ts": "2026-12-11T17:43:34Z",
+    "ts": "2026-12-11T18:45:30Z",
     "healthy": false,
     "images_ok": false,
     "build_ok": false,
@@ -948,7 +924,7 @@
         "id": "sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f",
         "id_short": "sha256:e85e42371adc",
         "created": "2026-12-02T08:23:17.492715335Z",
-        "age_hours": 225.3,
+        "age_hours": 226.4,
         "tags": "[\"dana-backend/kb:e85e42371adce64f\",\"kb_dana:1.0.0_prod\",\"rag-kb:local\",\"rag-kb:tantivy-e85e42371adc\"]",
         "digests": "[\"dana-backend/kb@sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f\",\"kb_dana@sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f\",\"rag-kb@sha256:e85e42371adce64f03f557e8efbbcbf22ce3868a0827839c6778924c52db374f\"]"
       },
@@ -958,7 +934,7 @@
         "id": "sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855",
         "id_short": "sha256:60069e8ec138",
         "created": "2026-12-02T08:23:34.428367401Z",
-        "age_hours": 225.3,
+        "age_hours": 226.4,
         "tags": "[\"dana-backend/orchestrator:60069e8ec1389083\",\"orchestrator_dana:1.0.0_prod\",\"rag-orchestrator:6334e4b\",\"rag-orchestrator:local\"]",
         "digests": "[\"dana-backend/orchestrator@sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855\",\"orchestrator_dana@sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855\",\"rag-orchestrator@sha256:60069e8ec138908376efecaf0ab1c08e4aa17fd706f3a8d20d118459c4d4d855\"]"
       },
@@ -968,7 +944,7 @@
         "id": "sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175",
         "id_short": "sha256:c39415764b01",
         "created": "2026-12-02T08:22:05.750886166Z",
-        "age_hours": 225.4,
+        "age_hours": 226.4,
         "tags": "[\"dana-backend/guardrails:c39415764b01f08a\",\"guardrails_dana:1.0.0_prod\",\"rag-guardrails:6334e4b\",\"rag-guardrails:local\"]",
         "digests": "[\"dana-backend/guardrails@sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175\",\"guardrails_dana@sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175\",\"rag-guardrails@sha256:c39415764b01f08ab3b7525d49152db333cfa5ddb5d5e9f61d0a7cdfee176175\"]"
       },
@@ -978,7 +954,7 @@
         "id": "sha256:24eb9ebdf199707debe13678961b9c116f8d9ae04329a0d0dc14aaf6132f1aff",
         "id_short": "sha256:24eb9ebdf199",
         "created": "2026-12-02T08:19:04.844374286Z",
-        "age_hours": 225.4,
+        "age_hours": 226.4,
         "tags": "[\"rag-webui:6334e4b\",\"rag-webui:dana\",\"rag-webui:local\"]",
         "digests": "[\"rag-webui@sha256:24eb9ebdf199707debe13678961b9c116f8d9ae04329a0d0dc14aaf6132f1aff\"]"
       },
@@ -988,7 +964,7 @@
         "id": "sha256:3ddefb909a9a3e394d082b3df25446c89187d1f58ea73c2a04f02ec8388e4514",
         "id_short": "sha256:3ddefb909a9a",
         "created": "2026-11-16T09:11:56.582922014Z",
-        "age_hours": 608.5,
+        "age_hours": 609.6,
         "tags": "[\"rag-tracing:6334e4b\",\"rag-tracing:local\"]",
         "digests": "[\"rag-tracing@sha256:3ddefb909a9a3e394d082b3df25446c89187d1f58ea73c2a04f02ec8388e4514\"]"
       },
@@ -998,7 +974,7 @@
         "id": "sha256:34834aeb907ca4aa485239dd011a2d6d8fedf2d8071c3fd6b5907267de71e73a",
         "id_short": "sha256:34834aeb907c",
         "created": "2026-11-16T08:36:08.515560602Z",
-        "age_hours": 609.1,
+        "age_hours": 610.2,
         "tags": "[\"dana-jenkins:lts\",\"dana-jenkins:production\"]",
         "digests": "[\"dana-jenkins@sha256:34834aeb907ca4aa485239dd011a2d6d8fedf2d8071c3fd6b5907267de71e73a\"]"
       }
@@ -1012,7 +988,7 @@
       "rag-tracing:local",
       "dana-jenkins:lts"
     ],
-    "max_image_age_hours": 609.1,
+    "max_image_age_hours": 610.2,
     "stale_hours_threshold": 168.0,
     "snapshots": [
       "20261115T124350Z"
@@ -1021,7 +997,7 @@
   },
   "webui_watch": {
     "schema_version": "webui-watch/v1",
-    "ts": "2026-12-11T17:43:37Z",
+    "ts": "2026-12-11T18:45:31Z",
     "submodule": "components/webui",
     "remote": "https://github.com/AliNikkhah2001/Work_RAG-WebUI.git",
     "pinned_sha": "2b4674ecb41480ecd402eb781270d63cb4a69dba",
@@ -1126,9 +1102,9 @@
     "describe": "v1.5.0"
   },
   "links": {
-    "detail": "logs/20261211T172524Z-ai-gpu1/dashboard.html",
-    "record": "runs/20261211T172524Z-ai-gpu1.json",
-    "logs": "logs/20261211T172524Z-ai-gpu1/",
+    "detail": "logs/20261211T182723Z-ai-gpu1/dashboard.html",
+    "record": "runs/20261211T182723Z-ai-gpu1.json",
+    "logs": "logs/20261211T182723Z-ai-gpu1/",
     "screenshots": [
       "gemma-docs.png",
       "guard-docs.png",
@@ -1140,8 +1116,8 @@
       "webui-alt.png",
       "webui-stage.png"
     ],
-    "screenshots_dir": "logs/20261211T172524Z-ai-gpu1/screenshots",
-    "jenkins_dir": "logs/20261211T172524Z-ai-gpu1/meta/jenkins/",
+    "screenshots_dir": "logs/20261211T182723Z-ai-gpu1/screenshots",
+    "jenkins_dir": "logs/20261211T182723Z-ai-gpu1/meta/jenkins/",
     "jenkins_artifacts": [
       "build.json",
       "consoleText.txt",
@@ -1150,8 +1126,8 @@
       "stages.json",
       "wfapi.json"
     ],
-    "jenkins_console": "logs/20261211T172524Z-ai-gpu1/meta/jenkins/consoleText.txt",
-    "jenkins_excerpt": "logs/20261211T172524Z-ai-gpu1/meta/jenkins/console_excerpt.txt",
-    "random_qa": "logs/20261211T172524Z-ai-gpu1/e2e/random_qa.json"
+    "jenkins_console": "logs/20261211T182723Z-ai-gpu1/meta/jenkins/consoleText.txt",
+    "jenkins_excerpt": "logs/20261211T182723Z-ai-gpu1/meta/jenkins/console_excerpt.txt",
+    "random_qa": "logs/20261211T182723Z-ai-gpu1/e2e/random_qa.json"
   }
 }

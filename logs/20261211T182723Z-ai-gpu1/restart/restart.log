@@ -1,0 +1,24 @@
+Restart attempt at 2026-12-11T18:27:42Z
+Machine type: production_gpu
+Detected stack mode: compose
+
+--- Production GPU mode: compose stack restart ---
+Bringing up compose stack dana-prod with /splunk-data/production/Work_Credit-RAG_Phase1/deploy/compose/.env.prod
+ Container dana-prod-redis-1 Recreate 
+ Container dana-prod-tracing-1 Recreate 
+ Container dana-prod-guardrails-1 Recreate 
+ Container dana-prod-postgres-1 Recreate 
+ Container dana-prod-postgres-1 Recreated 
+ Container dana-prod-redis-1 Recreated 
+ Container dana-prod-guardrails-1 Recreated 
+ Container dana-prod-tracing-1 Recreated 
+ Container dana-prod-tracing-1 Starting 
+ Container dana-prod-postgres-1 Starting 
+ Container dana-prod-guardrails-1 Starting 
+ Container dana-prod-redis-1 Starting 
+Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint dana-prod-guardrails-1 (a65b8a53d236ff18e9ccc3111b703a3108161305d6e6de3859088297ef3677ef): Bind for 0.0.0.0:8200 failed: port is already allocated
+[1;33m[WARN][0m compose up returned non-zero
+ Container dana-jenkins-prod Running 
+[0;32m[OK][0m   jenkins compose up succeeded
+prod-guardrails-1 (a65b8a53d236ff18e9ccc3111b703a3108161305d6e6de3859088297ef3677ef): Bind for 0.0.0.0:8200 failed: port is already allocated
+ Container dana-jenkins-prod Running 
