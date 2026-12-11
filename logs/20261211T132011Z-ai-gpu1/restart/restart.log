@@ -1,0 +1,29 @@
+Restart attempt at 2026-12-11T13:20:27Z
+Machine type: production_gpu
+Detected stack mode: compose
+
+--- Production GPU mode: compose stack restart ---
+Bringing up compose stack dana-prod with /splunk-data/production/Work_Credit-RAG_Phase1/deploy/compose/.env.prod
+ Container dana-prod-tracing-1 Starting 
+ Container dana-prod-redis-1 Starting 
+ Container dana-prod-postgres-1 Starting 
+ Container dana-prod-guardrails-1 Starting 
+ Container dana-prod-guardrails-1 Started 
+ Container dana-prod-postgres-1 Started 
+ Container dana-prod-redis-1 Started 
+ Container dana-prod-postgres-1 Waiting 
+ Container dana-prod-redis-1 Waiting 
+ Container dana-prod-tracing-1 Started 
+ Container dana-prod-postgres-1 Healthy 
+ Container dana-prod-redis-1 Healthy 
+ Container dana-prod-kb-1 Starting 
+ Container dana-prod-kb-1 Started 
+ Container dana-prod-kb-1 Waiting 
+ Container dana-prod-guardrails-1 Waiting 
+ Container dana-prod-kb-1 Error dependency kb failed to start
+ Container dana-prod-guardrails-1 Error dependency guardrails failed to start
+dependency failed to start: container dana-prod-kb-1 is unhealthy
+[1;33m[WARN][0m compose up returned non-zero
+ Container dana-jenkins-prod Running 
+[0;32m[OK][0m   jenkins compose up succeeded
+ner dana-jenkins-prod Running 
