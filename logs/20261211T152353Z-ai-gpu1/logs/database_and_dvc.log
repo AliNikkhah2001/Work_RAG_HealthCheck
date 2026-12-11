@@ -3,15 +3,6 @@ no postgresql log files found in standard locations
 
 === Docker postgres container logs ===
 === container: dana-prod-postgres-1 ===
-2026-12-09T14:22:53.525919029Z 
-2026-12-09T14:22:53.525962164Z PostgreSQL Database directory appears to contain a database; Skipping initialization
-2026-12-09T14:22:53.525968025Z 
-2026-12-09T14:22:53.557296122Z 2026-12-09 14:22:53.557 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
-2026-12-09T14:22:53.557318946Z 2026-12-09 14:22:53.557 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
-2026-12-09T14:22:53.557323800Z 2026-12-09 14:22:53.557 UTC [1] LOG:  listening on IPv6 address "::", port 5432
-2026-12-09T14:22:53.559696647Z 2026-12-09 14:22:53.559 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
-2026-12-09T14:22:53.563459760Z 2026-12-09 14:22:53.563 UTC [29] LOG:  database system was shut down at 2026-12-09 13:21:34 UTC
-2026-12-09T14:22:53.569340462Z 2026-12-09 14:22:53.569 UTC [1] LOG:  database system is ready to accept connections
 === container: dana-backend-postgres-1 ===
 2026-12-09T10:03:21.721937582Z The files belonging to this database system will be owned by user "postgres".
 2026-12-09T10:03:21.722031231Z This user must also own the server process.
