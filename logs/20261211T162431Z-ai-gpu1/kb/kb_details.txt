@@ -1,26 +1,8 @@
 === Knowledgebase container ===
-KB container: dana-backend-kb-1
+KB container: dana-prod-kb-1
 --- KB container env ---
-KB_RERANKER_BACKEND=local
-NO_PROXY=localhost,127.0.0.1,kb,guardrails,orchestrator,postgres,redis,tracing,172.30.110.1
-no_proxy=localhost,127.0.0.1,kb,guardrails,orchestrator,postgres,redis,tracing,172.30.110.1
-KB_DB_MODE=pgvector
-KB_EMBED_DEVICE=cuda:0
-KB_WEB_HOST=0.0.0.0
-KB_OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
-KB_EMBED_DIM=384
-KB_WEB_PORT=8000
-KB_OPENROUTER_API_KEY=
-KB_DB_URL=postgresql://REDACTED
-KB_EMBED_BACKEND=local
-KB_REDIS_URL=redis://REDACTED
-KB_RERANKER_MODEL=/opt/dana-hf-cache/models--BAAI--bge-reranker-v2-m3/snapshots/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
-KB_RERANKER_DEVICE=cuda:0
-KB_EMBED_MODEL=/opt/dana-hf-cache/models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/e8f8c211226b894fcb81acc59f3b34ba3efd5f42
-KB_USE_TANTIVY=true
 
 --- KB container processes ---
-OCI runtime exec failed: exec failed: unable to start container process: exec: "ps": executable file not found in $PATH
 
 === KB search API health ===
 {
@@ -661,16 +643,16 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
         }
     ],
     "injected_entities": [],
-    "elapsed_ms": 69.5,
-    "rerank_ms": 29.3,
+    "elapsed_ms": 58.6,
+    "rerank_ms": 25.2,
     "stage_ms": {
-        "bm25": 8.0,
-        "dense": 31.4,
+        "bm25": 5.5,
+        "dense": 27.2,
         "hyde": 0.0,
         "rrf": 0.3,
-        "rerank": 29.3,
+        "rerank": 25.2,
         "build_context": 0.0,
-        "total": 69.5
+        "total": 58.6
     },
     "config": {
         "keyword_boost": 3.0,
