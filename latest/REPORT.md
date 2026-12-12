@@ -1,8 +1,8 @@
-# GPU Full Recovery Report — `20261212T074125Z-ai-gpu1`
+# GPU Full Recovery Report — `20261212T084240Z-ai-gpu1`
 
 | Field | Value |
 |------|------|
-| UTC | 2026-12-12T08:00:45Z |
+| UTC | 2026-12-12T09:02:24Z |
 | Host | ai-gpu1 |
 | Status | **HEALTHY** |
 | Mode | `compose` |
@@ -62,7 +62,7 @@ random_qa_7 http=200
 random_qa_8 http=200
 random_qa_9 http=200
 random_qa_10 http=200
-random_qa_batch passed=10/10 seed=1797061341
+random_qa_batch passed=10/10 seed=1797065026
 qa_pass=10/10
 ```
 
@@ -163,19 +163,19 @@ KB container: dana-prod-kb-1
 
 ## Post-restart processes
 ```
-root        6428  0.2  0.0  58280 56424 ?        Ss   Dec09  11:18 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-root        6447  0.9  0.0 5421920 406104 ?      Ssl  Dec09  37:50 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-root        6602  0.2  0.0  58748 57096 ?        Ss   Dec09  12:00 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-999         6674  0.0  0.0 220368 71824 ?        Ss   Dec09   1:33 postgres
+root        6428  0.2  0.0  58280 56424 ?        Ss   Dec09  11:28 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+root        6447  0.9  0.0 5421952 406124 ?      Ssl  Dec09  38:24 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root        6602  0.2  0.0  58748 57104 ?        Ss   Dec09  12:11 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999         6674  0.0  0.0 220368 71824 ?        Ss   Dec09   1:34 postgres
 999         6681  0.0  0.0 17247808 409528 ?     Ss   Dec09   0:16 postgres
-999         6714  0.0  0.0 220368 71912 ?        Ss   Dec09   1:31 postgres
+999         6714  0.0  0.0 220368 71912 ?        Ss   Dec09   1:32 postgres
 root        6750  0.0  0.0   2564  2264 ?        Ss   Dec09   0:14 /usr/bin/tini -- /usr/local/bin/jenkins.sh
 999         7525  0.0  0.0 17247940 192704 ?     Ss   Dec09   0:00 postgres: checkpointer 
 999         7526  0.0  0.0 17247964 192360 ?     Ss   Dec09   0:03 postgres: background writer 
 999         7528  0.0  0.0 17247808 77500 ?      Ss   Dec09   0:03 postgres: walwriter 
 999         7529  0.0  0.0 17249404 62100 ?      Ss   Dec09   0:03 postgres: autovacuum launcher 
 999         7530  0.0  0.0 17249392 61652 ?      Ss   Dec09   0:00 postgres: logical replication launcher 
-root        7709  0.3  0.0 42851800 988804 ?     Sl   Dec09  14:30 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
+root        7709  0.3  0.1 42851800 1115696 ?    Sl   Dec09  14:40 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
 999         7937  0.0  0.0 220500 63336 ?        Ss   Dec09   0:00 postgres: checkpointer 
 999         7938  0.0  0.0 220524 62648 ?        Ss   Dec09   0:03 postgres: background writer 
 999         7942  0.0  0.0 220368 65140 ?        Ss   Dec09   0:03 postgres: walwriter 
@@ -186,9 +186,16 @@ root        7709  0.3  0.0 42851800 988804 ?     Sl   Dec09  14:30 java -Duser.h
 999         8131  0.0  0.0 220368 65104 ?        Ss   Dec09   0:03 postgres: walwriter 
 999         8132  0.0  0.0 221964 61972 ?        Ss   Dec09   0:05 postgres: autovacuum launcher 
 999         8133  0.0  0.0 221952 61684 ?        Ss   Dec09   0:00 postgres: logical replication launcher 
-999         8397  0.0  0.0 225728 69064 ?        Ss   Dec09   0:17 postgres: postgres kb_manager 172.30.101.7(60606) idle
-999        18269  0.0  0.0 225920 75052 ?        Ss   Dec09   1:11 postgres: postgres kb_manager 172.30.1.6(35046) idle
-999       422997  0.0  0.0 225804 74788 ?        Ss   Dec09   1:05 postgres: postgres kb_manager 172.30.1.6(57978) idle
+999         8397  0.0  0.0 225728 69064 ?        Ss   Dec09   0:18 postgres: postgres kb_manager 172.30.101.7(60606) idle
+999        18269  0.0  0.0 225920 75052 ?        Ss   Dec09   1:13 postgres: postgres kb_manager 172.30.1.6(35046) idle
+999       422997  0.0  0.0 225804 74788 ?        Ss   Dec09   1:07 postgres: postgres kb_manager 172.30.1.6(57978) idle
+999      2339423  0.2  0.0 220368 29956 ?        Ss   08:43   0:00 postgres
+root     2339435  1.5  0.0  59320 51004 ?        Ss   08:43   0:00 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999      2339558  0.0  0.0 220500  6248 ?        Ss   08:43   0:00 postgres: checkpointer 
+999      2339559  0.0  0.0 220524  6692 ?        Ss   08:43   0:00 postgres: background writer 
+999      2339561  0.0  0.0 220368 10392 ?        Ss   08:43   0:00 postgres: walwriter 
+999      2339562  0.0  0.0 221964  9348 ?        Ss   08:43   0:00 postgres: autovacuum launcher 
+999      2339563  0.0  0.0 221952  8388 ?        Ss   08:43   0:00 postgres: logical replication launcher 
 ```
 
 ## How to re-run
@@ -196,4 +203,4 @@ root        7709  0.3  0.0 42851800 988804 ?     Sl   Dec09  14:30 java -Duser.h
 DANA_HOST_REPO=/splunk-data/production/Work_Credit-RAG_Phase1 bash /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/scripts/gpu_full_recover_report.sh
 ```
 
-Artifacts live under `docs/ops/gpu-recover-reports/20261212T074125Z-ai-gpu1/` in Work_RAG-Server-Setup.
+Artifacts live under `docs/ops/gpu-recover-reports/20261212T084240Z-ai-gpu1/` in Work_RAG-Server-Setup.
