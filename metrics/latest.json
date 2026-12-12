@@ -1,7 +1,7 @@
 {
   "schema_version": "metrics-point/v1",
-  "ts": "2026-12-12T20:58:16Z",
-  "run_id": "20261212T205816Z-ai-gpu1",
+  "ts": "2026-12-12T21:59:21Z",
+  "run_id": "20261212T215921Z-ai-gpu1",
   "machine": "ai-gpu1",
   "status": "HEALTHY",
   "core_up": 4,
@@ -46,7 +46,7 @@
   },
   "qa": null,
   "kb_match": "match",
-  "latency_e2e_p50_ms": 9402.2,
+  "latency_e2e_p50_ms": 8235.2,
   "jenkins_healthy": false,
   "gpu_util_pct": 0.0,
   "mem_used_mb": 32768.0
