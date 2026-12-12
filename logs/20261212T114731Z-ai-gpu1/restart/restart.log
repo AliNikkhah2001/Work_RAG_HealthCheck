@@ -1,24 +1,24 @@
-Restart attempt at 2026-12-10T11:47:41Z
+Restart attempt at 2026-12-12T11:47:52Z
 Machine type: production_gpu
 Detected stack mode: compose
 
 --- Production GPU mode: compose stack restart ---
 Bringing up compose stack dana-prod with /splunk-data/production/Work_Credit-RAG_Phase1/deploy/compose/.env.prod
- Container dana-prod-redis-1 Recreate 
  Container dana-prod-postgres-1 Recreate 
  Container dana-prod-guardrails-1 Recreate 
  Container dana-prod-tracing-1 Recreate 
- Container dana-prod-redis-1 Recreated 
+ Container dana-prod-redis-1 Recreate 
  Container dana-prod-postgres-1 Recreated 
- Container dana-prod-tracing-1 Recreated 
+ Container dana-prod-redis-1 Recreated 
  Container dana-prod-guardrails-1 Recreated 
- Container dana-prod-redis-1 Starting 
- Container dana-prod-guardrails-1 Starting 
+ Container dana-prod-tracing-1 Recreated 
  Container dana-prod-tracing-1 Starting 
  Container dana-prod-postgres-1 Starting 
-Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint dana-prod-redis-1 (04d15ae60897b2f30e53ecc92d6a61c3ec9cc08e8d8e5f7e915105f82b39e475): Bind for 0.0.0.0:16379 failed: port is already allocated
+ Container dana-prod-guardrails-1 Starting 
+ Container dana-prod-redis-1 Starting 
+Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint dana-prod-guardrails-1 (3e65267049b1c72db6f44e8b1fbda658a5dabcf5c69faa8b5b8fc4cb04b76262): Bind for 0.0.0.0:8200 failed: port is already allocated
 [1;33m[WARN][0m compose up returned non-zero
  Container dana-jenkins-prod Running 
 [0;32m[OK][0m   jenkins compose up succeeded
-prod-redis-1 (04d15ae60897b2f30e53ecc92d6a61c3ec9cc08e8d8e5f7e915105f82b39e475): Bind for 0.0.0.0:16379 failed: port is already allocated
+prod-guardrails-1 (3e65267049b1c72db6f44e8b1fbda658a5dabcf5c69faa8b5b8fc4cb04b76262): Bind for 0.0.0.0:8200 failed: port is already allocated
  Container dana-jenkins-prod Running 
