@@ -1,0 +1,300 @@
+{
+  "schema_version": "host-inventory/v1",
+  "hostname": "ai-gpu1",
+  "ts": "2026-12-12T00:49:53Z",
+  "ports": [
+    {
+      "port": 3000,
+      "open": false,
+      "connect_ms": 0.3
+    },
+    {
+      "port": 3001,
+      "open": false,
+      "connect_ms": 0.1
+    },
+    {
+      "port": 8000,
+      "open": true,
+      "connect_ms": 0.1
+    },
+    {
+      "port": 8001,
+      "open": true,
+      "connect_ms": 0.1
+    },
+    {
+      "port": 8002,
+      "open": true,
+      "connect_ms": 0.1
+    },
+    {
+      "port": 8003,
+      "open": true,
+      "connect_ms": 0.2
+    },
+    {
+      "port": 8010,
+      "open": false,
+      "connect_ms": 0.1
+    },
+    {
+      "port": 8085,
+      "open": true,
+      "connect_ms": 0.1
+    },
+    {
+      "port": 8088,
+      "open": true,
+      "connect_ms": 0.1
+    },
+    {
+      "port": 8100,
+      "open": true,
+      "connect_ms": 0.1
+    },
+    {
+      "port": 8200,
+      "open": true,
+      "connect_ms": 0.1
+    },
+    {
+      "port": 9000,
+      "open": false,
+      "connect_ms": 0.1
+    },
+    {
+      "port": 13000,
+      "open": false,
+      "connect_ms": 0.1
+    },
+    {
+      "port": 13100,
+      "open": true,
+      "connect_ms": 0.1
+    },
+    {
+      "port": 18000,
+      "open": true,
+      "connect_ms": 0.2
+    },
+    {
+      "port": 18100,
+      "open": true,
+      "connect_ms": 0.1
+    },
+    {
+      "port": 18200,
+      "open": true,
+      "connect_ms": 0.1
+    },
+    {
+      "port": 50000,
+      "open": true,
+      "connect_ms": 0.5
+    }
+  ],
+  "memory": {
+    "total_mb": 1.0,
+    "used_mb": 26624.0,
+    "free_mb": 855040.0,
+    "available_mb": 1003520.0,
+    "raw": "Mem:           1.0Ti        26Gi       835Gi       449Mi       153Gi       980Gi"
+  },
+  "disk": [
+    {
+      "filesystem": "/dev/mapper/ubuntu--vg-ubuntu--lv",
+      "size": "96G",
+      "used": "38G",
+      "avail": "53G",
+      "use_pct": "42",
+      "mount": "/"
+    },
+    {
+      "filesystem": "/dev/sdb1",
+      "size": "6.0T",
+      "used": "2.3T",
+      "avail": "3.4T",
+      "use_pct": "41",
+      "mount": "/splunk-data"
+    },
+    {
+      "filesystem": "/dev/mapper/ubuntu--vg-ubuntu--lv",
+      "size": "96G",
+      "used": "38G",
+      "avail": "53G",
+      "use_pct": "42",
+      "mount": "/"
+    }
+  ],
+  "gpu": [
+    {
+      "index": 0,
+      "name": "NVIDIA H200 NVL",
+      "mem_total_mb": 143771.0,
+      "mem_used_mb": 4685.0,
+      "util_pct": 0.0,
+      "temp_c": 30.0
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA H200 NVL",
+      "mem_total_mb": 143771.0,
+      "mem_used_mb": 3255.0,
+      "util_pct": 0.0,
+      "temp_c": 28.0
+    }
+  ],
+  "docker": [
+    {
+      "name": "dana-prod-postgres-1",
+      "image": "pgvector/pgvector:pg16",
+      "status": "Up 17 minutes (healthy)",
+      "ports": ""
+    },
+    {
+      "name": "dana-prod-redis-1",
+      "image": "redis:7-alpine",
+      "status": "Up 17 minutes (healthy)",
+      "ports": ""
+    },
+    {
+      "name": "dana-prod-tracing-1",
+      "image": "rag-tracing:local",
+      "status": "Up 17 minutes (healthy)",
+      "ports": ""
+    },
+    {
+      "name": "dana-prod-guardrails-1",
+      "image": "rag-guardrails:local",
+      "status": "Up 17 minutes (healthy)",
+      "ports": ""
+    },
+    {
+      "name": "dana-trt-network-anchor",
+      "image": "redis_dana:1.0.0_prod",
+      "status": "Up 2 days",
+      "ports": "6379/tcp"
+    },
+    {
+      "name": "dana-backend-orchestrator-1",
+      "image": "orchestrator_dana:1.0.0_prod",
+      "status": "Up 2 days (healthy)",
+      "ports": "0.0.0.0:8100->8100/tcp"
+    },
+    {
+      "name": "dana-backend-kb-1",
+      "image": "kb_dana:1.0.0_prod",
+      "status": "Up 2 days (healthy)",
+      "ports": "0.0.0.0:8000->8000/tcp"
+    },
+    {
+      "name": "dana-backend-redis-1",
+      "image": "redis_dana:1.0.0_prod",
+      "status": "Up 2 days (healthy)",
+      "ports": "0.0.0.0:16379->6379/tcp"
+    },
+    {
+      "name": "dana-backend-guardrails-1",
+      "image": "guardrails_dana:1.0.0_prod",
+      "status": "Up 2 days (healthy)",
+      "ports": "0.0.0.0:8200->8200/tcp"
+    },
+    {
+      "name": "dana-backend-tracing-1",
+      "image": "tracing_dana:1.0.0_prod",
+      "status": "Up 2 days (healthy)",
+      "ports": "0.0.0.0:13002->3000/tcp"
+    },
+    {
+      "name": "dana-backend-postgres-1",
+      "image": "postgres_dana:1.0.0_prod",
+      "status": "Up 2 days (healthy)",
+      "ports": "0.0.0.0:15432->5432/tcp"
+    },
+    {
+      "name": "rag-embed-prod-8003",
+      "image": "rag-embed:production",
+      "status": "Up 2 days (healthy)",
+      "ports": "0.0.0.0:8003->8001/tcp, [::]:8003->8001/tcp"
+    },
+    {
+      "name": "rag-embed-prod-8002",
+      "image": "rag-embed:production",
+      "status": "Up 2 days (healthy)",
+      "ports": "0.0.0.0:8002->8001/tcp, [::]:8002->8001/tcp"
+    },
+    {
+      "name": "rag-embed-prod-8001",
+      "image": "rag-embed:production",
+      "status": "Up 2 days (healthy)",
+      "ports": "0.0.0.0:8001->8001/tcp, [::]:8001->8001/tcp"
+    },
+    {
+      "name": "dana-jenkins-prod",
+      "image": "dana-jenkins:production",
+      "status": "Up 2 days",
+      "ports": "127.0.0.1:50000->50000/tcp, 127.0.0.1:8085->8080/tcp"
+    },
+    {
+      "name": "dana-stage-webui-1",
+      "image": "4e76b1243fab",
+      "status": "Up 2 days (healthy)",
+      "ports": "127.0.0.1:13100->8080/tcp"
+    },
+    {
+      "name": "dana-stage-orchestrator-1",
+      "image": "a865567e3a18",
+      "status": "Up 2 days (healthy)",
+      "ports": "127.0.0.1:18100->8100/tcp"
+    },
+    {
+      "name": "dana-stage-guardrails-1",
+      "image": "0f3a49c6bfe2",
+      "status": "Up 2 days (healthy)",
+      "ports": "127.0.0.1:18200->8200/tcp"
+    },
+    {
+      "name": "dana-stage-kb-1",
+      "image": "e3e94a77cac2",
+      "status": "Up 2 days (healthy)",
+      "ports": "127.0.0.1:18000->8000/tcp"
+    },
+    {
+      "name": "dana-stage-litellm-1",
+      "image": "ghcr.io/berriai/litellm:main-latest",
+      "status": "Up 2 days (healthy)",
+      "ports": "127.0.0.1:14000->4000/tcp"
+    },
+    {
+      "name": "dana-stage-redis-1",
+      "image": "redis:7-alpine",
+      "status": "Up 2 days (healthy)",
+      "ports": "127.0.0.1:26379->6379/tcp"
+    },
+    {
+      "name": "dana-stage-postgres-1",
+      "image": "pgvector/pgvector:pg16",
+      "status": "Up 2 days (healthy)",
+      "ports": "127.0.0.1:25432->5432/tcp"
+    },
+    {
+      "name": "dana-stage-tracing-1",
+      "image": "129c506c7412",
+      "status": "Up 2 days (healthy)",
+      "ports": "127.0.0.1:13001->3000/tcp"
+    },
+    {
+      "name": "pgvector-kb-prod",
+      "image": "pgvector/pgvector:pg16",
+      "status": "Up 2 days",
+      "ports": "127.0.0.1:5432->5432/tcp"
+    }
+  ],
+  "listening_raw": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \nudp   UNCONN 0      0         127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=3028277,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=3028277,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \nudp   UNCONN 0      0            0.0.0.0:15000      0.0.0.0:*    users:((\"klnagent\",pid=3028840,fd=31))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \nudp   UNCONN 0      0               [::]:15000         [::]:*    users:((\"klnagent\",pid=3028840,fd=32))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=3028277,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \ntcp   LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=3028277,fd=17))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \ntcp   LISTEN 0      2048       127.0.0.1:41537      0.0.0.0:*    users:((\"klnagent\",pid=3028840,fd=30))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \ntcp   LISTEN 0      511          0.0.0.0:8088       0.0.0.0:*    users:((\"nginx\",pid=3028070,fd=5),(\"nginx\",pid=3028069,fd=5),(\"nginx\",pid=3028068,fd=5),(\"nginx\",pid=3028067,fd=5),(\"nginx\",pid=3028066,fd=5),(\"nginx\",pid=3028065,fd=5),(\"nginx\",pid=3028064,fd=5),(\"nginx\",pid=3028063,fd=5),(\"nginx\",pid=3028062,fd=5),(\"nginx\",pid=3028061,fd=5),(\"nginx\",pid=3028060,fd=5),(\"nginx\",pid=3028059,fd=5),(\"nginx\",pid=3028058,fd=5),(\"nginx\",pid=3028057,fd=5),(\"nginx\",pid=3028056,fd=5),(\"nginx\",pid=3028055,fd=5),(\"nginx\",pid=3028054,fd=5),(\"nginx\",pid=3028053,fd=5),(\"nginx\",pid=3028052,fd=5),(\"nginx\",pid=3028051,fd=5),(\"nginx\",pid=3028050,fd=5),(\"nginx\",pid=3028049,fd=5),(\"nginx\",pid=3028048,fd=5),(\"nginx\",pid=3028047,fd=5),",
+  "loadavg": [
+    1.4462890625,
+    1.306640625,
+    1.3828125
+  ]
+}
