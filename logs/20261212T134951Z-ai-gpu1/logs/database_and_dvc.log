@@ -3,17 +3,17 @@ no postgresql log files found in standard locations
 
 === Docker postgres container logs ===
 === container: dana-prod-postgres-1 ===
-2026-12-10T12:49:40.568203092Z 
-2026-12-10T12:49:40.568239917Z PostgreSQL Database directory appears to contain a database; Skipping initialization
-2026-12-10T12:49:40.568245389Z 
-2026-12-10T12:49:40.597457451Z 2026-12-10 12:49:40.597 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
-2026-12-10T12:49:40.598011468Z 2026-12-10 12:49:40.597 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
-2026-12-10T12:49:40.598038919Z 2026-12-10 12:49:40.597 UTC [1] LOG:  listening on IPv6 address "::", port 5432
-2026-12-10T12:49:40.600383272Z 2026-12-10 12:49:40.600 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
-2026-12-10T12:49:40.604821103Z 2026-12-10 12:49:40.604 UTC [29] LOG:  database system was shut down at 2026-12-10 11:47:41 UTC
-2026-12-10T12:49:40.611041920Z 2026-12-10 12:49:40.610 UTC [1] LOG:  database system is ready to accept connections
-2026-12-10T12:54:40.654041311Z 2026-12-10 12:54:40.653 UTC [27] LOG:  checkpoint starting: time
-2026-12-10T12:54:40.667523676Z 2026-12-10 12:54:40.667 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.001 s, total=0.014 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/25D0798, redo lsn=0/25D0760
+2026-12-12T12:48:39.643641187Z 
+2026-12-12T12:48:39.643690226Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-12T12:48:39.643696546Z 
+2026-12-12T12:48:39.669480800Z 2026-12-12 12:48:39.669 UTC [1] LOG:  starting PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-12T12:48:39.669509457Z 2026-12-12 12:48:39.669 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-12T12:48:39.669514518Z 2026-12-12 12:48:39.669 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-12T12:48:39.671836628Z 2026-12-12 12:48:39.671 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-12T12:48:39.675834339Z 2026-12-12 12:48:39.675 UTC [29] LOG:  database system was shut down at 2026-12-12 11:47:52 UTC
+2026-12-12T12:48:39.681952660Z 2026-12-12 12:48:39.681 UTC [1] LOG:  database system is ready to accept connections
+2026-12-12T12:53:39.707520325Z 2026-12-12 12:53:39.706 UTC [27] LOG:  checkpoint starting: time
+2026-12-12T12:53:39.720493042Z 2026-12-12 12:53:39.719 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.002 s, total=0.013 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/25D2DF0, redo lsn=0/25D2DB8
 === container: dana-backend-postgres-1 ===
 2026-12-09T10:03:21.721937582Z The files belonging to this database system will be owned by user "postgres".
 2026-12-09T10:03:21.722031231Z This user must also own the server process.
