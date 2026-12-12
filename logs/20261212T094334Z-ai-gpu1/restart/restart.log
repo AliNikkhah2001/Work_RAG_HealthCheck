@@ -1,24 +1,24 @@
-Restart attempt at 2026-12-10T09:46:22Z
+Restart attempt at 2026-12-12T09:43:54Z
 Machine type: production_gpu
 Detected stack mode: compose
 
 --- Production GPU mode: compose stack restart ---
 Bringing up compose stack dana-prod with /splunk-data/production/Work_Credit-RAG_Phase1/deploy/compose/.env.prod
- Container dana-prod-redis-1 Recreate 
  Container dana-prod-guardrails-1 Recreate 
  Container dana-prod-postgres-1 Recreate 
+ Container dana-prod-redis-1 Recreate 
  Container dana-prod-tracing-1 Recreate 
- Container dana-prod-postgres-1 Recreated 
  Container dana-prod-redis-1 Recreated 
- Container dana-prod-tracing-1 Recreated 
+ Container dana-prod-postgres-1 Recreated 
  Container dana-prod-guardrails-1 Recreated 
- Container dana-prod-postgres-1 Starting 
- Container dana-prod-redis-1 Starting 
- Container dana-prod-guardrails-1 Starting 
+ Container dana-prod-tracing-1 Recreated 
  Container dana-prod-tracing-1 Starting 
-Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint dana-prod-guardrails-1 (37690590ac2af38959b7c7095b1781a7fd7061e6b6f4fbd84f66d5cc6e8324b3): Bind for 0.0.0.0:8200 failed: port is already allocated
+ Container dana-prod-postgres-1 Starting 
+ Container dana-prod-guardrails-1 Starting 
+ Container dana-prod-redis-1 Starting 
+Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint dana-prod-tracing-1 (93c0f7e1dece633ad01eed19197ea9915fb694b4fd3e11d2073e36b69ddf8ad3): Bind for 0.0.0.0:13002 failed: port is already allocated
 [1;33m[WARN][0m compose up returned non-zero
  Container dana-jenkins-prod Running 
 [0;32m[OK][0m   jenkins compose up succeeded
-prod-guardrails-1 (37690590ac2af38959b7c7095b1781a7fd7061e6b6f4fbd84f66d5cc6e8324b3): Bind for 0.0.0.0:8200 failed: port is already allocated
+prod-tracing-1 (93c0f7e1dece633ad01eed19197ea9915fb694b4fd3e11d2073e36b69ddf8ad3): Bind for 0.0.0.0:13002 failed: port is already allocated
  Container dana-jenkins-prod Running 
