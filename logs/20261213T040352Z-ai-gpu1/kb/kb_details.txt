@@ -643,16 +643,16 @@ KB container: dana-prod-kb-1
         }
     ],
     "injected_entities": [],
-    "elapsed_ms": 59.5,
-    "rerank_ms": 25.6,
+    "elapsed_ms": 62.1,
+    "rerank_ms": 25.8,
     "stage_ms": {
-        "bm25": 6.0,
-        "dense": 27.3,
+        "bm25": 7.4,
+        "dense": 28.2,
         "hyde": 0.0,
         "rrf": 0.3,
-        "rerank": 25.6,
+        "rerank": 25.8,
         "build_context": 0.0,
-        "total": 59.5
+        "total": 62.1
     },
     "config": {
         "keyword_boost": 3.0,
