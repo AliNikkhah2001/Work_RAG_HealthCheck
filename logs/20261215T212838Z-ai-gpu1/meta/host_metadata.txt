@@ -1,11 +1,11 @@
-utc=2026-12-13T23:41:46Z
+utc=2026-12-15T21:28:38Z
 hostname=ai-gpu1
 user=root
 uid=0
 Linux ai-gpu1 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
- 23:41:46 up 4 days, 13:30,  0 user,  load average: 1.54, 1.33, 1.33
+ 21:28:38 up 6 days, 11:17,  0 user,  load average: 1.24, 1.24, 1.35
 --- nvidia-smi ---
-Sun Dec 13 23:41:46 2026       
+Tue Dec 15 21:28:38 2026       
 +-----------------------------------------------------------------------------------------+
 | NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
 +-----------------------------------------+------------------------+----------------------+
@@ -14,11 +14,11 @@ Sun Dec 13 23:41:46 2026
 |                                         |                        |               MIG M. |
 |=========================================+========================+======================|
 |   0  NVIDIA H200 NVL                Off |   00000000:03:00.0 Off |                    0 |
-| N/A   27C    P0             95W /  600W |    4685MiB / 143771MiB |      0%      Default |
+| N/A   60C    P0            112W /  600W |    4685MiB / 143771MiB |      0%      Default |
 |                                         |                        |             Disabled |
 +-----------------------------------------+------------------------+----------------------+
 |   1  NVIDIA H200 NVL                Off |   00000000:03:01.0 Off |                    0 |
-| N/A   25C    P0             92W /  600W |  134141MiB / 143771MiB |      0%      Default |
+| N/A   64C    P0            387W /  600W |  134165MiB / 143771MiB |     30%      Default |
 |                                         |                        |             Disabled |
 +-----------------------------------------+------------------------+----------------------+
 
@@ -30,42 +30,42 @@ Sun Dec 13 23:41:46 2026
 |    0   N/A  N/A            7666      C   python                                  980MiB |
 |    0   N/A  N/A            7864      C   python                                 2704MiB |
 |    0   N/A  N/A            7932      C   python                                  980MiB |
-|    1   N/A  N/A           17927      C   python                                 3286MiB |
+|    1   N/A  N/A           17927      C   python                                 3310MiB |
 |    1   N/A  N/A         1477784      C   python3                               13024... |
 |    1   N/A  N/A         1477785      C   ...ep/venv-trtllm/bin/python3.12        588MiB |
 +-----------------------------------------------------------------------------------------+
 --- docker ps -a (all containers, up and down) ---
 NAMES                         STATUS                          IMAGE                                          PORTS
-dana-prod-postgres-1          Up About an hour (healthy)      pgvector/pgvector:pg16                         
-dana-prod-redis-1             Up About an hour (healthy)      redis:7-alpine                                 
-dana-prod-tracing-1           Up About an hour (healthy)      rag-tracing:local                              
-dana-prod-guardrails-1        Up About an hour (healthy)      rag-guardrails:local                           
-dana-prod-kb-1                Restarting (3) 37 seconds ago   rag-kb:tantivy-e85e42371adc                    
-dana-trt-network-anchor       Up 4 days                       redis_dana:1.0.0_prod                          6379/tcp
-dana-backend-orchestrator-1   Up 4 days (healthy)             orchestrator_dana:1.0.0_prod                   0.0.0.0:8100->8100/tcp
-dana-backend-kb-1             Up 4 days (healthy)             kb_dana:1.0.0_prod                             0.0.0.0:8000->8000/tcp
-dana-backend-redis-1          Up 4 days (healthy)             redis_dana:1.0.0_prod                          0.0.0.0:16379->6379/tcp
-dana-backend-guardrails-1     Up 4 days (healthy)             guardrails_dana:1.0.0_prod                     0.0.0.0:8200->8200/tcp
-dana-backend-tracing-1        Up 4 days (healthy)             tracing_dana:1.0.0_prod                        0.0.0.0:13002->3000/tcp
-dana-backend-postgres-1       Up 4 days (healthy)             postgres_dana:1.0.0_prod                       0.0.0.0:15432->5432/tcp
-dana-prod-orchestrator-1      Exited (0) 4 days ago           rag-orchestrator:local                         
-dana-prod-webui-1             Exited (0) 4 days ago           rag-webui:local                                
+dana-prod-postgres-1          Up 59 minutes (healthy)         pgvector/pgvector:pg16                         
+dana-prod-redis-1             Up 59 minutes (healthy)         redis:7-alpine                                 
+dana-prod-tracing-1           Up 59 minutes (healthy)         rag-tracing:local                              
+dana-prod-guardrails-1        Up 59 minutes (healthy)         rag-guardrails:local                           
+dana-prod-kb-1                Restarting (3) 18 seconds ago   rag-kb:tantivy-e85e42371adc                    
+dana-trt-network-anchor       Up 6 days                       redis_dana:1.0.0_prod                          6379/tcp
+dana-backend-orchestrator-1   Up 6 days (healthy)             orchestrator_dana:1.0.0_prod                   0.0.0.0:8100->8100/tcp
+dana-backend-kb-1             Up 6 days (healthy)             kb_dana:1.0.0_prod                             0.0.0.0:8000->8000/tcp
+dana-backend-redis-1          Up 6 days (healthy)             redis_dana:1.0.0_prod                          0.0.0.0:16379->6379/tcp
+dana-backend-guardrails-1     Up 6 days (healthy)             guardrails_dana:1.0.0_prod                     0.0.0.0:8200->8200/tcp
+dana-backend-tracing-1        Up 6 days (healthy)             tracing_dana:1.0.0_prod                        0.0.0.0:13002->3000/tcp
+dana-backend-postgres-1       Up 6 days (healthy)             postgres_dana:1.0.0_prod                       0.0.0.0:15432->5432/tcp
+dana-prod-orchestrator-1      Exited (0) 6 days ago           rag-orchestrator:local                         
+dana-prod-webui-1             Exited (0) 6 days ago           rag-webui:local                                
 dana-webui-prod               Created                         rag-webui:dana                                 
-rag-embed-prod-8003           Up 4 days (healthy)             rag-embed:production                           0.0.0.0:8003->8001/tcp, [::]:8003->8001/tcp
-rag-embed-prod-8002           Up 4 days (healthy)             rag-embed:production                           0.0.0.0:8002->8001/tcp, [::]:8002->8001/tcp
-rag-embed-prod-8001           Up 4 days (healthy)             rag-embed:production                           0.0.0.0:8001->8001/tcp, [::]:8001->8001/tcp
-rag-embed-test-8001           Exited (137) 12 days ago        local-h200:5000/rag-embed:b1d48b6              
-dana-jenkins-prod             Up 4 days                       dana-jenkins:production                        127.0.0.1:50000->50000/tcp, 127.0.0.1:8085->8080/tcp
-dana-stage-webui-1            Up 4 days (healthy)             4e76b1243fab                                   127.0.0.1:13100->8080/tcp
-dana-stage-orchestrator-1     Up 4 days (healthy)             a865567e3a18                                   127.0.0.1:18100->8100/tcp
-dana-stage-guardrails-1       Up 4 days (healthy)             0f3a49c6bfe2                                   127.0.0.1:18200->8200/tcp
-dana-stage-kb-1               Up 4 days (healthy)             e3e94a77cac2                                   127.0.0.1:18000->8000/tcp
-dana-stage-litellm-1          Up 4 days (healthy)             ghcr.io/berriai/litellm:main-latest            127.0.0.1:14000->4000/tcp
-dana-stage-redis-1            Up 4 days (healthy)             redis:7-alpine                                 127.0.0.1:26379->6379/tcp
-dana-stage-postgres-1         Up 4 days (healthy)             pgvector/pgvector:pg16                         127.0.0.1:25432->5432/tcp
-dana-stage-tracing-1          Up 4 days (healthy)             129c506c7412                                   127.0.0.1:13001->3000/tcp
-pgvector-kb-prod              Up 4 days                       pgvector/pgvector:pg16                         127.0.0.1:5432->5432/tcp
-redis-kb-prod                 Exited (0) 12 days ago          redis:7-alpine                                 
+rag-embed-prod-8003           Up 6 days (healthy)             rag-embed:production                           0.0.0.0:8003->8001/tcp, [::]:8003->8001/tcp
+rag-embed-prod-8002           Up 6 days (healthy)             rag-embed:production                           0.0.0.0:8002->8001/tcp, [::]:8002->8001/tcp
+rag-embed-prod-8001           Up 6 days (healthy)             rag-embed:production                           0.0.0.0:8001->8001/tcp, [::]:8001->8001/tcp
+rag-embed-test-8001           Exited (137) 2 weeks ago        local-h200:5000/rag-embed:b1d48b6              
+dana-jenkins-prod             Up 6 days                       dana-jenkins:production                        127.0.0.1:50000->50000/tcp, 127.0.0.1:8085->8080/tcp
+dana-stage-webui-1            Up 6 days (healthy)             4e76b1243fab                                   127.0.0.1:13100->8080/tcp
+dana-stage-orchestrator-1     Up 6 days (healthy)             a865567e3a18                                   127.0.0.1:18100->8100/tcp
+dana-stage-guardrails-1       Up 6 days (healthy)             0f3a49c6bfe2                                   127.0.0.1:18200->8200/tcp
+dana-stage-kb-1               Up 6 days (healthy)             e3e94a77cac2                                   127.0.0.1:18000->8000/tcp
+dana-stage-litellm-1          Up 6 days (healthy)             ghcr.io/berriai/litellm:main-latest            127.0.0.1:14000->4000/tcp
+dana-stage-redis-1            Up 6 days (healthy)             redis:7-alpine                                 127.0.0.1:26379->6379/tcp
+dana-stage-postgres-1         Up 6 days (healthy)             pgvector/pgvector:pg16                         127.0.0.1:25432->5432/tcp
+dana-stage-tracing-1          Up 6 days (healthy)             129c506c7412                                   127.0.0.1:13001->3000/tcp
+pgvector-kb-prod              Up 6 days                       pgvector/pgvector:pg16                         127.0.0.1:5432->5432/tcp
+redis-kb-prod                 Exited (0) 2 weeks ago          redis:7-alpine                                 
 rag-embed-prod-8003-old       Exited (137) 2 weeks ago        b8a783f99485                                   
 rag-embed-prod-8002-old       Exited (137) 2 weeks ago        b8a783f99485                                   
 rag-embed-prod-8001-backup    Exited (137) 2 weeks ago        b8a783f99485                                   
@@ -112,13 +112,13 @@ overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-
 overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/03d0104b683990bd0a24844427e180bd3dc3b64446ea198cf3a8b478965eb1cb
 overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/9df45830ab53d8485e64b9da30c657d53c522e52c9f1e37dacd99fb2207dea63
 overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/633be9cce34de685355bd1b3941908d98cc44ac15c5e6d67187bd72d5d1aa8e5
-overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/dd1a0940c351d13027c2a33e508be14d054d1682216099c51c4b434037289563
-overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/07a2b6ee3d13ebb324883be395c837919cff3ecfa3b155794f7db997f51338c6
-overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/b0f8e375a114a25c6e3f95d1e79d918565ba96b3259b53ce8d0fe573201d4b52
-overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/e0113baeb0980eaa1edbdce48d9d0fe9b6946bddb40bbf8aa45a6b080cd00355
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/d85dec1c3c2f4f1b37407f7a89c925fa19298cd7d05d11a0aa89760621f4b80e
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/70424ca54ea7d288ee802f007709bc4304a4d59b6d43dd9a156d97cf6fce0d03
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/b6713acdd16196b9f64399e12c83e52f2fb8d895dfe3d5ec5775f5d85d9e06eb
+overlay                            6.0T  2.3T  3.4T  41% /splunk-data/v1/docker-data/rootfs/overlayfs/945134e1453c183ac89fb696ed816e86e2461a75d649b5e6707bf61ed45cfa3c
 --- free -h ---
                total        used        free      shared  buff/cache   available
-Mem:           1.0Ti        35Gi       823Gi       1.4Gi       157Gi       972Gi
+Mem:           1.0Ti        39Gi       816Gi       1.4Gi       160Gi       968Gi
 Swap:          8.0Gi          0B       8.0Gi
 --- git state ---
 git_umbrella=6334e4b
@@ -127,6 +127,8 @@ last_good=2578997c77df60f14efb81e6160b095c67afd1c4
 deployed=none
 --- release / deploy identity ---
 --- last reboots/shutdowns ---
+infra    pts/3        192.168.107.97   Mon Dec 14 08:10 - 08:15  (00:04)
+e.zare   pts/0        192.168.107.97   Mon Dec 14 07:40 - 08:14  (00:33)
 infra    pts/3        192.168.107.97   Sun Dec 13 11:51 - 12:22  (00:30)
 software pts/0        192.168.107.97   Sun Dec 13 11:51 - 12:24  (00:32)
 software pts/0        192.168.107.97   Sun Dec 13 08:09 - 08:42  (00:33)
@@ -155,8 +157,6 @@ e.zare   pts/1        192.168.107.97   Sat Dec  5 10:53 - 11:24  (00:30)
 e.zare   pts/1        192.168.107.97   Sat Dec  5 10:44 - 10:49  (00:04)
 e.zare   pts/1        192.168.107.97   Sat Dec  5 10:39 - 10:43  (00:04)
 software pts/1        192.168.107.97   Sat Dec  5 08:22 - 08:31  (00:09)
-software pts/1        192.168.107.97   Sat Dec  5 08:13 - 08:22  (00:09)
-software pts/1        192.168.107.97   Sat Dec  5 08:03 - 08:12  (00:09)
 last: write error
 last unavailable
 --- detected stack mode ---
