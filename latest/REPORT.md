@@ -1,8 +1,8 @@
-# GPU Full Recovery Report — `20261215T082918Z-ai-gpu1`
+# GPU Full Recovery Report — `20261215T091634Z-ai-gpu1`
 
 | Field | Value |
 |------|------|
-| UTC | 2026-12-15T08:48:57Z |
+| UTC | 2026-12-15T09:36:27Z |
 | Host | ai-gpu1 |
 | Status | **HEALTHY** |
 | Mode | `compose` |
@@ -62,17 +62,35 @@ random_qa_7 http=200
 random_qa_8 http=200
 random_qa_9 http=200
 random_qa_10 http=200
-random_qa_batch passed=10/10 seed=1797323410
+random_qa_batch passed=10/10 seed=1797326256
 qa_pass=10/10
 ```
 
 ## Knowledgebase details
 ```
 === Knowledgebase container ===
-KB container: dana-prod-kb-1
+KB container: dana-backend-kb-1
 --- KB container env ---
+KB_RERANKER_BACKEND=local
+NO_PROXY=localhost,127.0.0.1,kb,guardrails,orchestrator,postgres,redis,tracing,172.30.110.1
+no_proxy=localhost,127.0.0.1,kb,guardrails,orchestrator,postgres,redis,tracing,172.30.110.1
+KB_DB_MODE=pgvector
+KB_EMBED_DEVICE=cuda:0
+KB_WEB_HOST=0.0.0.0
+KB_OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+KB_EMBED_DIM=384
+KB_WEB_PORT=8000
+KB_OPENROUTER_API_KEY=
+KB_DB_URL=postgresql://REDACTED
+KB_EMBED_BACKEND=local
+KB_REDIS_URL=redis://REDACTED
+KB_RERANKER_MODEL=/opt/dana-hf-cache/models--BAAI--bge-reranker-v2-m3/snapshots/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+KB_RERANKER_DEVICE=cuda:0
+KB_EMBED_MODEL=/opt/dana-hf-cache/models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+KB_USE_TANTIVY=true
 
 --- KB container processes ---
+OCI runtime exec failed: exec failed: unable to start container process: exec: "ps": executable file not found in $PATH
 
 === KB search API health ===
 {
@@ -130,24 +148,6 @@ KB container: dana-prod-kb-1
             "rerank_score": 0.0,
             "ordinal": 230
         },
-        {
-            "chunk_id": "74b21260-ee67-4006-aef3-a9b07cf38e08",
-            "doc_id": "706eff4e-e9ba-4f4a-8fda-f1f358a8e3de",
-            "doc_title": "\u0628\u0627\u0646\u06a9 \u0633\u0648\u0627\u0644\u0627\u062a \u0627\u0641\u0631\u0627\u062f \u062f\u0631 \u0632\u0645\u06cc\u0646\u0647 \u06af\u0632\u0627\u0631\u0634 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a",
-            "heading_path": "Sheet: \u0633\u0648\u0627\u0644\u0627\u062a \u062d\u0642\u0648\u0642\u06cc",
-            "folder_hierarchy": [
-                "\u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u0646\u0634",
-                "\u0627\u0634\u062e\u0627\u0635 \u062d\u0642\u0648\u0642\u06cc",
-                "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a",
-                "\u0628\u0627\u0646\u06a9 \u0633\u0648\u0627\u0644\u0627\u062a \u0627\u0641\u0631\u0627\u062f \u062f\u0631 \u0632\u0645\u06cc\u0646\u0647 \u06af\u0632\u0627\u0631\u0634 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062a\u0633\u0647\u06cc\u0644\u0627\u062a"
-            ],
-            "content_preview": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0633\u0627\u0628\u0642\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0633\u0627\u0645\u0627\u0646\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0645\u0646 \u0627\u062b\u0631 \u0645\u06cc\u200c\u06af\u0630\u0627\u0631\u062f\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f. \u0633\u0627\u0628\u0642\u0647 \u062a\u0633\u0647\u06cc\u0644\u0627\u062a (\u0686\u0647 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0648 \u0686\u0647 \u062f\u0631 \u0646\u0642\u0634 \u0636\u0627\u0645\u0646)\u060c \u0686\u06a9\u200c\u0647\u0627\u06cc \u0628\u0631\u06af\u0634\u062a\u06cc\u060c \u0628\u062f\u0647\u06cc\u200c\u0647\u0627\u06cc \u0645\u0627\u0644\u06cc\u0627\u062a\u06cc\u060c \u0645\u062d\u06a9\u0648\u0645\u06cc\u062a \u0645\u0627\u0644\u06cc \u0648 \u0642\u0636\u0627\u06cc\u06cc \u0648 \u0635\u062f\u06a9 \u062f\u0631\u0622\u0645\u062f\u06cc \u062f\u0631 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0627\u0639\u062a\u0628\u0627\u0631\u06cc \u0627\u0641\u0631\u0627\u062f \u062a\u0627\u062b\u06cc\u0631\u06af\u0630\u0627\u0631 \u0627\u0633\u062a.\n\u062f\u0633\u062a\u0647\u200c\u0628\u0646\u062f\u06cc: \u0639\u0648\u0627\u0645\u0644 \u0645\u0648\u062b\u0631 \u0628\u0631 \u0627\u0645\u062a\u06cc\u0627\u0632",
-            "content": "\u0633\u0648\u0627\u0644: \u0622\u06cc\u0627 \u0633\u0627\u0628\u0642\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0633\u0627\u0645\u0627\u0646\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0645\u0646 \u0627\u062b\u0631 \u0645\u06cc\u200c\u06af\u0630\u0627\u0631\u062f\u061f\n\u067e\u0627\u0633\u062e \u06a9\u0648\u062a\u0627\u0647: \u062e\u06cc\u0631. \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.\n\u067e\u0627\u0633\u062e \u06a9\u0627\u0645\u0644: \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0627\u062f\u0647 \u0647\u0627\u06cc \u0645\u0631\u0628\u0648\u0637 \u0628\u0647 \u0633\u0641\u062a\u0647 \u062f\u0631 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0641\u0631\u0627\u062f \u0648 \u0634\u0631\u06a9\u062a \u0647\u0627 \u0644\u062d\u0627\u0638 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f. \u0633\u0627\u0628\u0642\u0647 \u062a\u0633\u0647\u06cc\u0644\u0627\u062a (\u0686\u0647 \u0645\u0633\u062a\u0642\u06cc\u0645 \u0648 \u0686\u0647 \u062f\u0631 \u0646\u0642\u0634 \u0636\u0627\u0645\u0646)\u060c \u0686\u06a9\u200c\u0647\u0627\u06cc \u0628\u0631\u06af\u0634\u062a\u06cc\u060c \u0628\u062f\u0647\u06cc\u200c\u0647\u0627\u06cc \u0645\u0627\u0644\u06cc\u0627\u062a\u06cc\u060c \u0645\u062d\u06a9\u0648\u0645\u06cc\u062a \u0645\u0627\u0644\u06cc \u0648 \u0642\u0636\u0627\u06cc\u06cc \u0648 \u0635\u062f\u06a9 \u062f\u0631\u0622\u0645\u062f\u06cc \u062f\u0631 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u062b\u0628\u062a \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u0628\u0631 \u0631\u062a\u0628\u0647 \u0648 \u0627\u0645\u062a\u06cc\u0627\u0632 \u0627\u0639\u062a\u0628\u0627\u0631\u06cc \u0627\u0641\u0631\u0627\u062f \u062a\u0627\u062b\u06cc\u0631\u06af\u0630\u0627\u0631 \u0627\u0633\u062a.\n\u062f\u0633\u062a\u0647\u200c\u0628\u0646\u062f\u06cc: \u0639\u0648\u0627\u0645\u0644 \u0645\u0648\u062b\u0631 \u0628\u0631 \u0627\u0645\u062a\u06cc\u0627\u0632",
-            "bm25_score": 76.9812,
-            "semantic_score": 0.0,
-            "dense_score": 0.0,
-            "hybrid_score": 0.0,
-            "rerank_score": 0.0,
 ```
 
 ## Screenshots
@@ -163,19 +163,19 @@ KB container: dana-prod-kb-1
 
 ## Post-restart processes
 ```
-root        6428  0.2  0.0  58280 56440 ?        Ss   Dec09  23:14 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-root        6447  0.9  0.0 5504848 414568 ?      Ssl  Dec09  78:10 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-root        6602  0.2  0.0  59144 57536 ?        Ss   Dec09  24:58 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-999         6674  0.0  0.0 220368 71824 ?        Ss   Dec09   3:20 postgres
+root        6428  0.2  0.0  58280 56440 ?        Ss   Dec09  23:22 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+root        6447  0.9  0.0 5496708 407180 ?      Ssl  Dec09  78:37 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root        6602  0.2  0.0  59144 57544 ?        Ss   Dec09  25:07 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999         6674  0.0  0.0 220368 71824 ?        Ss   Dec09   3:21 postgres
 999         6681  0.0  0.0 17247808 409528 ?     Ss   Dec09   0:34 postgres
-999         6714  0.0  0.0 220368 71912 ?        Ss   Dec09   3:15 postgres
+999         6714  0.0  0.0 220368 71912 ?        Ss   Dec09   3:17 postgres
 root        6750  0.0  0.0   2564  2264 ?        Ss   Dec09   0:29 /usr/bin/tini -- /usr/local/bin/jenkins.sh
 999         7525  0.0  0.0 17247940 192704 ?     Ss   Dec09   0:00 postgres: checkpointer 
 999         7526  0.0  0.0 17247964 192360 ?     Ss   Dec09   0:06 postgres: background writer 
 999         7528  0.0  0.0 17247808 77500 ?      Ss   Dec09   0:07 postgres: walwriter 
 999         7529  0.0  0.0 17249404 62108 ?      Ss   Dec09   0:08 postgres: autovacuum launcher 
 999         7530  0.0  0.0 17249392 61652 ?      Ss   Dec09   0:00 postgres: logical replication launcher 
-root        7709  0.3  0.0 42851800 944796 ?     Sl   Dec09  27:18 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
+root        7709  0.3  0.0 42851800 945000 ?     Sl   Dec09  27:28 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
 999         7937  0.0  0.0 220500 63336 ?        Ss   Dec09   0:00 postgres: checkpointer 
 999         7938  0.0  0.0 220524 62648 ?        Ss   Dec09   0:06 postgres: background writer 
 999         7942  0.0  0.0 220368 65140 ?        Ss   Dec09   0:06 postgres: walwriter 
@@ -187,10 +187,15 @@ root        7709  0.3  0.0 42851800 944796 ?     Sl   Dec09  27:18 java -Duser.h
 999         8132  0.0  0.0 221964 61984 ?        Ss   Dec09   0:11 postgres: autovacuum launcher 
 999         8133  0.0  0.0 221952 61684 ?        Ss   Dec09   0:00 postgres: logical replication launcher 
 999         8397  0.0  0.0 225728 69064 ?        Ss   Dec09   0:36 postgres: postgres kb_manager 172.30.101.7(60606) idle
-999        18269  0.0  0.0 225920 75052 ?        Ss   Dec09   3:03 postgres: postgres kb_manager 172.30.1.6(35046) idle
-999       422997  0.0  0.0 225804 74788 ?        Ss   Dec09   2:57 postgres: postgres kb_manager 172.30.1.6(57978) idle
-root      688744  0.2  0.0  36548 23864 ?        SN   08:23   0:01 python3 /splunk-data/production/Work_Credit-RAG_Phase1/scripts/monitor/shoot_gallery.py --out /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261215T081619Z-ai-gpu1/screenshots --delay 10 --jenkins-pass-file /splunk-data/production/.jenkins-admin-pass
-root      706601  0.2  0.0  42204 32044 ?        SN   08:28   0:00 /opt/dana-playwright/bin/python -c  import sys, time from playwright.sync_api import sync_playwright url, out, settle, kind, user, password, wait_sel, wemail, wpass = sys.argv[1:10] settle = float(settle) with sync_playwright() as p:     browser = p.chromium.launch(args=["--no-sandbox", "--disable-gpu"])     page = browser.new_page(viewport={"width": 1400, "height": 900})     page.goto(url, wait_until="domcontentloaded", timeout=90000)     # Wait for UI chrome (Swagger / WebUI / Jenkins) — avoid blank SPA shells     for sel in [s.strip() for s in wait_sel.split(",") if s.strip()]:         try:             page.wait_for_selector(sel, timeout=20000, state="visible")             break         except Exception:             continue     try:         page.wait_for_load_state("networkidle", timeout=20000)     except Exception:         pass      if kind == "login_jenkins" and user and password:         try:             if page.locator("#j_username").count():                 page.fill("#j_username", user)                 page.fill("input[name='j_password']", password)                 page.click("button[type=submit], input[type=submit]")             elif page.locator("input[name='j_username']").count():                 page.fill("input[name='j_username']", user)                 page.fill("input[name='j_password']", password)                 page.keyboard.press("Enter")             page.wait_for_load_state("networkidle", timeout=30000)             page.goto(url.split("/login")[0].rstrip("/") + "/", wait_until="domcontentloaded", timeout=30000)             page.wait_for_selector("#main-panel, .dashboard, a.model-link, .jenkins-button", timeout=20000)         except Exception as e:             sys.stderr.write(f"jenkins login warn: {e}\n")      if kind == "webui" and wemail and wpass:         # Optional sign-in when landing on auth form         try:             if page.locator("input[type='email'], input[name='email']").count():                 page.fill("input[type='email'], input[name='email']", wemail)                 page.fill("input[type='password']", wpass)                 page.click("button[type='submit']")                 page.wait_for_load_state("networkidle", timeout=30000)         except Exception as e:             sys.stderr.write(f"webui login warn: {e}\n")      if kind == "swagger":         try:             page.wait_for_selector(".opblock, .swagger-ui .info, .information-container", timeout=25000)         except Exception:             pass      time.sleep(settle)     # Reject near-empty captures (raw JSON /health is typically tiny + white)     page.screenshot(path=out, full_page=True)     browser.close()  http://127.0.0.1:8100/docs /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261215T081619Z-ai-gpu1/screenshots/orch-docs.png 10.0 swagger   .swagger-ui, .opblock, #swagger-ui
+999        18269  0.0  0.0 225920 75052 ?        Ss   Dec09   3:05 postgres: postgres kb_manager 172.30.1.6(35046) idle
+999       422997  0.0  0.0 225804 74788 ?        Ss   Dec09   2:59 postgres: postgres kb_manager 172.30.1.6(57978) idle
+999       808179  0.2  0.0 220368 29624 ?        Ss   09:16   0:00 postgres
+root      808192  1.5  0.0  59308 50752 ?        Ss   09:16   0:00 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+999       808326  0.0  0.0 220500  6116 ?        Ss   09:16   0:00 postgres: checkpointer 
+999       808327  0.0  0.0 220524  6568 ?        Ss   09:16   0:00 postgres: background writer 
+999       808329  0.0  0.0 220368 10216 ?        Ss   09:16   0:00 postgres: walwriter 
+999       808330  0.0  0.0 221964  9248 ?        Ss   09:16   0:00 postgres: autovacuum launcher 
+999       808331  0.0  0.0 221952  8324 ?        Ss   09:16   0:00 postgres: logical replication launcher 
 ```
 
 ## How to re-run
@@ -198,4 +203,4 @@ root      706601  0.2  0.0  42204 32044 ?        SN   08:28   0:00 /opt/dana-pla
 DANA_HOST_REPO=/splunk-data/production/Work_Credit-RAG_Phase1 bash /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/scripts/gpu_full_recover_report.sh
 ```
 
-Artifacts live under `docs/ops/gpu-recover-reports/20261215T082918Z-ai-gpu1/` in Work_RAG-Server-Setup.
+Artifacts live under `docs/ops/gpu-recover-reports/20261215T091634Z-ai-gpu1/` in Work_RAG-Server-Setup.
