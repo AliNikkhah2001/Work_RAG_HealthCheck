@@ -1,7 +1,7 @@
 {
   "schema_version": "host-inventory/v1",
   "hostname": "ai-gpu1",
-  "ts": "2026-12-13T21:58:40Z",
+  "ts": "2026-12-15T20:47:38Z",
   "ports": [
     {
       "port": 3000,
@@ -16,7 +16,7 @@
     {
       "port": 8000,
       "open": true,
-      "connect_ms": 0.2
+      "connect_ms": 0.1
     },
     {
       "port": 8001,
@@ -46,7 +46,7 @@
     {
       "port": 8088,
       "open": true,
-      "connect_ms": 0.1
+      "connect_ms": 0.2
     },
     {
       "port": 8100,
@@ -76,7 +76,7 @@
     {
       "port": 18000,
       "open": true,
-      "connect_ms": 0.6
+      "connect_ms": 0.1
     },
     {
       "port": 18100,
@@ -91,15 +91,15 @@
     {
       "port": 50000,
       "open": true,
-      "connect_ms": 0.1
+      "connect_ms": 0.2
     }
   ],
   "memory": {
     "total_mb": 1.0,
-    "used_mb": 34816.0,
-    "free_mb": 842752.0,
-    "available_mb": 995328.0,
-    "raw": "Mem:           1.0Ti        34Gi       823Gi       1.4Gi       157Gi       972Gi"
+    "used_mb": 39936.0,
+    "free_mb": 835584.0,
+    "available_mb": 991232.0,
+    "raw": "Mem:           1.0Ti        39Gi       816Gi       1.4Gi       160Gi       968Gi"
   },
   "disk": [
     {
@@ -134,149 +134,173 @@
       "mem_total_mb": 143771.0,
       "mem_used_mb": 4685.0,
       "util_pct": 0.0,
-      "temp_c": 27.0
+      "temp_c": 59.0
     },
     {
       "index": 1,
       "name": "NVIDIA H200 NVL",
       "mem_total_mb": 143771.0,
-      "mem_used_mb": 134139.0,
+      "mem_used_mb": 134165.0,
       "util_pct": 0.0,
-      "temp_c": 25.0
+      "temp_c": 60.0
     }
   ],
   "docker": [
     {
+      "name": "dana-prod-postgres-1",
+      "image": "pgvector/pgvector:pg16",
+      "status": "Up 18 minutes (healthy)",
+      "ports": ""
+    },
+    {
+      "name": "dana-prod-redis-1",
+      "image": "redis:7-alpine",
+      "status": "Up 18 minutes (healthy)",
+      "ports": ""
+    },
+    {
+      "name": "dana-prod-tracing-1",
+      "image": "rag-tracing:local",
+      "status": "Up 18 minutes (healthy)",
+      "ports": ""
+    },
+    {
+      "name": "dana-prod-guardrails-1",
+      "image": "rag-guardrails:local",
+      "status": "Up 18 minutes (healthy)",
+      "ports": ""
+    },
+    {
       "name": "dana-prod-kb-1",
       "image": "rag-kb:tantivy-e85e42371adc",
-      "status": "Restarting (3) 16 seconds ago",
+      "status": "Restarting (3) 46 seconds ago",
       "ports": ""
     },
     {
       "name": "dana-trt-network-anchor",
       "image": "redis_dana:1.0.0_prod",
-      "status": "Up 4 days",
+      "status": "Up 6 days",
       "ports": "6379/tcp"
     },
     {
       "name": "dana-backend-orchestrator-1",
       "image": "orchestrator_dana:1.0.0_prod",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "0.0.0.0:8100->8100/tcp"
     },
     {
       "name": "dana-backend-kb-1",
       "image": "kb_dana:1.0.0_prod",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "0.0.0.0:8000->8000/tcp"
     },
     {
       "name": "dana-backend-redis-1",
       "image": "redis_dana:1.0.0_prod",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "0.0.0.0:16379->6379/tcp"
     },
     {
       "name": "dana-backend-guardrails-1",
       "image": "guardrails_dana:1.0.0_prod",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "0.0.0.0:8200->8200/tcp"
     },
     {
       "name": "dana-backend-tracing-1",
       "image": "tracing_dana:1.0.0_prod",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "0.0.0.0:13002->3000/tcp"
     },
     {
       "name": "dana-backend-postgres-1",
       "image": "postgres_dana:1.0.0_prod",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "0.0.0.0:15432->5432/tcp"
     },
     {
       "name": "rag-embed-prod-8003",
       "image": "rag-embed:production",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "0.0.0.0:8003->8001/tcp, [::]:8003->8001/tcp"
     },
     {
       "name": "rag-embed-prod-8002",
       "image": "rag-embed:production",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "0.0.0.0:8002->8001/tcp, [::]:8002->8001/tcp"
     },
     {
       "name": "rag-embed-prod-8001",
       "image": "rag-embed:production",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "0.0.0.0:8001->8001/tcp, [::]:8001->8001/tcp"
     },
     {
       "name": "dana-jenkins-prod",
       "image": "dana-jenkins:production",
-      "status": "Up 4 days",
+      "status": "Up 6 days",
       "ports": "127.0.0.1:50000->50000/tcp, 127.0.0.1:8085->8080/tcp"
     },
     {
       "name": "dana-stage-webui-1",
       "image": "4e76b1243fab",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "127.0.0.1:13100->8080/tcp"
     },
     {
       "name": "dana-stage-orchestrator-1",
       "image": "a865567e3a18",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "127.0.0.1:18100->8100/tcp"
     },
     {
       "name": "dana-stage-guardrails-1",
       "image": "0f3a49c6bfe2",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "127.0.0.1:18200->8200/tcp"
     },
     {
       "name": "dana-stage-kb-1",
       "image": "e3e94a77cac2",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "127.0.0.1:18000->8000/tcp"
     },
     {
       "name": "dana-stage-litellm-1",
       "image": "ghcr.io/berriai/litellm:main-latest",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "127.0.0.1:14000->4000/tcp"
     },
     {
       "name": "dana-stage-redis-1",
       "image": "redis:7-alpine",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "127.0.0.1:26379->6379/tcp"
     },
     {
       "name": "dana-stage-postgres-1",
       "image": "pgvector/pgvector:pg16",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "127.0.0.1:25432->5432/tcp"
     },
     {
       "name": "dana-stage-tracing-1",
       "image": "129c506c7412",
-      "status": "Up 4 days (healthy)",
+      "status": "Up 6 days (healthy)",
       "ports": "127.0.0.1:13001->3000/tcp"
     },
     {
       "name": "pgvector-kb-prod",
       "image": "pgvector/pgvector:pg16",
-      "status": "Up 4 days",
+      "status": "Up 6 days",
       "ports": "127.0.0.1:5432->5432/tcp"
     }
   ],
   "listening_raw": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \nudp   UNCONN 0      0         127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=3028277,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=3028277,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \nudp   UNCONN 0      0            0.0.0.0:15000      0.0.0.0:*    users:((\"klnagent\",pid=3028840,fd=31))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \nudp   UNCONN 0      0               [::]:15000         [::]:*    users:((\"klnagent\",pid=3028840,fd=32))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \ntcp   LISTEN 0      100        127.0.0.1:46827      0.0.0.0:*    users:((\"trtllm-serve\",pid=1477785,fd=71))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  \ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=3028277,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \ntcp   LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=3028277,fd=17))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \ntcp   LISTEN 0      2048       127.0.0.1:41537      0.0.0.0:*    users:((\"klnagent\",pid=3028840,fd=30))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ",
   "loadavg": [
-    1.0791015625,
-    1.12890625,
-    1.23095703125
+    1.244140625,
+    1.65966796875,
+    1.66064453125
   ]
 }
