@@ -1,8 +1,8 @@
-# GPU Full Recovery Report — `20261216T132927Z-ai-gpu1`
+# GPU Full Recovery Report — `20261216T133848Z-ai-gpu1`
 
 | Field | Value |
 |------|------|
-| UTC | 2026-12-16T13:48:53Z |
+| UTC | 2026-12-16T13:58:17Z |
 | Host | ai-gpu1 |
 | Status | **HEALTHY** |
 | Mode | `compose` |
@@ -62,7 +62,7 @@ random_qa_7 http=200
 random_qa_8 http=200
 random_qa_9 http=200
 random_qa_10 http=200
-random_qa_batch passed=10/10 seed=1797427827
+random_qa_batch passed=10/10 seed=1797428378
 qa_pass=10/10
 ```
 
@@ -163,19 +163,19 @@ KB container: dana-prod-kb-1
 
 ## Post-restart processes
 ```
-root        6428  0.2  0.0  58280 56448 ?        Ss   Dec09  28:00 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-root        6447  0.9  0.0 5496384 414544 ?      Ssl  Dec09  94:20 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
-root        6602  0.2  0.0  59144 57664 ?        Rs   Dec09  30:11 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+root        6428  0.2  0.0  58280 56448 ?        Ss   Dec09  28:01 python -m uvicorn app:app --host 0.0.0.0 --port 3000
+root        6447  0.9  0.0 5496708 407136 ?      Ssl  Dec09  94:26 /usr/local/bin/python3 -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080 --forwarded-allow-ips * --workers 1 --ws-per-message-deflate true
+root        6602  0.2  0.0  59144 57668 ?        Ss   Dec09  30:12 python -m uvicorn app:app --host 0.0.0.0 --port 3000
 999         6674  0.0  0.0 220368 71824 ?        Ss   Dec09   4:02 postgres
 999         6681  0.0  0.0 17247808 409528 ?     Ss   Dec09   0:41 postgres
-999         6714  0.0  0.0 220368 71912 ?        Ss   Dec09   3:57 postgres
-root        6750  0.0  0.0   2564  2264 ?        Ss   Dec09   0:35 /usr/bin/tini -- /usr/local/bin/jenkins.sh
+999         6714  0.0  0.0 220368 71912 ?        Ss   Dec09   3:58 postgres
+root        6750  0.0  0.0   2564  2264 ?        Ss   Dec09   0:36 /usr/bin/tini -- /usr/local/bin/jenkins.sh
 999         7525  0.0  0.0 17247940 192704 ?     Ss   Dec09   0:00 postgres: checkpointer 
 999         7526  0.0  0.0 17247964 192360 ?     Ss   Dec09   0:08 postgres: background writer 
 999         7528  0.0  0.0 17247808 77500 ?      Ss   Dec09   0:08 postgres: walwriter 
 999         7529  0.0  0.0 17249404 62108 ?      Ss   Dec09   0:09 postgres: autovacuum launcher 
 999         7530  0.0  0.0 17249392 61652 ?      Ss   Dec09   0:00 postgres: logical replication launcher 
-root        7709  0.3  0.0 42851800 1008568 ?    Sl   Dec09  32:32 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
+root        7709  0.3  0.0 42851800 1036232 ?    Sl   Dec09  32:34 java -Duser.home=/var/jenkins_home -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.slaveAgentPort=50000 -Dhudson.lifecycle=hudson.lifecycle.ExitLifecycle -jar /usr/share/jenkins/jenkins.war
 999         7937  0.0  0.0 220500 63336 ?        Ss   Dec09   0:00 postgres: checkpointer 
 999         7938  0.0  0.0 220524 62648 ?        Ss   Dec09   0:08 postgres: background writer 
 999         7942  0.0  0.0 220368 65140 ?        Ss   Dec09   0:08 postgres: walwriter 
@@ -188,14 +188,9 @@ root        7709  0.3  0.0 42851800 1008568 ?    Sl   Dec09  32:32 java -Duser.h
 999         8133  0.0  0.0 221952 61684 ?        Ss   Dec09   0:00 postgres: logical replication launcher 
 999         8397  0.0  0.0 225728 69064 ?        Ss   Dec09   0:43 postgres: postgres kb_manager 172.30.101.7(60606) idle
 999        18269  0.0  0.0 225920 75052 ?        Ss   Dec09   3:50 postgres: postgres kb_manager 172.30.1.6(35046) idle
-999       422997  0.0  0.0 225804 74788 ?        Ss   Dec09   3:44 postgres: postgres kb_manager 172.30.1.6(57978) idle
-root      910401  1.5  0.0  59288 50812 ?        Ss   13:29   0:00 python -m uvicorn app:app --host 0.0.0.0 --port 3000
-999       910414  0.2  0.0 220368 29768 ?        Ss   13:29   0:00 postgres
-999       910541  0.0  0.0 220500  6184 ?        Ss   13:29   0:00 postgres: checkpointer 
-999       910542  0.0  0.0 220524  6656 ?        Ss   13:29   0:00 postgres: background writer 
-999       910544  0.0  0.0 220368 10408 ?        Ss   13:29   0:00 postgres: walwriter 
-999       910545  0.0  0.0 221964  9300 ?        Ss   13:29   0:00 postgres: autovacuum launcher 
-999       910546  0.0  0.0 221952  8388 ?        Ss   13:29   0:00 postgres: logical replication launcher 
+999       422997  0.0  0.0 225804 74788 ?        Ss   Dec09   3:45 postgres: postgres kb_manager 172.30.1.6(57978) idle
+root      928526  0.1  0.0  34512 21756 ?        SN   13:35   0:00 python3 /splunk-data/production/Work_Credit-RAG_Phase1/scripts/monitor/shoot_gallery.py --out /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261216T132927Z-ai-gpu1/screenshots --delay 10 --jenkins-pass-file /splunk-data/production/.jenkins-admin-pass
+root      936354  0.2  0.0  42208 32004 ?        SN   13:38   0:00 /opt/dana-playwright/bin/python -c  import sys, time from playwright.sync_api import sync_playwright url, out, settle, kind, user, password, wait_sel, wemail, wpass = sys.argv[1:10] settle = float(settle) with sync_playwright() as p:     browser = p.chromium.launch(args=["--no-sandbox", "--disable-gpu"])     page = browser.new_page(viewport={"width": 1400, "height": 900})     page.goto(url, wait_until="domcontentloaded", timeout=90000)     # Wait for UI chrome (Swagger / WebUI / Jenkins) — avoid blank SPA shells     for sel in [s.strip() for s in wait_sel.split(",") if s.strip()]:         try:             page.wait_for_selector(sel, timeout=20000, state="visible")             break         except Exception:             continue     try:         page.wait_for_load_state("networkidle", timeout=20000)     except Exception:         pass      if kind == "login_jenkins" and user and password:         try:             if page.locator("#j_username").count():                 page.fill("#j_username", user)                 page.fill("input[name='j_password']", password)                 page.click("button[type=submit], input[type=submit]")             elif page.locator("input[name='j_username']").count():                 page.fill("input[name='j_username']", user)                 page.fill("input[name='j_password']", password)                 page.keyboard.press("Enter")             page.wait_for_load_state("networkidle", timeout=30000)             page.goto(url.split("/login")[0].rstrip("/") + "/", wait_until="domcontentloaded", timeout=30000)             page.wait_for_selector("#main-panel, .dashboard, a.model-link, .jenkins-button", timeout=20000)         except Exception as e:             sys.stderr.write(f"jenkins login warn: {e}\n")      if kind == "webui" and wemail and wpass:         # Optional sign-in when landing on auth form         try:             if page.locator("input[type='email'], input[name='email']").count():                 page.fill("input[type='email'], input[name='email']", wemail)                 page.fill("input[type='password']", wpass)                 page.click("button[type='submit']")                 page.wait_for_load_state("networkidle", timeout=30000)         except Exception as e:             sys.stderr.write(f"webui login warn: {e}\n")      if kind == "swagger":         try:             page.wait_for_selector(".opblock, .swagger-ui .info, .information-container", timeout=25000)         except Exception:             pass      time.sleep(settle)     # Reject near-empty captures (raw JSON /health is typically tiny + white)     page.screenshot(path=out, full_page=True)     browser.close()  http://127.0.0.1:8000/redoc /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/docs/ops/gpu-recover-reports/20261216T132927Z-ai-gpu1/screenshots/kb-manager-redoc.png 10.0 page   #redoc, redoc, .api-content, body
 ```
 
 ## How to re-run
@@ -203,4 +198,4 @@ root      910401  1.5  0.0  59288 50812 ?        Ss   13:29   0:00 python -m uvi
 DANA_HOST_REPO=/splunk-data/production/Work_Credit-RAG_Phase1 bash /splunk-data/production/Work_Credit-RAG_Phase1/components/server-setup/scripts/gpu_full_recover_report.sh
 ```
 
-Artifacts live under `docs/ops/gpu-recover-reports/20261216T132927Z-ai-gpu1/` in Work_RAG-Server-Setup.
+Artifacts live under `docs/ops/gpu-recover-reports/20261216T133848Z-ai-gpu1/` in Work_RAG-Server-Setup.
