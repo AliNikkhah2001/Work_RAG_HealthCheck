@@ -1,4 +1,4 @@
-Restart attempt at 2026-12-15T05:14:02Z
+Restart attempt at 2026-12-17T00:48:05Z
 Machine type: production_gpu
 Detected stack mode: compose
 
@@ -8,17 +8,17 @@ Bringing up compose stack dana-prod with /splunk-data/production/Work_Credit-RAG
  Container dana-prod-tracing-1 Recreate 
  Container dana-prod-postgres-1 Recreate 
  Container dana-prod-guardrails-1 Recreate 
- Container dana-prod-redis-1 Recreated 
  Container dana-prod-postgres-1 Recreated 
- Container dana-prod-guardrails-1 Recreated 
+ Container dana-prod-redis-1 Recreated 
  Container dana-prod-tracing-1 Recreated 
+ Container dana-prod-guardrails-1 Recreated 
+ Container dana-prod-guardrails-1 Starting 
  Container dana-prod-tracing-1 Starting 
  Container dana-prod-postgres-1 Starting 
  Container dana-prod-redis-1 Starting 
- Container dana-prod-guardrails-1 Starting 
-Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint dana-prod-tracing-1 (c6e15e9daf64561cc66cdf0ed47d9ea70a545e9f2686d3d9f65d4de4be861715): Bind for 0.0.0.0:13002 failed: port is already allocated
+Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint dana-prod-postgres-1 (025c137e58eeba8983e621d4c3fc724c27780adc9434e2a3eb688dbf8dff8acb): Bind for 0.0.0.0:15432 failed: port is already allocated
 [1;33m[WARN][0m compose up returned non-zero
  Container dana-jenkins-prod Running 
 [0;32m[OK][0m   jenkins compose up succeeded
-prod-tracing-1 (c6e15e9daf64561cc66cdf0ed47d9ea70a545e9f2686d3d9f65d4de4be861715): Bind for 0.0.0.0:13002 failed: port is already allocated
+prod-postgres-1 (025c137e58eeba8983e621d4c3fc724c27780adc9434e2a3eb688dbf8dff8acb): Bind for 0.0.0.0:15432 failed: port is already allocated
  Container dana-jenkins-prod Running 
